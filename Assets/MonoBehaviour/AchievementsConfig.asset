@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c076cb5a46b4871fd08bbe1797ee2a7, type: 3}
+  m_Name: AchievementsConfig
+  m_EditorClassIdentifier:
+  definitions:
+  - {fileID: 11400000, guid: f70c271574e76834292092d9ae0ea5dd, type: 2}
+  - {fileID: 11400000, guid: 618ac9494e476a6458a1c912634a5244, type: 2}
+  - {fileID: 11400000, guid: fb16eac7180f6d9479250352f48a4a5f, type: 2}
+  - {fileID: 11400000, guid: d6801ca86e7f92f4d984244edecd9301, type: 2}
+  - {fileID: 11400000, guid: 53e59a6f56b83dd4994e72e4ee882f98, type: 2}
+  - {fileID: 11400000, guid: cf6131bfb55d6a04eafb29ae7c30c15b, type: 2}
+  - {fileID: 11400000, guid: 257bbba23ad533a45bec3432a276e5af, type: 2}
+  - {fileID: 11400000, guid: 7e21a046631df43409c16f53e2c67701, type: 2}
+  - {fileID: 11400000, guid: bd3db1fe34d2e724c9986e59317f614f, type: 2}
+  - {fileID: 11400000, guid: 6f42877c2c501bf4b9428a0b783eb68a, type: 2}
+  - {fileID: 11400000, guid: 0dbc417b4725aca4aa0b98964b99798f, type: 2}
+  - {fileID: 11400000, guid: 7581cf33f16e56b4a9ca2c85c5b32f64, type: 2}
+  - {fileID: 11400000, guid: 5437d230dfcab68428b4c088f6a4e595, type: 2}
+  - {fileID: 11400000, guid: 54c8e2a5e7469b0498ae82e9ad5a45d1, type: 2}
+  - {fileID: 11400000, guid: ce2cd97443af7484198497d1c12f2638, type: 2}
+  - {fileID: 11400000, guid: f686323503764064399825144fdc219e, type: 2}
+  - {fileID: 11400000, guid: 812f7a81278675243b66e1dbb94cb900, type: 2}
+  - {fileID: 11400000, guid: 3c23984eeefceee4a9fbb09b656a6c33, type: 2}
+  - {fileID: 11400000, guid: 357d2072ff005d946a9c370be57e44d1, type: 2}
+  - {fileID: 11400000, guid: 2a6605c5a9a54724598ff1421b0a27d6, type: 2}
+  - {fileID: 11400000, guid: 9228810a533b4974cbdb853ba7984f8f, type: 2}
+  - {fileID: 11400000, guid: b9810f972dc34b64f94aaecefe1a414c, type: 2}
+  - {fileID: 11400000, guid: c285af691452bcc4b8352efe5ede8ea7, type: 2}
+  - {fileID: 11400000, guid: d91ef74bbc500934f8863e08aefd42d9, type: 2}
+  chestCompleted: {fileID: 11400000, guid: f70c271574e76834292092d9ae0ea5dd, type: 2}
+  roomCompleted: {fileID: 11400000, guid: 618ac9494e476a6458a1c912634a5244, type: 2}
+  villageCompleted: {fileID: 11400000, guid: fb16eac7180f6d9479250352f48a4a5f, type: 2}
+  benCompleted: {fileID: 11400000, guid: d6801ca86e7f92f4d984244edecd9301, type: 2}
+  fightCompleted: {fileID: 11400000, guid: 53e59a6f56b83dd4994e72e4ee882f98, type: 2}
+  lakeCompleted: {fileID: 11400000, guid: cf6131bfb55d6a04eafb29ae7c30c15b, type: 2}
+  takeLastBackpack: {fileID: 11400000, guid: 257bbba23ad533a45bec3432a276e5af, type: 2}
+  afterStars: {fileID: 11400000, guid: 7e21a046631df43409c16f53e2c67701, type: 2}
+  readEveryStory: {fileID: 11400000, guid: bd3db1fe34d2e724c9986e59317f614f, type: 2}
+  placePieces1: {fileID: 11400000, guid: 6f42877c2c501bf4b9428a0b783eb68a, type: 2}
+  placePieces2: {fileID: 11400000, guid: 0dbc417b4725aca4aa0b98964b99798f, type: 2}
+  placePieces3: {fileID: 11400000, guid: 7581cf33f16e56b4a9ca2c85c5b32f64, type: 2}
+  firstPhoto: {fileID: 11400000, guid: 5437d230dfcab68428b4c088f6a4e595, type: 2}
+  replayAnyLevel: {fileID: 11400000, guid: 54c8e2a5e7469b0498ae82e9ad5a45d1, type: 2}
+  unpackIt: {fileID: 11400000, guid: ce2cd97443af7484198497d1c12f2638, type: 2}
+  petCharacters: {fileID: 11400000, guid: f686323503764064399825144fdc219e, type: 2}
+  lightItUp: {fileID: 11400000, guid: 812f7a81278675243b66e1dbb94cb900, type: 2}
+  walkieTalkie: {fileID: 11400000, guid: 3c23984eeefceee4a9fbb09b656a6c33, type: 2}
+  findMonks: {fileID: 11400000, guid: 357d2072ff005d946a9c370be57e44d1, type: 2}
+  handsOnDeck: {fileID: 11400000, guid: 2a6605c5a9a54724598ff1421b0a27d6, type: 2}
+  photoStraw: {fileID: 11400000, guid: 9228810a533b4974cbdb853ba7984f8f, type: 2}
+  photoBee: {fileID: 11400000, guid: b9810f972dc34b64f94aaecefe1a414c, type: 2}
+  photoFireplace: {fileID: 11400000, guid: c285af691452bcc4b8352efe5ede8ea7, type: 2}
+  photoCaptain: {fileID: 11400000, guid: d91ef74bbc500934f8863e08aefd42d9, type: 2}
+  pushLocalToPlatformIfNeeded: 1
+  platformIsStrictTruth: 0
+  localStateSchemaVersion: 1

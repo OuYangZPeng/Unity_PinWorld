@@ -1,0 +1,630 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c439bcfacb34f399859ab258f27fc97e, type: 3}
+  m_Name: FontsDatabase
+  m_EditorClassIdentifier:
+  _entries:
+  - m_key: Subtitles
+    m_keyId: 633762586624
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 513dd6ce0ec8dc44196200db724f948d, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: d3fce7d8c260c0d47a06da60bbef075a, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: 119ad2b49b54dcd4b89c2cdfdbe30983, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 002e5da4fdccdad42bfa8fca8e1a104f, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 10edaeebb7b11594db87b2ba5cfc5983, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 24c8058135008ef4abd7857669c00ac0, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: e295ac5a995a6324aa40f5c00c690d1d, type: 2}
+  - m_key: MenuDark
+    m_keyId: 702356234240
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 0}
+    - m_lang: ru
+      m_fontInfo: {fileID: 0}
+    - m_lang: ja
+      m_fontInfo: {fileID: 0}
+    - m_lang: es
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 0}
+    - m_lang: fr
+      m_fontInfo: {fileID: 0}
+    - m_lang: de
+      m_fontInfo: {fileID: 0}
+    - m_lang: ko
+      m_fontInfo: {fileID: 0}
+    - m_lang: th
+      m_fontInfo: {fileID: 0}
+    - m_lang: cs
+      m_fontInfo: {fileID: 0}
+    - m_lang: hu
+      m_fontInfo: {fileID: 0}
+    - m_lang: nl
+      m_fontInfo: {fileID: 0}
+    - m_lang: it
+      m_fontInfo: {fileID: 0}
+    - m_lang: pl
+      m_fontInfo: {fileID: 0}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 0}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 0}
+    - m_lang: tr
+      m_fontInfo: {fileID: 0}
+    - m_lang: uk
+      m_fontInfo: {fileID: 0}
+  - m_key: Copyright
+    m_keyId: 812314107904
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 0}
+    - m_lang: ru
+      m_fontInfo: {fileID: 0}
+    - m_lang: ja
+      m_fontInfo: {fileID: 0}
+    - m_lang: es
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 0}
+    - m_lang: fr
+      m_fontInfo: {fileID: 0}
+    - m_lang: de
+      m_fontInfo: {fileID: 0}
+    - m_lang: ko
+      m_fontInfo: {fileID: 0}
+    - m_lang: th
+      m_fontInfo: {fileID: 0}
+    - m_lang: cs
+      m_fontInfo: {fileID: 0}
+    - m_lang: hu
+      m_fontInfo: {fileID: 0}
+    - m_lang: nl
+      m_fontInfo: {fileID: 0}
+    - m_lang: it
+      m_fontInfo: {fileID: 0}
+    - m_lang: pl
+      m_fontInfo: {fileID: 0}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 0}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 0}
+    - m_lang: tr
+      m_fontInfo: {fileID: 0}
+    - m_lang: uk
+      m_fontInfo: {fileID: 0}
+  - m_key: HudText
+    m_keyId: 67790873665536
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 0}
+    - m_lang: ru
+      m_fontInfo: {fileID: 0}
+    - m_lang: ja
+      m_fontInfo: {fileID: 0}
+    - m_lang: es
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 0}
+    - m_lang: fr
+      m_fontInfo: {fileID: 0}
+    - m_lang: de
+      m_fontInfo: {fileID: 0}
+    - m_lang: ko
+      m_fontInfo: {fileID: 0}
+    - m_lang: th
+      m_fontInfo: {fileID: 0}
+    - m_lang: cs
+      m_fontInfo: {fileID: 0}
+    - m_lang: hu
+      m_fontInfo: {fileID: 0}
+    - m_lang: nl
+      m_fontInfo: {fileID: 0}
+    - m_lang: it
+      m_fontInfo: {fileID: 0}
+    - m_lang: pl
+      m_fontInfo: {fileID: 0}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 0}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 0}
+    - m_lang: tr
+      m_fontInfo: {fileID: 0}
+    - m_lang: uk
+      m_fontInfo: {fileID: 0}
+  - m_key: Menu
+    m_keyId: 83363913375744
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 0}
+    - m_lang: ru
+      m_fontInfo: {fileID: 0}
+    - m_lang: ja
+      m_fontInfo: {fileID: 0}
+    - m_lang: es
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 0}
+    - m_lang: fr
+      m_fontInfo: {fileID: 0}
+    - m_lang: de
+      m_fontInfo: {fileID: 0}
+    - m_lang: ko
+      m_fontInfo: {fileID: 0}
+    - m_lang: th
+      m_fontInfo: {fileID: 0}
+    - m_lang: cs
+      m_fontInfo: {fileID: 0}
+    - m_lang: hu
+      m_fontInfo: {fileID: 0}
+    - m_lang: nl
+      m_fontInfo: {fileID: 0}
+    - m_lang: it
+      m_fontInfo: {fileID: 0}
+    - m_lang: pl
+      m_fontInfo: {fileID: 0}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 0}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 0}
+    - m_lang: tr
+      m_fontInfo: {fileID: 0}
+    - m_lang: uk
+      m_fontInfo: {fileID: 0}
+  - m_key: Thanks
+    m_keyId: 103596623503360
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 0}
+    - m_lang: ru
+      m_fontInfo: {fileID: 0}
+    - m_lang: ja
+      m_fontInfo: {fileID: 0}
+    - m_lang: es
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh
+      m_fontInfo: {fileID: 0}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 0}
+    - m_lang: fr
+      m_fontInfo: {fileID: 0}
+    - m_lang: de
+      m_fontInfo: {fileID: 0}
+    - m_lang: ko
+      m_fontInfo: {fileID: 0}
+    - m_lang: th
+      m_fontInfo: {fileID: 0}
+    - m_lang: cs
+      m_fontInfo: {fileID: 0}
+    - m_lang: hu
+      m_fontInfo: {fileID: 0}
+    - m_lang: nl
+      m_fontInfo: {fileID: 0}
+    - m_lang: it
+      m_fontInfo: {fileID: 0}
+    - m_lang: pl
+      m_fontInfo: {fileID: 0}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 0}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 0}
+    - m_lang: tr
+      m_fontInfo: {fileID: 0}
+    - m_lang: uk
+      m_fontInfo: {fileID: 0}
+  - m_key: Watermark
+    m_keyId: 106412926672896
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 5d7fdd32f483e854792b1fad8c62488f, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: cbe47a733054cd543a957e5711484536, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: c98ee273f8dfd0d49b40fd7fc34493ff, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 18434957a65c266419d6cefb0337feff, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: e8f291a5d820c1348afc3120b0863bf0, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: a9c3c1b56954e664994462666055ba91, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+  - m_key: MainMenu
+    m_keyId: 92040385664122880
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 2da6d17c8a92145499bd00ae595a1fc4, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: 0fcc0e8a3ae9da045a55a90839d01f57, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: 32c8491b12fa7c24381ed21f3301d87e, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 83351526ceea636419b44c889919f8b9, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 2bf8568fb8b25504d9ad738a92fe3080, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 6b86b996d67a6f34097a9b0880628f46, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: 287d21baf8eac5a4cbe1c745947feb71, type: 2}
+  - m_key: Accedence
+    m_keyId: 92040656448389120
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 94cbef3cdde2d9d479880894a53e1ef5, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: 971ba6e5b248a304e921c16f3c531520, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: 43a637469396a0d48aeff57203314c07, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: fd9e54cb59fb92541acddcacf5a369e7, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 16a39c92b0c500a4bbc61213dc618000, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 8ef4d3047501e2d4880e5b3f45155f52, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: 7b2fa8fecf9882842a4ad005ed72ea2b, type: 2}
+  - m_key: Additional
+    m_keyId: 92074487104667648
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: e4a721d57942c9549809797738748f64, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: 1c10ce9756e4dcc47a30dae5235a0b43, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: e8b499b2def37c84f953af73a4bb81d7, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 68ca4c7240ecf254db51c5b7bc1ef11e, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 91790669f4fd3984a92f700881bbd068, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 352b9b36a3fda9349bf2f484cdb47eaf, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: 5b3a671a96f19dd489beca13ddc8bb73, type: 2}
+  - m_key: MainFont
+    m_keyId: 92079566775910400
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 5d7fdd32f483e854792b1fad8c62488f, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: cbe47a733054cd543a957e5711484536, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: c98ee273f8dfd0d49b40fd7fc34493ff, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 18434957a65c266419d6cefb0337feff, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: e8f291a5d820c1348afc3120b0863bf0, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: a9c3c1b56954e664994462666055ba91, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: f6596bd1e954df34e99b12ecdac478ca, type: 2}
+  - m_key: LevelCompleted
+    m_keyId: 106918463768117248
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 9898c8953014bb14e9d44eaf023dbfde, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: fed2fd06748b4f745a0c57b4b7cc6e3b, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: e6a5740313ba72a4b988ef7fb8f8ba87, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 06bae7c04dd0ac24ea14e659ca2672ce, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 540d66c3277d24744bc94fa6d1b9befc, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: d85daa28f6ba4b04783215ff632b2e2d, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: f1cfc5da93e7c524fa030d3653ec6336, type: 2}
+  - m_key: SubtitlesNight
+    m_keyId: 106962446812725248
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 580d72375d5b5484f83e0c139e3cb103, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: bd74bbe58d6c91d4ba0e1640862994ec, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: f170be989d001924ea56e90ffc436ee6, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 4e15bae07696a33488b629be7f1bfe00, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: a00a5be748b13504da26f0bc8caf92d5, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 20f6b352623ce2d47bab1bba93d75c7e, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: a902c7b254856ae46b92a4d5247062af, type: 2}
+  - m_key: GamepadHint
+    m_keyId: 109783820240515072
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: d83efaacc44471c44b533979acdb348b, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: 726bf04cd0aadc2449cfa6b7002c479a, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: a7e92873e8ed8d24b8889e5bca3b77da, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: 687d8e1ae9c767f4990c864ffa30ad93, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 2d27e6b61bd4b594fb031a3004b0d108, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: d42c8a1e78fd0a4469cebb2fd90c77ef, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: 53270db49f1c1c44c9caf413a47e7df0, type: 2}
+  - m_key: DiaryText
+    m_keyId: 146384493682638848
+    m_fonts:
+    - m_lang: en
+      m_fontInfo: {fileID: 11400000, guid: 90315c70c36446b4ab8b69c98c5ba040, type: 2}
+    - m_lang: ru
+      m_fontInfo: {fileID: 11400000, guid: 7bcc6311423f30a44b60b6e21079bc66, type: 2}
+    - m_lang: ja
+      m_fontInfo: {fileID: 11400000, guid: 895b28163a4ca23418c2938bed7f777b, type: 2}
+    - m_lang: es
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: zh
+      m_fontInfo: {fileID: 11400000, guid: d90ac52af24bc5346b454d50275ba881, type: 2}
+    - m_lang: zh-Hant
+      m_fontInfo: {fileID: 11400000, guid: e7a695330f57f69419663d6ab3d107d6, type: 2}
+    - m_lang: fr
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: de
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: ko
+      m_fontInfo: {fileID: 11400000, guid: 32271bf230e85434ea19e3278f1dd550, type: 2}
+    - m_lang: th
+      m_fontInfo: {fileID: 11400000, guid: 7bae1960d8be6f049acb20fbfbeda8ff, type: 2}
+    - m_lang: cs
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: hu
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: nl
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: it
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: pl
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: pt-BR
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: es-MX
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: tr
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}
+    - m_lang: uk
+      m_fontInfo: {fileID: 11400000, guid: 86b01e3cce8f14545bd5428003d92344, type: 2}

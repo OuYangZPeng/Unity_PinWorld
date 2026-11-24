@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 514414d184e7840ca4377fd649910795, type: 3}
+  m_Name: AudioMixerControllerInstaller
+  m_EditorClassIdentifier:
+  m_settings:
+    m_masterVCAName: vca:/Master
+    m_soundVCAName: vca:/SFX
+    m_musicVCAName: vca:/Music
+    m_voiceVCAName: vca:/Voice
+    m_ambientVCAName: vca:/Ambient
+    m_inGameSnapshot:
+      Guid:
+        Data1: -610652282
+        Data2: 1133415316
+        Data3: 946792081
+        Data4: -220190377
+    m_inPauseSnapshot:
+      Guid:
+        Data1: -886772750
+        Data2: 1263973056
+        Data3: -531849814
+        Data4: -2052120787

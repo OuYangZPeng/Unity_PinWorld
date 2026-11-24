@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5909da8e4f29e6194e1a963462dce17, type: 3}
+  m_Name: HintSystemConfig
+  m_EditorClassIdentifier:
+  m_delayBeforeHint: 3
+  m_delayBeforeMoveToLocation: 0
+  m_autorotateTargetCurve: {fileID: 11400000, guid: f1d029e8efa765b4f973b4b09eba2675, type: 2}
+  m_vibrationHintDragStart: {fileID: 0}
+  m_vibrationHintPlaced: {fileID: 0}
+  m_vibrationHintEnabled: {fileID: 0}
+  m_vibrationHintClickActivated: {fileID: 11400000, guid: 6fd7787361784f6468f958fb636ffa52, type: 2}
+  m_vibrationHintClickDeactivated: {fileID: 0}

@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7ac4491ee1a5d724e15313fc2c021f4, type: 3}
+  m_Name: InputControllerConfig
+  m_EditorClassIdentifier:
+  m_joystickMouseSpeed: 2
+  m_joystickMouseAcceleration: 1
+  m_joystickMouseGravity: 0.7
+  m_joystickMouseAccelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_moveCursorByGyroscope: 0
+  m_gyroscopeSensitivity: 80
+  m_gyroscopeSmoothTime: 0.05
+  m_accelerometerWeight: 3
+  m_rotateCameraSpeed: 2692.3076
+  m_rotateCameraAcceleration: 0.7
+  m_rotateCameraAccelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.5
+      inSlope: 0.001701863
+      outSlope: 0.001701863
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.5995792
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -0.16167454
+      outSlope: -0.16167454
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.0105189085
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_gamepadPanSpeedLerp: 10
+  m_gamepadPanCameraMaxSpeed: 1.2
+  m_gamepadPanCameraSpeed: 8
+  m_gamepadPanCameraAcceleration: 15
+  m_gamepadPanCameraAccelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.5
+      inSlope: 0.001701863
+      outSlope: 0.001701863
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.5995792
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -0.16167454
+      outSlope: -0.16167454
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.0105189085
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_rotateCameraByGyroscope: 1
+  m_gyroscopeRotateCameraSensitivity: -300
+  m_gyroscopeRotateCameraSmoothTime: 0.5
+  m_controllerModelMaps:
+  - m_controllerModel: 2
+    m_guids:
+    - c3ad3cad-c7cf-4ca8-8c2e-e3df8d9960bb
+    - 71dfe6c8-9e81-428f-a58e-c7e664b7fbed
+    - cd9718bf-a87a-44bc-8716-60a0def28a9f
+    - 5286706d-19b4-4a45-b635-207ce78d8394
+    - d2aef070-7caa-42ff-b2dc-daac7e4a62b4
+  - m_controllerModel: 3
+    m_guids:
+    - d74a350e-fe8b-4e9e-bbcd-efff16d34115
+    - 19002688-7406-4f4a-8340-8d25335406c8
+  - m_controllerModel: 4
+    m_guids:
+    - 3eb01142-da0e-4a86-8ae8-a15c2b1f2a04
+    - 605dc720-1b38-473d-a459-67d5857aa6ea
+    - 521b808c-0248-4526-bc10-f1d16ee76bf1
+    - 1fbdd13b-0795-4173-8a95-a2a75de9d204
+    - 7bf3154b-9db8-4d52-950f-cd0eed8a5819

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -290429983, guid: ad08d65794d72842eed24787c8010ed4, type: 3}
+  m_Name: FMODStudioSettings
+  m_EditorClassIdentifier:
+  HasSourceProject: 1
+  HasPlatforms: 1
+  sourceProjectPath: woodo-fmod/woodo.fspro
+  sourceBankPath: woodo-fmod/Build
+  sourceBankPathUnformatted:
+  BankRefreshCooldown: 1
+  ShowBankRefreshWindow: 0
+  AutomaticEventLoading: 0
+  BankLoadType: 0
+  AutomaticSampleLoading: 0
+  EncryptionKey:
+  ImportType: 0
+  TargetAssetPath: FMODBanks
+  TargetBankFolder:
+  EventLinkage: 1
+  SerializeGUIDsOnly: 0
+  LoggingLevel: 2
+  SpeakerModeSettings: []
+  SampleRateSettings: []
+  LiveUpdateSettings: []
+  OverlaySettings: []
+  BankDirectorySettings: []
+  VirtualChannelSettings: []
+  RealChannelSettings: []
+  Plugins: []
+  MasterBanks:
+  - Master
+  Banks:
+  - Attic
+  - BackPack
+  - Ben
+  - Chest
+  - Common
+  - Cooking
+  - Fight
+  - Foxy
+  - Lake
+  - LakeStars
+  - LastScene
+  - Map
+  - Room
+  - Ship
+  - SoundtracksPack
+  - Together
+  - Travel
+  - Village
+  BanksToLoad: []
+  LiveUpdatePort: 9264
+  EnableMemoryTracking: 0
+  AndroidUseOBB: 0
+  AndroidPatchBuild: 0
+  MeterChannelOrdering: 0
+  StopEventsOutsideMaxDistance: 0
+  BoltUnitOptionsBuildPending: 0
+  EnableErrorCallback: 0
+  SharedLibraryUpdateStage: 0
+  SharedLibraryTimeSinceStart: 0
+  CurrentVersion: 131858
+  HideSetupWizard: 1
+  LastEventReferenceScanVersion: 131619
+  Platforms:
+  - {fileID: 11400000, guid: a80dbff0a8d43df4896f03875e17143a, type: 2}
+  - {fileID: 11400000, guid: a4976b3979a92724aa55933bb4117b15, type: 2}
+  - {fileID: 11400000, guid: 3fdd3b94837507a4b851a63874461924, type: 2}
+  - {fileID: 11400000, guid: 2994728dc8468b443965df63d9e82cda, type: 2}
+  - {fileID: 11400000, guid: a12beae530054b0439435dd503f3a426, type: 2}
+  - {fileID: 11400000, guid: 252ea8786c6e3f54a980da28de1a49dd, type: 2}
+  - {fileID: 11400000, guid: c4ea73edcdada3f46a653212274a1c12, type: 2}
+  - {fileID: 11400000, guid: 015e8c4fe03f8e946953b6d80b594108, type: 2}
+  - {fileID: 11400000, guid: fe55be97d0b9f0844a11a1e68eda7e09, type: 2}
+  - {fileID: 11400000, guid: 056dd9df851a3934e83dcacfa55a6279, type: 2}
+  - {fileID: 11400000, guid: ab8524f07d78d6643957c40f3105bb02, type: 2}
+  - {fileID: 11400000, guid: 8d0fe43e2b6492e4f9c51c19113c3090, type: 2}

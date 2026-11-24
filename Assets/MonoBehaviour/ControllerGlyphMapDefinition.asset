@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5933a8aaa5153bbcc588363cd98b12, type: 3}
+  m_Name: ControllerGlyphMapDefinition
+  m_EditorClassIdentifier:
+  defaultPSMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  defaultXboxMap: {fileID: 11400000, guid: a044776babd94d441a96717a2ebfefbd, type: 2}
+  defaultSwitchMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}
+  gamepadMap: {fileID: 11400000, guid: bd5b8dd144720134aafa92dcf7816293, type: 2}
+  keyboardMap: {fileID: 0}
+  mouseMap: {fileID: 0}
+  controllerMaps:
+  - Name: Sony DualShock 2
+    ControllerGuid: c3ad3cad-c7cf-4ca8-8c2e-e3df8d9960bb
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Sony DualShock 3
+    ControllerGuid: 71dfe6c8-9e81-428f-a58e-c7e664b7fbed
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Sony DualShock 4
+    ControllerGuid: cd9718bf-a87a-44bc-8716-60a0def28a9f
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Sony DualSense
+    ControllerGuid: 5286706d-19b4-4a45-b635-207ce78d8394
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Sony Playstation Vita
+    ControllerGuid: d2aef070-7caa-42ff-b2dc-daac7e4a62b4
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Flight Stick
+    ControllerGuid: a75d195b-27a8-41ac-97db-2bd5a649a817
+    IconMap: {fileID: 11400000, guid: 7c62bff4cf836c84a8c1550f2b536582, type: 2}
+  - Name: Xbox 360 Controller
+    ControllerGuid: d74a350e-fe8b-4e9e-bbcd-efff16d34115
+    IconMap: {fileID: 11400000, guid: bd5b8dd144720134aafa92dcf7816293, type: 2}
+  - Name: Xbox One Controller
+    ControllerGuid: 19002688-7406-4f4a-8340-8d25335406c8
+    IconMap: {fileID: 11400000, guid: bd5b8dd144720134aafa92dcf7816293, type: 2}
+  - Name: Nintendo Switch Joy-Con™ (Dual)
+    ControllerGuid: 521b808c-0248-4526-bc10-f1d16ee76bf1
+    IconMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}
+  - Name: Nintendo Switch Pro Controller
+    ControllerGuid: 7bf3154b-9db8-4d52-950f-cd0eed8a5819
+    IconMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}
+  - Name: Nintendo Switch Joy-Con™ (L)
+    ControllerGuid: 3eb01142-da0e-4a86-8ae8-a15c2b1f2a04
+    IconMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}
+  - Name: Nintendo Switch Joy-Con (R)
+    ControllerGuid: 605dc720-1b38-473d-a459-67d5857aa6ea
+    IconMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}
+  - Name: Nintendo Switch Joy-Con™ (Handheld)
+    ControllerGuid: 1fbdd13b-0795-4173-8a95-a2a75de9d204
+    IconMap: {fileID: 11400000, guid: e8cff2382115e9247a88e70608bfd1df, type: 2}

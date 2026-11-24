@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c291a3a30e388a113dc62ee90dceae0, type: 3}
+  m_Name: GlobalIgnoreGrayscaleMaterialsConfig
+  m_EditorClassIdentifier:
+  m_materialsToIgnore:
+  - {fileID: 2100000, guid: f3ca8271db1aba44ca470de38271154d, type: 2}
+  - {fileID: 2100000, guid: 975cc32d931c5dc4cae6297e3e6a0630, type: 2}
+  - {fileID: 2100000, guid: 58790ea03bf7d904dbff7349c9b7cd44, type: 2}
+  - {fileID: 2100000, guid: 0ef329aa2dd5e5e40b57da2becc014e2, type: 2}
+  - {fileID: 2100000, guid: edda7ee1a688eff4696991a65500bcbf, type: 2}
+  - {fileID: 2100000, guid: d41c5a45513b9944d9736b8f8103c716, type: 2}
+  - {fileID: 2100000, guid: 7730aa7034818a34b9e83ae66a86e677, type: 2}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed96e9a43140040880be7093854b7665, type: 3}
+  m_Name: DefaultVibrationPresets
+  m_EditorClassIdentifier:
+  m_startDrag: {fileID: 11400000, guid: 2cda2d5b7dd288244a422764cb9f6905, type: 2}
+  m_placingFirstObject: {fileID: 11400000, guid: 26ed447434d55b74881647823fd3857f, type: 2}
+  m_placingNestingObject: {fileID: 11400000, guid: b17814382dff8a744a45530cf2617a2b, type: 2}
+  m_placingAnyObject: {fileID: 11400000, guid: 4b1749cc4cdaf06428cd22163e8ff480, type: 2}
+  m_hoverAnimatedObject: {fileID: 11400000, guid: f81ec9a733ea00749a89fc5f479ab15f, type: 2}
+  m_hoverDoorObject: {fileID: 11400000, guid: b178de70070205f40813ebeb5f0f25fc, type: 2}
+  m_hoverNestingObject: {fileID: 11400000, guid: 14ae12d1fdf36de47882712f347b2cd8, type: 2}
+  m_hoverCollectableObject: {fileID: 11400000, guid: 5b7877f7d959fd146bffc5fa9d6ce76d, type: 2}
+  m_takenCollectableObject: {fileID: 11400000, guid: 8899407a527a72a42bfc0677661c47de, type: 2}
+  m_enterToNestingObject: {fileID: 11400000, guid: 0c43b15f7b818ca47a1cac544fa715be, type: 2}
+  m_highlightGroupCompleted: {fileID: 11400000, guid: e5db45ba0b2fe5a45bf380a27ab3cc44, type: 2}
+  m_startCursorMagnetic: {fileID: 11400000, guid: 2fd4b4e55d5e48246a318dfa5ce97d27, type: 2}
+  m_objectsPanelScroll: {fileID: 11400000, guid: 129b412541ee0c04a910232667bf88d1, type: 2}
+  m_presets:
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 2b8ba5dc3f757a547bcd19d43ed2ffa5, type: 2}
+  - {fileID: 11400000, guid: 26ed447434d55b74881647823fd3857f, type: 2}
+  - {fileID: 11400000, guid: 7c70a04d0be8ced47965a346c5350a0c, type: 2}
+  - {fileID: 11400000, guid: c00f8e2484cb0854dbf43783c0a123d9, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  m_delayHoverVibrationsAfterDrag: 1

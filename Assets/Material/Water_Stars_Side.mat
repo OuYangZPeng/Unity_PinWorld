@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water_Stars_Side
+  m_Shader: {fileID: 4800000, guid: d2b7e8b3183b9a545816b826b054b1f4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _UseCaustics
+  - _WAVES_COUNT_6
+  m_InvalidKeywords:
+  - _IsWaterSide
+  - _TEST_ON
+  - _UseOtherBlendMethod
+  - _UseReflection
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _CausticMap0:
+        m_Texture: {fileID: 2800000, guid: 8b082937589153b4a8e706a0385abfa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _CausticMap1:
+        m_Texture: {fileID: 2800000, guid: 8b082937589153b4a8e706a0385abfa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _GradientColor:
+        m_Texture: {fileID: 2800000, guid: 796955cd52b44904db62286aefaa71c6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WaveSimulationHeightMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _CausticAlphaStrength: 0.12
+      _CausticColorMax: 0.14
+      _CausticColorMin: 0.064
+      _CausticColorPower: 0.44
+      _CausticScale0: 0.02
+      _CausticScale1: 0.01
+      _CausticsNormalAffection: 16
+      _CausticsNormalAttension: 16
+      _CausticsStrength: 0.49
+      _Cull: 2
+      _DepthMax: 16.9
+      _HeightMapAmplitude: 0.11
+      _HeightMapUVScale0: 3
+      _HeightMapUVScale1: 3
+      _ReceiveShadowsOff: 1
+      _RefractionMaxDist: 1
+      _RefractionOffset: 0.2
+      _SideGradientPower: 2.14
+      _SideGradientThickness: 0.73
+      _Simplified: 0
+      _UseCaustics: 1
+      _UseOtherBlendMethod: 1
+      _UseRefraction: 0
+      _WaterlinePower: 0.44
+      _WaterlineThickness: 0.1
+      _WaveSimulationHeightAmplitude: 3
+      __dummy__: 0
+    m_Colors:
+      _CausticMapScrollSpeed: {r: -0.05, g: 0.02, b: 0.04, a: -0.02}
+      _CausticsColor: {r: 0, g: 0.37991267, b: 0.6792453, a: 1}
+      _Color: {r: 0.0074759563, g: 0.2190615, b: 0.5283019, a: 0.13333334}
+      _HeightMapUVSpeed: {r: -0.1, g: 0.1, b: 0, a: -0.05}
+      _ShadowsColor: {r: 0, g: 0, b: 0, a: 0.14901961}
+      _SideGradientColor: {r: 0, g: 0.26530588, b: 0.8018868, a: 0.3764706}
+      _WaterlineColor: {r: 0.27450982, g: 0.72354364, b: 0.9529412, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

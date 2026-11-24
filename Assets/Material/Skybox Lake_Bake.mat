@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Skybox Lake_Bake
+  m_Shader: {fileID: 4800000, guid: f65524e96589cd547aaba69f1b9ea5f3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _SCREENSPACE_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: {}
+    m_Ints: {}
+    m_Floats:
+      _Screenspace: 1
+      _UsePower: 0
+      _mult: 1
+      _pwer: 1
+    m_Colors:
+      _Bottom: {r: 0.764151, g: 0.75438577, b: 0.61636704, a: 0}
+      _Top: {r: 0.54901963, g: 0.98039216, b: 0.9709771, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1575395517, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Name: ForwardRendererWithNormal
+  m_EditorClassIdentifier:
+  debugShaders:
+    debugReplacementPS: {fileID: 4800000, guid: 76bb8f9c16b8ef84c97a093895ccd7c4, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 3050971a101cd1a4e9e0c39e0d4ce11c, type: 3}
+  probeVolumeResources:
+    probeVolumeDebugShader: {fileID: 0}
+    probeVolumeFragmentationDebugShader: {fileID: 0}
+    probeVolumeOffsetDebugShader: {fileID: 0}
+    probeVolumeSamplingDebugShader: {fileID: 0}
+    probeSamplingDebugMesh: {fileID: 0}
+    probeSamplingDebugTexture: {fileID: 0}
+    probeVolumeBlendStatesCS: {fileID: 0}
+  m_RendererFeatures:
+  - {fileID: 11400000, guid: 658814cde920c524bab53deb37d242c2, type: 2}
+  - {fileID: 11400000, guid: 0fe331a1aae872a4dbb9f31188dfc050, type: 2}
+  - {fileID: 11400000, guid: 9047c27da568dce4cb031fc310215b3e, type: 2}
+  - {fileID: 11400000, guid: 20331555c8a264f4a893d9c08338c947, type: 2}
+  - {fileID: 11400000, guid: 7ec6447ebdfd6b141a27b9fe1fd61536, type: 2}
+  - {fileID: 11400000, guid: 63b08776e49bab64eaca9407200f626f, type: 2}
+  - {fileID: 11400000, guid: 4805292858b08154badf3b5c3c1eae60, type: 2}
+  - {fileID: 11400000, guid: d2f532aef20c92f49831f4928637b9c2, type: 2}
+  - {fileID: 11400000, guid: 730ee94f494f8fe45bf885cea3b17f98, type: 2}
+  - {fileID: 11400000, guid: e03595022be2e2e46a81bc038a440067, type: 2}
+  - {fileID: 11400000, guid: 6cd0efa354e58804ea148c31f99c590f, type: 2}
+  m_RendererFeatureMap: 0e64d808de10f45c96ed89dd1c783a69b96c5903d84670a9e54d18f9e36bd21be06e3de8eb8e91f66e0cb6b7e3c801bb6962b480a6b5279aadf54a687bcefff70704c5acc99639e4c6da2739eb59672efc542b7531378561
+  m_UseNativeRenderPass: 0
+  xrSystemData: {fileID: 0}
+  postProcessData: {fileID: 11400000, guid: 1e497d7d9b3968848aaab703770c77c1, type: 2}
+  m_AssetVersion: 2
+  m_OpaqueLayerMask:
+    serializedVersion: 2
+    m_Bits: 13105845
+  m_TransparentLayerMask:
+    serializedVersion: 2
+    m_Bits: 13106869
+  m_DefaultStencilState:
+    overrideStencilState: 0
+    stencilReference: 0
+    stencilCompareFunction: 8
+    passOperation: 0
+    failOperation: 0
+    zFailOperation: 0
+  m_ShadowTransparentReceive: 1
+  m_RenderingMode: 0
+  m_DepthPrimingMode: 0
+  m_CopyDepthMode: 0
+  m_DepthAttachmentFormat: 0
+  m_DepthTextureFormat: 0
+  m_AccurateGbufferNormals: 0
+  m_IntermediateTextureMode: 0

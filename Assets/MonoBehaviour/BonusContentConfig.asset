@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a591f03ea8db7a7f363ccb3c1fea266, type: 3}
+  m_Name: BonusContentConfig
+  m_EditorClassIdentifier:
+  m_cursorColorInfo:
+    m_configForDisplayOnUI: {fileID: 11400000, guid: dd2acbbc3b6f8fe459a1b4e94fcb0069, type: 2}
+  m_foxySkins:
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 33b7e8625dcc1464492e69f8079393d3, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 36cec5d53823fde49bda5d22a1eb52c6, type: 2}
+    - {fileID: 2100000, guid: 19d28e15ccd920e4e905d4d62f2a2020, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 1469617491142a349ae633acb3fa8203, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f7261942198be674aaaa5c2ac588d167, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 6d40754ce5c35504c9b96c43b6000b92, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 74f892eff60af174c8ec77afae0c04dc, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 5ec97af535156ca48be5a898d2b15657, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f6e0cc9605e3bef4fb8ca1517eb0f073, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 719b9fc6e69181543bf2e2ce4d097cb3, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 4edbb86e99ede4a4b98290218111f918, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: eede0d26de71d8d49b62a91e1e2312fb, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 0e44317d514c04c46b6255f3a42965ab, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 3c55f34ddb77efa45ac16809f307c024, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 584be0dd38fdd7d4696f8e3b67c9956b, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 9917326a7a00ded47a728dc52cb3690c, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 90b5e081c52bd9b4ca3a97db1d2c2fa2, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 0e415bf64fd7fa04ab75ff55d53be814, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 88d96a7f434d09b4987df06e7800e0f8, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 0ff588e9216f8db42b4bdd033ad1b9a1, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f04763535d22161458673c77eca7f683, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: da8c9dbbe23057746a3610c1d43bd58e, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: d5005a47109c5c14eb59bb9f416a5542, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 850e0786584b8254ba717f78a68a03ef, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 4107db1cc83f06e4c8dc82819f23a923, type: 2}
+  m_benSkins:
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 9add7eefdaa14c445b49a81ae3689180, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 19d28e15ccd920e4e905d4d62f2a2020, type: 2}
+    - {fileID: 2100000, guid: 36cec5d53823fde49bda5d22a1eb52c6, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 1e082967dfb2bf34c94ded3658313761, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f7261942198be674aaaa5c2ac588d167, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: a1fee2a3d3f7b33469a46cbf86a6b8b7, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 74f892eff60af174c8ec77afae0c04dc, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: d78554966047427478677fec006fb9b6, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f6e0cc9605e3bef4fb8ca1517eb0f073, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 6cb45dba2b3adeb4bb89cccef96aec04, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 4edbb86e99ede4a4b98290218111f918, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 188ec18cdf939b44db5aee399742ec39, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 0e44317d514c04c46b6255f3a42965ab, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 45575563083f21f4fbdb5a36dea2a730, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 584be0dd38fdd7d4696f8e3b67c9956b, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 5576197da812f1c45ba2fa1c26996025, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 90b5e081c52bd9b4ca3a97db1d2c2fa2, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 2464c218e06d9b74b856572a33565211, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 88d96a7f434d09b4987df06e7800e0f8, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 5627b205da2b2154aa53cf29017f6ad4, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: f04763535d22161458673c77eca7f683, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: e9a4a17a33d6f584a9a65424e48b676e, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: d5005a47109c5c14eb59bb9f416a5542, type: 2}
+  - m_spriteColor: {r: 1, g: 1, b: 1, a: 1}
+    m_skinSprite: {fileID: 21300000, guid: 084a6bc97fa623e43a471d001fdf590d, type: 2}
+    m_materials:
+    - {fileID: 2100000, guid: 4107db1cc83f06e4c8dc82819f23a923, type: 2}
+  m_bonusSoundtracks:
+  - m_text: A Place For Always
+    m_music: {fileID: 11400000, guid: d7e338a68055efc47b341cb187b4caaa, type: 2}
+  - m_text: A World of Wood
+    m_music: {fileID: 11400000, guid: 2142917c0f15b894d8d4f1e778c64d17, type: 2}
+  - m_text: A Splinter In My Side
+    m_music: {fileID: 11400000, guid: 77b6be626957c2542b77f5e7d5ac92f4, type: 2}
+  - m_text: Sprucing Up The Place
+    m_music: {fileID: 11400000, guid: 456e18c944365814ba4182a6a5ac57b5, type: 2}
+  - m_text: Growing Memories
+    m_music: {fileID: 11400000, guid: f291b89bac75a054cbe09c5e26e6bc0a, type: 2}
+  - m_text: Oak-ie Dokie, Here We Go!
+    m_music: {fileID: 11400000, guid: 16bbe51b26c8eab428f82cc4c79fe7ad, type: 2}
+  - m_text: It's Me, Foxy!
+    m_music: {fileID: 11400000, guid: c3bdf81aee49f1648a76ce1239a7b9aa, type: 2}
+  - m_text: Logging Out For The Summer
+    m_music: {fileID: 11400000, guid: f72abb0a114662443a79afed19f0d705, type: 2}
+  - m_text: Barking Up The Wrong Tree
+    m_music: {fileID: 11400000, guid: 145804f6bb208a742aa50170a30e0aa0, type: 2}
+  - m_text: I'm Rooting For You!
+    m_music: {fileID: 11400000, guid: d5d6172b0b62b7d43b031bb3b4b91cd9, type: 2}
+  - m_text: Going Out On A Limb
+    m_music: {fileID: 11400000, guid: 78b06662f353e5946b7ed3ab0a97b4e2, type: 2}
+  - m_text: This Can't Be Fir Real
+    m_music: {fileID: 11400000, guid: 931e99ca10980dc419d2cc5fca60bdea, type: 2}
+  - m_text: Taking Root In A New World
+    m_music: {fileID: 11400000, guid: 55d6258dd35036b40b7daa13bedd162c, type: 2}
+  - m_text: A Sad World of Wood
+    m_music: {fileID: 11400000, guid: e7c46b0cb43fe64428e12ff5e07b02ff, type: 2}
+  - m_text: Board Out Of My Mind
+    m_music: {fileID: 11400000, guid: a22869f1120705a4c8ed08280f5d3676, type: 2}
+  - m_text: Wood You Be My Friend?
+    m_music: {fileID: 11400000, guid: 897c746217fda9f4182a007b21750a62, type: 2}
+  - m_text: An Un-Poplar Opinion
+    m_music: {fileID: 11400000, guid: 1ed9b4890ae47c64395f7c57cb61ae04, type: 2}
+  - m_text: Chop It Up
+    m_music: {fileID: 11400000, guid: ae4d67c2d0a0b4f45a4211d2a2584cef, type: 2}
+  - m_text: Stumped
+    m_music: {fileID: 11400000, guid: 26f3be7687988464e908ba03cafde780, type: 2}
+  - m_text: Going Against The Grain
+    m_music: {fileID: 11400000, guid: 7bcb38dacbd804949b665abd73177a67, type: 2}
+  - m_text: A Happy World of Wood
+    m_music: {fileID: 11400000, guid: 8381bc2ece264114cb503fd78dd587aa, type: 2}
+  - m_text: Branching Out
+    m_music: {fileID: 11400000, guid: bc878f6a134029243b25459d30d332d8, type: 2}
+  - m_text: Pining For Adventure
+    m_music: {fileID: 11400000, guid: dee913939086c0343b496fbcbc1bde07, type: 2}
+  - m_text: It's Knot Much Further Now
+    m_music: {fileID: 11400000, guid: 9a9d880f52dd2b641a3b21ed21375759, type: 2}
+  - m_text: Shiver Me Timbers!
+    m_music: {fileID: 11400000, guid: c3ea96f338a99f24cbb605480117f0e1, type: 2}
+  - m_text: Walk The Plank
+    m_music: {fileID: 11400000, guid: 586fc752c7fef9f44b6d056aab2bcc97, type: 2}
+  - m_text: Tree Cheers For You
+    m_music: {fileID: 11400000, guid: 1d105e50435edca4a98d360dfd28d755, type: 2}
+  - m_text: Our Whittle Island
+    m_music: {fileID: 11400000, guid: 29384b054acdd1a45a80529cf22eefaa, type: 2}
+  - m_text: A Tree-mendous Discovery
+    m_music: {fileID: 11400000, guid: 06ef6b2a2eb12024b8c990d2d93f2b58, type: 2}
+  - m_text: Feeling Pine and Dandy
+    m_music: {fileID: 11400000, guid: fa58d4d859c89fa4daaeaf7b9a2987d4, type: 2}
+  - m_text: Sticking Around Fir A Bit
+    m_music: {fileID: 11400000, guid: 1e25b618516b43a46a27fd839595a3f0, type: 2}
+  - m_text: Carving Out Some Time
+    m_music: {fileID: 11400000, guid: 138a8424552c7404ba5eb56b0f397187, type: 2}
+  - m_text: Wood You Believe It?
+    m_music: {fileID: 11400000, guid: 0412e154481c24a4b94aeafb4718fa9c, type: 2}
+  - m_text: Yew and I
+    m_music: {fileID: 11400000, guid: b8da895d3f4aa2b4b9b4ac11b25dfb0b, type: 2}
+  - m_text: You're My Sap-port System
+    m_music: {fileID: 11400000, guid: fa823e779aac2974ea1b9d1147b9e091, type: 2}
+  - m_text: A Quiet World of Wood
+    m_music: {fileID: 11400000, guid: fe6311b209bf84a4bbe777e12c395c26, type: 2}
+  - m_text: Feeling Sappy
+    m_music: {fileID: 11400000, guid: 7c1ccb904b9679147997d1af4c46ff5a, type: 2}
+  - m_text: You Can't Leaf Me Now
+    m_music: {fileID: 11400000, guid: fb5e8fca2a4fa2f4baada7156b1cdda3, type: 2}
+  - m_text: Wood You Stay Here With Me Forever?
+    m_music: {fileID: 11400000, guid: 7768a4b83446c0a4b80d77df33283157, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29b01280f572c915854435fe61863b0c, type: 3}
+  m_Name: CameraMoveToDefaultPos
+  m_EditorClassIdentifier:
+  m_curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.0060370225
+      outSlope: 0.0060370225
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.2622429
+    - serializedVersion: 3
+      time: 1.4927005
+      value: 1.0019939
+      inSlope: 0.0059646526
+      outSlope: 0.0059646526
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.26542607
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

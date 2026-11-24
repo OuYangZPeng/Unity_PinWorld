@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f51437f137323a33ef4b3d9363e9f6a, type: 3}
+  m_Name: VillageAdaptiveAssistanceConfig
+  m_EditorClassIdentifier:
+  m_enabled: 0
+  m_curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0.24383911
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.11532386
+    - serializedVersion: 3
+      time: 840
+      value: 100
+      inSlope: 0.014528741
+      outSlope: 0.13271075
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.47867298
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_bufferScale: 1.03
+  m_proGamerScale: 1.1
+  m_memoryWindowSize: 5

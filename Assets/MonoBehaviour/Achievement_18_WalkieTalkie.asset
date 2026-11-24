@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4df4c60358f6509a2c33ba49c44b3ff, type: 3}
+  m_Name: Achievement_18_WalkieTalkie
+  m_EditorClassIdentifier:
+  m_internalId: WalkieTalkie
+  m_type: 1
+  _maxProgress: 4
+  m_legacyInternalIds: []
+  m_platformIds:
+    steam: ACH_WALKIE_TALKIE
+    gog:
+    epic:
+    playstation:
+    nintendo:
+    xbox:
+    mac:
+  m_steamStatName:
+  m_iconUnlocked: {fileID: 21300000, guid: 74e47dd40a34ded46a43f9f6fca77512, type: 2}
+  m_iconLocked: {fileID: 21300000, guid: a928d16bed8dd8c468b0ef7eafb5787a, type: 2}
+  m_name:
+    m_TableReference:
+      m_TableCollectionName: GUID:c58895d847681b44c84c3162ac649f7d
+    m_TableEntryReference:
+      m_KeyId: 10491905990656
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_description:
+    m_TableReference:
+      m_TableCollectionName: GUID:c58895d847681b44c84c3162ac649f7d
+    m_TableEntryReference:
+      m_KeyId: 10496876240896
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_nameFormat: '{0}'
+  m_descriptionFormat: '{0} ({1}/{2})'
+  m_showAtProgressValues: 01000000020000000300000004000000
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Skybox_Stars
+  m_Shader: {fileID: 4800000, guid: 4cac123de3811d54c947be5803bccf07, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _TRAILQUALITY_SWITCHSAFE
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: {}
+    m_Ints: {}
+    m_Floats:
+      _ArcFlowSpeed: -0.0081
+      _ArcLengthScale: 0.369
+      _BrightBrightness: 0.81
+      _BrightnessBias: 4.29
+      _ColorSaturation: 1.422
+      _EndpointSoftness: 0.233
+      _Exposure: 0.69
+      _FaintBrightness: 0.18
+      _GradientPower: 1.13
+      _GroundFade: 0.037
+      _HorizonGlowIntensity: 1.12
+      _HorizonGlowWidth: 0.097
+      _HorizonHeight: 0.025
+      _HorizonSoftness: 0.082
+      _MaximumArcLength: 0.24
+      _MaximumTrailRadius: 1
+      _MinimumArcLength: 0.05
+      _MinimumTrailRadius: 0
+      _PulseAmount: 0.717
+      _PulseSpeed: 0.09
+      _Rotation: 0
+      _RotationSpeed: 0
+      _Seed: 274
+      _SegmentsPerRing: 8.81
+      _SkyBrightness: 0.423
+      _StarBrightness: 0.23
+      _ThickWidthPixels: 0.63
+      _ThinWidthPixels: 2.92
+      _TrailDensity: 924
+      _TrailHorizon: -0.013
+      _TrailHorizonFade: 0.194
+      _TrailQuality: 0
+      _WidthBias: 0.84
+    m_Colors:
+      _BlueColor: {r: 1.0379901, g: 0.3603765, b: 0, a: 1}
+      _CyanColor: {r: 0.8959779, g: 2.087333, b: 1.5216537, a: 1}
+      _GroundColor: {r: 0.0005138792, g: 0.00073142216, b: 0.0060456386, a: 1}
+      _HorizonColor: {r: 0.01223745, g: 0.023153812, b: 0.047169805, a: 1}
+      _HorizonGlowColor: {r: 0.0016149995, g: 0.0016149995, b: 0.019, a: 1}
+      _PoleDirection: {r: 15.28, g: -9.35, b: 3.68, a: 0}
+      _VioletColor: {r: 0.7845837, g: 0.19679227, b: 3.2092264, a: 1}
+      _WarmColor: {r: 0.83018863, g: 0.83018863, b: 0.83018863, a: 1}
+      _ZenithColor: {r: 0.12328295, g: 0.5517229, b: 0.6701534, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

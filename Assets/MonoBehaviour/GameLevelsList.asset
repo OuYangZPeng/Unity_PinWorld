@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 898c21aa6ef22199366879c796ebbfc9, type: 3}
+  m_Name: GameLevelsList
+  m_EditorClassIdentifier:
+  m_bootLevelInfo: {fileID: 11400000, guid: 29fbc9e6127674a479ab85cc3f25b639, type: 2}
+  m_bootLevelDemoInfo: {fileID: 11400000, guid: 29fbc9e6127674a479ab85cc3f25b639, type: 2}
+  m_roomLevelInfo: {fileID: 11400000, guid: cdc0b855c16547e41b9bbf5e72af362d, type: 2}
+  m_foxyLevelInfo: {fileID: 11400000, guid: f827212fd745e6b419d4af2b71510245, type: 2}
+  m_villageLevelInfo: {fileID: 0}
+  m_atticLevelInfo: {fileID: 0}
+  m_benLevelInfo: {fileID: 0}
+  m_fightLevelInfo: {fileID: 0}
+  m_backpackLevelInfo: {fileID: 0}
+  m_travelLevelInfo: {fileID: 0}
+  m_shipLevelInfo: {fileID: 0}
+  m_lakeLevelInfo: {fileID: 0}
+  m_lakeNightLevelInfo: {fileID: 0}
+  m_togetherLevelInfo: {fileID: 0}
+  m_kitchenLevelInfo: {fileID: 0}
+  m_lastSceneLevelInfo: {fileID: 0}
+  m_mapMenuScene:
+    _sceneAsset: {fileID: 0}
+    _scenePath: Assets/scenes/Map.unity
+  m_hudScene:
+    _sceneAsset: {fileID: 0}
+    _scenePath: Assets/scenes/HUD.unity
+  m_selectLanguageScene:
+    _sceneAsset: {fileID: 0}
+    _scenePath: Assets/scenes/SelectLanguageScene.unity
+  m_creditsScene:
+    _sceneAsset: {fileID: 0}
+    _scenePath: Assets/scenes/Credits.unity
+  m_levels:
+  - {fileID: 11400000, guid: 29fbc9e6127674a479ab85cc3f25b639, type: 2}
+  - {fileID: 11400000, guid: cdc0b855c16547e41b9bbf5e72af362d, type: 2}
+  - {fileID: 11400000, guid: f827212fd745e6b419d4af2b71510245, type: 2}

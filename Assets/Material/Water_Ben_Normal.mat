@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water_Ben_Normal
+  m_Shader: {fileID: 4800000, guid: d67db6d1deff62542ac3a5925879d223, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _UseOtherBlendMethod
+  - _UseReflection
+  - _UseRefraction
+  - _WAVES_COUNT_4
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _CausticMap0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _CausticMap1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FoamGradientColor:
+        m_Texture: {fileID: 2800000, guid: c440aa10eaf62d04cb2172985439e076, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _GradientColor:
+        m_Texture: {fileID: 2800000, guid: 685739affa98e6542821140083b0a10a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap0:
+        m_Texture: {fileID: 2800000, guid: 9d0f3fc625466164795f584a068d3205, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap1:
+        m_Texture: {fileID: 2800000, guid: 9e209aa5a2e96634a93e11fbaf428c5c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _SelfGradientColor:
+        m_Texture: {fileID: 2800000, guid: c3be33c805866d7498686744669309af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WaveSimulationHeightMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WaveSimulationNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _CalculatedNormalScale: 0.314
+      _CausticAlphaStrength: 1
+      _CausticColorMax: 1
+      _CausticColorMin: 0
+      _CausticColorPower: 1
+      _CausticScale0: 1
+      _CausticScale1: 1
+      _CausticsNormalAffection: 16
+      _CausticsStrength: 0.01
+      _Cull: 0
+      _DepthMax: 100
+      _FoamThickness: 2.47
+      _HeightMapAmplitude: 0.11
+      _HeightMapUVScale0: 3
+      _HeightMapUVScale1: 3
+      _IsWaterSide: 0
+      _NoiseAffect: 0.15
+      _NoiseScale: 0.12
+      _NormalMapOffsetY: 0
+      _NormalScale0: 2
+      _NormalScale1: 5
+      _ReceiveShadowsOff: 1
+      _ReflectionAdditiveSpecular: 0
+      _ReflectionAlpha: 0.5
+      _ReflectionNormalPower: 0.8
+      _ReflectionOffset: 1.2
+      _ReflectionPositionYScale: 7.2
+      _RefractionMaxDist: 0.04
+      _RefractionOffset: 0.0286
+      _Simplified: 0
+      _SpecularIntensity: 0
+      _SpecularIntensity2: 0.062
+      _SpecularSmoothness: 218
+      _UseCaustics: 0
+      _UseNoise: 0
+      _UseOtherBlendMethod: 1
+      _UseReflection: 1
+      _UseRefraction: 1
+      _WaterPlaneY: 0.30999994
+      _WaveNormalUp: 0.1
+      _WaveNormalWeight: 2000
+      _WaveSimulationHeightAmplitude: 3
+      _ZWrite: 0
+      __dummy__: 0
+    m_Colors:
+      _CausticMapScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
+      _CausticsColor: {r: 1, g: 1, b: 1, a: 1}
+      _Color: {r: 0.33333337, g: 0.9473435, b: 1, a: 1}
+      _HeightMapUVSpeed: {r: -0.1, g: 0.1, b: 0, a: -0.05}
+      _NormalMapOffset: {r: 0, g: 0.1, b: 0, a: 1}
+      _NormalMapScrollSpeed: {r: -0.1, g: 0.1, b: 0, a: -0.05}
+      _ReflectionColor: {r: 0.43867922, g: 0.74245596, b: 1, a: 1}
+      _ShadowsColor: {r: 0, g: 0, b: 0, a: 0.3137255}
+      _SpecularColor: {r: 0.97708255, g: 1, b: 0.06132078, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

@@ -1,0 +1,1055 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: UITextTable_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 465a26f9e39380345841f6e2c1236a90, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 58655711232
+    m_Localized: "Частная демоверсия.\nНе продавать и не передавать третьим лицам.\nВсе права защищены авторским правом."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929262242131968
+    m_Localized: "Альфа-версия\nНе финальная версия игры"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929353493409792
+    m_Localized: 'Пролог: Уже взрослая Фокси рассказывает о своём самом дорогом воспоминании.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929984710995968
+    m_Localized: Нажми и удерживай клавишу "Пробел", чтобы пропустить обучение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930216500817920
+    m_Localized: Нажми и удерживай {ActionLeft#9342FF}, чтобы пропустить обучение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930408436363264
+    m_Localized: Нажми {ActionDown}, чтобы захватить объект
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930445891497984
+    m_Localized: Нажми и удерживай, чтобы повернуть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930475750748160
+    m_Localized: Используй правый стик для поворота
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930515617607680
+    m_Localized: Нажми на объекты, чтобы приблизиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930574610493440
+    m_Localized: Наведи курсор на объект и нажми {ActionDown}, чтобы приблизиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930776473956352
+    m_Localized: 'Глава 2: Фокси впервые прибывает в деревню'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931242293358592
+    m_Localized: Нажми, чтобы продолжить...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931294411780096
+    m_Localized: Крути колесико мыши, чтобы отдалиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931314938703872
+    m_Localized: Нажми {ZoomOut}, чтобы отдалиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931336300294144
+    m_Localized: Играть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931362095263744
+    m_Localized: Настройки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931378494992384
+    m_Localized: Титры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931469737881600
+    m_Localized: Подсказки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931483365175296
+    m_Localized: Субтитры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931495360884736
+    m_Localized: Вибрация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931572573827072
+    m_Localized: Очистить прогресс
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931587224530944
+    m_Localized: Вернуться на карту
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931604173713408
+    m_Localized: Отдалиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931651519016960
+    m_Localized: Приблизиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931675774676992
+    m_Localized: Перейти на панель объектов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931695089446912
+    m_Localized: Двигать курсор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931711715667968
+    m_Localized: Пауза
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931727851155456
+    m_Localized: Отмена / Назад
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931738152366080
+    m_Localized: Взаимодействовать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931762236059648
+    m_Localized: Поворот камеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931794234404864
+    m_Localized: Спасибо за игру!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931811586240512
+    m_Localized: Начать сначала
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931828287959040
+    m_Localized: Список желаний в <color=#6882BC>Steam</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931850077368320
+    m_Localized: Следите за нами, чтобы оставаться в курсе событий
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500933643767279616
+    m_Localized: Нажми {ActionDown}, чтобы продолжить...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500991849088577536
+    m_Localized: Начать сначала?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992118388060160
+    m_Localized: Да
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992213204496384
+    m_Localized: Нет
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992848855461888
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992975070457856
+    m_Localized: Уровень завершен!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 542566366692601856
+    m_Localized: Нет лимита
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646242044473344
+    m_Localized: Полный экран
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646331462840320
+    m_Localized: Оконный без рамки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646348353302528
+    m_Localized: Оконный
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647557239795712
+    m_Localized: Выкл.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647626101878784
+    m_Localized: Двойная буферизация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647753705189376
+    m_Localized: Тройная буферизация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733925555040256
+    m_Localized: Очень высокое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733898308841472
+    m_Localized: Высокое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733873491144704
+    m_Localized: Среднее
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733839307567104
+    m_Localized: Плохое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733779014447104
+    m_Localized: Очень плохое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543766833846120448
+    m_Localized: По умолчанию
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543767088398430208
+    m_Localized: Всегда активно
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543767921450119168
+    m_Localized: Тританопия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543768153692925952
+    m_Localized: Дейтеранопия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543768174790275072
+    m_Localized: Протанопия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373825851461632
+    m_Localized: Маленький
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373904616296448
+    m_Localized: Средний
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373941157072896
+    m_Localized: Большой
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544374276734947328
+    m_Localized: Прозрачный
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544374399904878592
+    m_Localized: Обычный
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544415329626198016
+    m_Localized: Своё
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591100732633227264
+    m_Localized: "Улыбнись этому моменту.\nМы уже были здесь, и мы обязательно встретимся снова.\nЧай всегда будет ароматным, варенье — сладким, а я навсегда останусь ребенком, смотрящим на звезды."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595471939114905600
+    m_Localized: Перезапустить уровень
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595473789348229120
+    m_Localized: Язык текста
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595474162322518016
+    m_Localized: Озвучка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595476495055990784
+    m_Localized: Размер субтитров
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595477057168224256
+    m_Localized: Фон субтитров
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595477497549172736
+    m_Localized: Анимация покачивания камеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595481723583082496
+    m_Localized: Сброс игрового прогресса
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482487621693440
+    m_Localized: Громкость голоса
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482458429337600
+    m_Localized: Громкость музыки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482410450694144
+    m_Localized: Громкость звуков
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482054782103552
+    m_Localized: Общая громкость
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595483739000680448
+    m_Localized: Полноэкранный режим
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595484336558977024
+    m_Localized: Разрешение экрана
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595484687546724352
+    m_Localized: Вертикальная синхронизация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485074601291776
+    m_Localized: Ограничение частоты кадров
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485543193128960
+    m_Localized: Яркость
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485655571116032
+    m_Localized: Контраст
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485779957395456
+    m_Localized: Предустановка качества графики
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486086657486848
+    m_Localized: Дополнительные настройки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486506339545088
+    m_Localized: Сглаживание
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486451415134208
+    m_Localized: Качество теней
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486537410949120
+    m_Localized: Отражения в воде
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486576111792128
+    m_Localized: Интерактивная вода
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486629077463040
+    m_Localized: Качество воды
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486667300155392
+    m_Localized: Глубина резкости
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486695645261824
+    m_Localized: Тени от облаков
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488813168996352
+    m_Localized: Вращение камеры с помощью гироскопа
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488774505902080
+    m_Localized: Инвертировать вращение камеры по вертикали
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488728150454272
+    m_Localized: Инвертировать вращение камеры по горизонтали
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488693002186752
+    m_Localized: Размер курсора геймпада
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488656880840704
+    m_Localized: Скорость вращения камеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488620373618688
+    m_Localized: Скорость перемещения курсора геймпада
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488528207982592
+    m_Localized: Вибрация геймпада
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595491800981450752
+    m_Localized: Параметры цветовой слепоты
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595491887291838464
+    m_Localized: Адаптивная помощь
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499287830867968
+    m_Localized: Общие
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499733530193920
+    m_Localized: Аудио
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499792963481600
+    m_Localized: Видео
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499819572146176
+    m_Localized: Управление
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499859686469632
+    m_Localized: Доступность
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595503614863618048
+    m_Localized: Сбросить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595648346252128256
+    m_Localized: Русский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595851007505215488
+    m_Localized: Применить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597054558792769536
+    m_Localized: Назад
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597055074679578624
+    m_Localized: Выбрать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597055672783134720
+    m_Localized: Изменить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597056110441979904
+    m_Localized: (Удерживать) Сбросить по умолчанию
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597617739726512128
+    m_Localized: Выйти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597634325640306688
+    m_Localized: Главное меню
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597722047717498880
+    m_Localized: Действие
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597779708039323648
+    m_Localized: Отмена
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597779926151520256
+    m_Localized: Внимание
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597780177109311488
+    m_Localized: Полностью сбросить прогресс и начать игру заново?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597976363690115072
+    m_Localized: Сбросить по умолчанию
+    m_Metadata:
+      m_Items: []
+  - m_Id: 599900791476305920
+    m_Localized: Настроить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 599954614819471360
+    m_Localized: Отрегулируй яркость экрана
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600299229524660224
+    m_Localized: Демоверсия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600646307766697984
+    m_Localized: Пауза
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600665817563365376
+    m_Localized: Подсказка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 607807433679847424
+    m_Localized: В желаемое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610003277644587008
+    m_Localized: Присоединиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610003918450352128
+    m_Localized: Отправить отзыв
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610004232649859072
+    m_Localized: Выйти в меню
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618422512393674752
+    m_Localized: Завершено!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618631822881087488
+    m_Localized: Для тебя!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618677529872719872
+    m_Localized: Громкость окружения
+    m_Metadata:
+      m_Items: []
+  - m_Id: 620433035331133440
+    m_Localized: 'Глава 1: Знакомство'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621224987546902528
+    m_Localized: Новая игра
+    m_Metadata:
+      m_Items: []
+  - m_Id: 648804532495867904
+    m_Localized: Демо завершено!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 645205303647035392
+    m_Localized: Завершить демо
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643625940086448128
+    m_Localized: Воспоминание
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626071812759552
+    m_Localized: Фокси
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626168806039552
+    m_Localized: Деревня
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626228969136128
+    m_Localized: Пыльный чердак
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626250481721344
+    m_Localized: Бен
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626266743037952
+    m_Localized: Конфликт
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626358132727808
+    m_Localized: Перемены
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626384502317056
+    m_Localized: Поход
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626401862541312
+    m_Localized: Пираты
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626419130490880
+    m_Localized: Остров Бена
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626448381566976
+    m_Localized: Наше лето
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626492358844416
+    m_Localized: Пельмени
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626518606798848
+    m_Localized: До свидания
+    m_Metadata:
+      m_Items: []
+  - m_Id: 645187364822736896
+    m_Localized: "Но потом я встретила Бена, \nи он стал моим лучшим другом. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209156014170112
+    m_Localized: Предыдущая страница / Следующая страница
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209290047348736
+    m_Localized: Выбрать закладку
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209580154773504
+    m_Localized: Закрыть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652771056181075968
+    m_Localized: Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652775859707731968
+    m_Localized: Блокнот
+    m_Metadata:
+      m_Items: []
+  - m_Id: 679608131463176192
+    m_Localized: Бета версия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691185235505995776
+    m_Localized: Слабо
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691186123431763968
+    m_Localized: Средне
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691186229262442496
+    m_Localized: Сильно
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691191675297751040
+    m_Localized: Подсказка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691994925106225152
+    m_Localized: Мертвая зона стика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692265827580534784
+    m_Localized: Магнетизм
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694800405889310720
+    m_Localized: Нажми {0} чтобы открыть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694800683380269056
+    m_Localized: Новая история!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 695910832375357440
+    m_Localized: Смещение камеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696948590376148992
+    m_Localized: Щелчок по объектам
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970256271564800
+    m_Localized: "<b>Нажми</b> на объект, чтобы \nприблизиться и вращаться вокруг него."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696971606770343936
+    m_Localized: "Нажми {0}, чтобы приблизиться к \nобъекту и вращаться вокруг него."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696951609876570112
+    m_Localized: Панорама
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970623675817984
+    m_Localized: Двигай камеру, удерживая <b>среднюю</b> кнопку мыши.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697003871403532288
+    m_Localized: "Удерживай {0} и двигай <b>левый стик</b>,\nчтобы перемещать камеру."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696952031370567680
+    m_Localized: Используй колёсико мыши для приближения и отдаления.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970826378141696
+    m_Localized: Вращение камеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970936705114112
+    m_Localized: Удерживай <b>левую</b> или <b>правую</b> кнопку мыши, чтобы вращать камеру.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006165461327872
+    m_Localized: Двигай <b>правый стик</b>, чтобы вращать камеру.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006611110322176
+    m_Localized: Панель объектов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006722221629440
+    m_Localized: "Используй <b>кнопки-стрелки</b>\nили <b>колёсико</b> мыши,\nчтобы прокрутить объекты."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007381771739136
+    m_Localized: "Используй <b>левый стик</b> (или {0}),\nчтобы прокрутить объекты."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007269293088768
+    m_Localized: "<b>Перетащи</b> объект из панельки\nили <b>щелкни по нему</b>, чтобы взять."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007209876578304
+    m_Localized: Взятие объекта
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007462956687360
+    m_Localized: "Выбрать\nпанельку с объектами"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007594691387392
+    m_Localized: Нажми {0}, чтобы быстро перейти в панельку с объектами.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007714925305856
+    m_Localized: "Приближение /\nОтдаление"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007758420238336
+    m_Localized: Используй колёсико мыши, чтобы приблизиться / отдалиться.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007858018181120
+    m_Localized: Кнопка лупы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697008001283022848
+    m_Localized: Нажми на лупу, чтобы отдалиться.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697008088990113792
+    m_Localized: "Нажми {0}, чтобы приблизиться.\nНажми {1}, чтобы отдалиться."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697067317964857344
+    m_Localized: Возьми ключ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525365279416320
+    m_Localized: Предоставляет альтернативные цветовые схемы.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698526043863277568
+    m_Localized: Регулирует, насколько легко детали притягиваются к своему месту.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525952217735168
+    m_Localized: Регулирует, насколько явно подсказка показывает, куда ставить деталь.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525851734794240
+    m_Localized: Показывает более простые детали первыми или автоматически подстраивается.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714432408225865728
+    m_Localized: Управление курсором гироскопом
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433828735967232
+    m_Localized: Масштаб рендера
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433144045199360
+    m_Localized: Нажми на подсказку
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433751531413504
+    m_Localized: Нажми {0}, чтобы включить подсказку
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433778475622400
+    m_Localized: "Возьми любой объект,\nчтобы найти его место"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433804383838208
+    m_Localized: Прокрути объекты в панельке
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265083712135168
+    m_Localized: "Фокси, можешь пожалуйста закрыть кран,\nа то вода затопит грядки?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265129845284864
+    m_Localized: 'Ага '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265155698974720
+    m_Localized: 'Глава 3: Дальний родсвенник'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265170488090624
+    m_Localized: 'Глава 4: Фокси отправляется в поход'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265238419038208
+    m_Localized: 'Глава 5: Лето которое казалось бесконечным'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265257465372672
+    m_Localized: 'Глава 6: Мы обязательно встретимся снова '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265270710984704
+    m_Localized: Нажми, если не хочешь помощь от Фокси
+    m_Metadata:
+      m_Items: []
+  - m_Id: 734654950664331264
+    m_Localized: Нажми, если хочешь играть с Фокси
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722273371853971456
+    m_Localized: Достижение раблокировано
+    m_Metadata:
+      m_Items: []
+  - m_Id: 736881916268273664
+    m_Localized: Наведи курсор на объект и нажми {ActionDown}, чтобы приблизиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 736881725008011264
+    m_Localized: Нажми на объекты, чтобы приблизиться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 742952806185721856
+    m_Localized: Фокус на предметах
+    m_Metadata:
+      m_Items: []
+  - m_Id: 742953928631803904
+    m_Localized: "Нажми на лупу,\nчтобы отдалиться."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744279837171277824
+    m_Localized: Язык озвучки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744282847800745984
+    m_Localized: Английский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744285920027762688
+    m_Localized: Немецкий
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744285980715147264
+    m_Localized: Французский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286054413262848
+    m_Localized: Русский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286085644050432
+    m_Localized: Корейский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286105374056448
+    m_Localized: Испанский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286175083388928
+    m_Localized: Японский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286197669715968
+    m_Localized: Китайский
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627340927524864
+    m_Localized: Размер курсора
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627344459128832
+    m_Localized: Скорость перемещения курсора
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627351312621568
+    m_Localized: Мертвая зона мини-джойстика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627387765317632
+    m_Localized: Вибрация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627393687674880
+    m_Localized: Используй правый мини-джойстик для поворота
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627396556578816
+    m_Localized: "Удерживай {0} и двигай <b>левый мини-джойстик</b>,\n чтобы перемещать камеру."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627398506930176
+    m_Localized: "Двигай <b>правый мини-джойстик</b>,\n чтобы вращать камеру."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627400327258112
+    m_Localized: "Используй <b>левый мини-джойстик</b> (или {0}),\n чтобы прокрутить объекты."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627401652658176
+    m_Localized: Размер курсора
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627402634125312
+    m_Localized: Скорость перемещения курсора
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627403653341184
+    m_Localized: Мертвая зона джойстика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627481088581632
+    m_Localized: Вибрация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627516375261184
+    m_Localized: Используй правый джойстик для поворота
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627664987840512
+    m_Localized: "Удерживай {0} и двигай <b>левый джойстик</b>,\n чтобы перемещать камеру."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628089220718592
+    m_Localized: "Двигай <b>правый джойстик</b>,\n чтобы вращать камеру."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628091108155392
+    m_Localized: "Используй <b>левый джойстик</b> (или {0}),\n чтобы прокрутить объекты."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628091917656064
+    m_Localized: Приз разблокирован
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746657659714035712
+    m_Localized: Контроллер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746988297008734208
+    m_Localized: Сброс уровней
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746988385424662528
+    m_Localized: Сброс уровней и настроек
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739878570688798720
+    m_Localized: "Набор поддержки\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739728244748869632
+    m_Localized: Дополнение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739840324642562048
+    m_Localized: Дополнение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739878975292334080
+    m_Localized: Официальный саундтрек
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764626393560801280
+    m_Localized: Удерживайте {0}, чтобы пропустить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764626859187265536
+    m_Localized: "<b>Тимур:</b> Проверка... Проверка....\nО! Наконец-то заработало!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627037893976064
+    m_Localized: '<b>Тимур:</b> Приём? Кто на связи?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627051710013440
+    m_Localized: '<b>Юлия:</b> (неразборчиво)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627061252055040
+    m_Localized: "<b>Матильда:</b> Приём? Приём???\nЯ здесь!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627119724847104
+    m_Localized: "<b>Тимур:</b> Нет, погодите... \nМне показалось, я слышал кого-то ещё..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627154369798144
+    m_Localized: "<b>Дон:</b> О, да,\nя тоже вроде кого-то слышал!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627419500142592
+    m_Localized: "<b>Дон:</b> А, нет, точно!\nУ озера кто-то есть!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627507031072768
+    m_Localized: "<b>Матильда:</b> А-а...\nМожет, кто-то запустил игру?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627519018393600
+    m_Localized: '<b>Юлия:</b> Да! Похоже на то!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627531530002432
+    m_Localized: "<b>Матильда:</b> Смотрите!\nИгрок уже здесь!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627561204703232
+    m_Localized: "<b>Дон:</b> Впечатляет,\nчто кто-то сумел дойти так далеко!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627568121110528
+    m_Localized: "<b>Юлия:</b> Эй! Если ты нас слышишь,\nспасибо за игру!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627579944853504
+    m_Localized: (шум)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764641717379162112
+    m_Localized: Вкл.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775667720087953408
+    m_Localized: Полная версия
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

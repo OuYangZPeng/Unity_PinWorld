@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water_Stars_Normal
+  m_Shader: {fileID: 4800000, guid: d67db6d1deff62542ac3a5925879d223, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _UseCaustics
+  - _UseOtherBlendMethod
+  - _UseReflection
+  - _UseRefraction
+  - _WAVES_COUNT_6
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _CausticMap0:
+        m_Texture: {fileID: 2800000, guid: 8b082937589153b4a8e706a0385abfa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _CausticMap1:
+        m_Texture: {fileID: 2800000, guid: 8b082937589153b4a8e706a0385abfa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FoamGradientColor:
+        m_Texture: {fileID: 2800000, guid: d6c6a9d1a9610bd458c64b1f0cd37ea5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _GradientColor:
+        m_Texture: {fileID: 2800000, guid: 685739affa98e6542821140083b0a10a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _HeightMap1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap0:
+        m_Texture: {fileID: 2800000, guid: 9d0f3fc625466164795f584a068d3205, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap1:
+        m_Texture: {fileID: 2800000, guid: 9e209aa5a2e96634a93e11fbaf428c5c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _SelfGradientColor:
+        m_Texture: {fileID: 2800000, guid: c3be33c805866d7498686744669309af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WaveSimulationHeightMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WaveSimulationNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _CalculatedNormalScale: 0.314
+      _CausticAlphaStrength: 0.12
+      _CausticColorMax: 0.14
+      _CausticColorMin: 0.064
+      _CausticColorPower: 0.44
+      _CausticScale0: 0.02
+      _CausticScale1: 0.01
+      _CausticsNormalAffection: 16
+      _CausticsStrength: 0.466
+      _Cull: 0
+      _DepthMax: 100
+      _FoamThickness: 0.99
+      _HeightMapAmplitude: 0.11
+      _HeightMapUVScale0: 3
+      _HeightMapUVScale1: 3
+      _IsWaterSide: 0
+      _NoiseAffect: 0.15
+      _NoiseScale: 0.12
+      _NormalMapOffsetY: 0
+      _NormalScale0: 2
+      _NormalScale1: 5
+      _ReceiveShadowsOff: 1
+      _ReflectionAdditiveSpecular: 0
+      _ReflectionAlpha: 0.022
+      _ReflectionNormalPower: 0.8
+      _ReflectionOffset: 1.2
+      _ReflectionPositionYScale: 7.2
+      _RefractionMaxDist: 0.04
+      _RefractionOffset: 0.0286
+      _Simplified: 0
+      _SpecularIntensity: 0
+      _SpecularIntensity2: 0.241
+      _SpecularSmoothness: 218
+      _UseCaustics: 1
+      _UseNoise: 0
+      _UseOtherBlendMethod: 1
+      _UseReflection: 1
+      _UseRefraction: 1
+      _WaterPlaneY: 1.4520342
+      _WaveNormalUp: 0.1
+      _WaveNormalWeight: 2000
+      _WaveSimulationHeightAmplitude: 3
+      _ZWrite: 1
+      __dummy__: 0
+    m_Colors:
+      _CausticMapScrollSpeed: {r: -0.05, g: 0.02, b: 0.04, a: -0.02}
+      _CausticsColor: {r: 0, g: 0.3799127, b: 0.6792453, a: 1}
+      _Color: {r: 0, g: 0.21433927, b: 0.3679245, a: 0.101960786}
+      _HeightMapUVSpeed: {r: -0.1, g: 0.1, b: 0, a: -0.05}
+      _NormalMapOffset: {r: 0, g: 0.1, b: 0, a: 1}
+      _NormalMapScrollSpeed: {r: -0.1, g: 0.1, b: 0, a: -0.05}
+      _ReflectionColor: {r: 0.5801887, g: 0.69573313, b: 1, a: 1}
+      _ShadowsColor: {r: 0, g: 0, b: 0, a: 0.3137255}
+      _SpecularColor: {r: 0.019223915, g: 0.2163177, b: 0.4528302, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4df4c60358f6509a2c33ba49c44b3ff, type: 3}
+  m_Name: Achievement_20_HandsOnDeck
+  m_EditorClassIdentifier:
+  m_internalId: HandsOnDeck
+  m_type: 0
+  _maxProgress: 1
+  m_legacyInternalIds: []
+  m_platformIds:
+    steam: ACH_HANDS_ON_DECK
+    gog:
+    epic:
+    playstation:
+    nintendo:
+    xbox:
+    mac:
+  m_steamStatName:
+  m_iconUnlocked: {fileID: 21300000, guid: 4ef1aec7c3460c04caa64ca2c941f043, type: 2}
+  m_iconLocked: {fileID: 21300000, guid: 0284d5d23d8bc0147b766686a7f24bcc, type: 2}
+  m_name:
+    m_TableReference:
+      m_TableCollectionName: GUID:c58895d847681b44c84c3162ac649f7d
+    m_TableEntryReference:
+      m_KeyId: 10534939549696
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_description:
+    m_TableReference:
+      m_TableCollectionName: GUID:c58895d847681b44c84c3162ac649f7d
+    m_TableEntryReference:
+      m_KeyId: 10539716861952
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_nameFormat: '{0}'
+  m_descriptionFormat: '{0}'
+  m_showAtProgressValues:
+  references:
+    version: 2
+    RefIds: []

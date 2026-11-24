@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e7de36fe7f3e48eb095275ef126a2ff, type: 3}
+  m_Name: SettingsScreenConfig
+  m_EditorClassIdentifier:
+  m_languagesStringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+    m_TableEntryReference:
+      m_KeyId: 595648346252128256
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_sliderChangeSound: {fileID: 11400000, guid: 27694bd186e5365489c00d414fa3cd54, type: 2}
+  m_languageNames:
+  - m_locale: {fileID: 11400000, guid: fee25e1ffc6b7eb4396833bdde1a9727, type: 2}
+  - m_locale: {fileID: 11400000, guid: 7bd0eca5c6287bd419f80d9cb1fc75f1, type: 2}
+  - m_locale: {fileID: 11400000, guid: 832a0d5edba08b44595d73a5b99a7a5f, type: 2}
+  - m_locale: {fileID: 11400000, guid: df47003ca8741ab4daf311892a8481dd, type: 2}
+  - m_locale: {fileID: 11400000, guid: cedfba24f42ccfa4b9befbc9fc57e99d, type: 2}
+  - m_locale: {fileID: 11400000, guid: de8c4d1f36b11764e8146df8690d61d5, type: 2}
+  - m_locale: {fileID: 11400000, guid: 3d32e372c07df10448d4651342bb5d5c, type: 2}
+  - m_locale: {fileID: 11400000, guid: 04473a8016d0a034184f902166814ec8, type: 2}
+  - m_locale: {fileID: 11400000, guid: 902bad91d382b1243ac09eb83af796b1, type: 2}
+  - m_locale: {fileID: 11400000, guid: 941cde2c661efc647af0b8164f28e20f, type: 2}
+  - m_locale: {fileID: 11400000, guid: 2c244904ff3cbe34cb7dfa6e97332570, type: 2}
+  - m_locale: {fileID: 11400000, guid: 3416b5b0734db5047b09ce61ddb48be8, type: 2}
+  - m_locale: {fileID: 11400000, guid: a64a51437d7fa87469cb5db1bbcd7609, type: 2}
+  - m_locale: {fileID: 11400000, guid: ff65780f3176c3d49bbd9a942ef49973, type: 2}
+  - m_locale: {fileID: 11400000, guid: 46618f6f15823b8438b208f42044375f, type: 2}
+  - m_locale: {fileID: 11400000, guid: ccdd38d29f867684baf320754b34efb4, type: 2}
+  - m_locale: {fileID: 11400000, guid: a4cdc37aa5b80ee4d9bde567c4be707a, type: 2}
+  - m_locale: {fileID: 11400000, guid: c9bd57381b622864a81e513d22627c12, type: 2}
+  - m_locale: {fileID: 11400000, guid: 7a9dfe5147723d24bbc0c9880e5e30fc, type: 2}
+  m_voiceLanguageNames:
+  - m_localeCode: en
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744282847800745984
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: fr
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744285980715147264
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: de
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744285920027762688
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: ru
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744286054413262848
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: ko
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744286085644050432
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: es
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744286105374056448
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: ja
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744286175083388928
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - m_localeCode: zh
+    m_languageStringReference:
+      m_TableReference:
+        m_TableCollectionName: GUID:a69852258e7d6ff45aac81481a21f183
+      m_TableEntryReference:
+        m_KeyId: 744286197669715968
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

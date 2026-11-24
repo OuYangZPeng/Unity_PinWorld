@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d16a4acbcf93458019e33c8a9fc42b28, type: 3}
+  m_Name: DefaultGamepadGlyphsMap
+  m_EditorClassIdentifier:
+  UseTemplateIds: 1
+  DefaultSpriteAsset: {fileID: 11400000, guid: 86890c329d4c14749b8c4481f8bef566, type: 2}
+  _inputIcons: []
+  _actionIconOverrides:
+  - ActionId: 10
+    InputIcon:
+      Comment: North
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 7c3c0d79e2df03f4585fc5a6d5842c3e, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: Y
+  - ActionId: 9
+    InputIcon:
+      Comment: South
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: bcb44c4a7e19b824a9990c44d4e97119, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: A
+  - ActionId: 11
+    InputIcon:
+      Comment: West
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 7a0d4d723c2127e44bbfca3e63d9b99f, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: X
+  - ActionId: 12
+    InputIcon:
+      Comment: East
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: d5a2240754ffb994cac75c420aa842e9, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: B
+  - ActionId: 5
+    InputIcon:
+      Comment: DPad Left
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 2a82d587d0981ea40a572f15c77eadb9, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: DPad Left
+  - ActionId: 6
+    InputIcon:
+      Comment: DPad Right
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: e49d4d6c7457e9741b712ac1cade70b7, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: DPad Right
+  - ActionId: 14
+    InputIcon:
+      Comment: Right Trigger
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: e95f18f8015ed58419fe60f2646a4035, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: RT
+  - ActionId: 15
+    InputIcon:
+      Comment: Left Trigger
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 4aba4bd42a4a8cd449342b26bac1ce8c, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: LT
+  - ActionId: 24
+    InputIcon:
+      Comment: UITabPrev
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: a823fb2370f884847b0d7de6e6ab1af0, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: LB
+  - ActionId: 25
+    InputIcon:
+      Comment: UITabNext
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: ca396436e8fcf664182d1920debbbdca, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: RB
+  - ActionId: 23
+    InputIcon:
+      Comment: Pause
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 0d2866ccea5ee5145afb23a20655ce6c, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: Pause
+  _namedIconOverrides:
+  - SpriteName: DPad Horizontal
+    InputIcon:
+      Comment:
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 73d908b88ee6b184aafce3f9f368a853, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel:
+  - SpriteName: DPad Vertical
+    InputIcon:
+      Comment:
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 790dae53e9e2a9c4e8ae27fb5fb98917, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel:
+  _tiltIcon:
+    Comment:
+    InputId: 0
+    SpriteAsset: {fileID: 0}
+    IconSprite: {fileID: 0}
+    IconColor: {r: 1, g: 1, b: 1, a: 1}
+    IconLabel:
+  _hardwareMap: {fileID: 11400000, guid: 53b25187dc2bc624d8ea6694ffa05c00, type: 2}

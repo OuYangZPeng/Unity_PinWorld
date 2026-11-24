@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WaterBubble
+  m_Shader: {fileID: 4800000, guid: 3343f32297ca1294eb5095c261c59a11, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _UseOtherBlendMethod
+  - _UseRefraction
+  m_InvalidKeywords:
+  - _IsWaterSide
+  - _UseReflection
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: 3001
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: {}
+    m_Ints: {}
+    m_Floats:
+      _BottomLightNormalOffset: 0.127
+      _Cull: 2
+      _DisplacementAmplitude: 0.063
+      _DisplacementAnimMaxValue: 0.947
+      _DisplacementAnimMinValue: 0.067
+      _DisplacementAnimSpeed: -5
+      _DisplacementNoiseOffsetScale: 0.2
+      _ReceiveShadowsOff: 1
+      _RefractionOffsetMax: 0.02
+      _RefractionOffsetMin: 0.2
+      _SelfShadowIntensity: 0.12
+      _SpecularIntensity: 1
+      _SpecularSmoothness: 300
+      _SpreadDistance: 1
+      _SpreadIntensity: 1.43
+      _UseOtherBlendMethod: 1
+      _UseRefraction: 1
+      _WaterPlaneY: 4.593167
+      __dummy__: 0
+    m_Colors:
+      _BottomLightColor: {r: 0.0024450833, g: 0.42299998, b: 0.36920804, a: 1}
+      _Color: {r: 0.51067996, g: 0.6135524, b: 0.7169812, a: 0.28235295}
+      _ShadowsColor: {r: 0, g: 0, b: 0, a: 0.105882354}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

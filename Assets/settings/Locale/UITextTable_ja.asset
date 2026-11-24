@@ -1,0 +1,1055 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: UITextTable_ja
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ja
+  m_SharedData: {fileID: 11400000, guid: 465a26f9e39380345841f6e2c1236a90, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 58655711232
+    m_Localized: "プライベートデモ版\n第三者への販売または譲渡は禁止されています。\n著作権によりすべての権利は留保されています。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929262242131968
+    m_Localized: "アルファ版\nゲームの内容は変更する場合があります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929353493409792
+    m_Localized: "序章\n大人になったフォクシー、\n一番大切な思い出を振り返る"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500929984710995968
+    m_Localized: スペースキー長押しでチュートリアルをスキップ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930216500817920
+    m_Localized: '{ActionLeft#9342FF} 長押しでチュートリアルをスキップ'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930408436363264
+    m_Localized: '{ActionDown} を押してオブジェクトをつかむ'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930445891497984
+    m_Localized: ドラッグで回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930475750748160
+    m_Localized: 右スティックで回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930515617607680
+    m_Localized: オブジェクトをクリックしてズームイン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930574610493440
+    m_Localized: オブジェクトの上にカーソルを移動し、{ActionDown} を押してズームイン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500930776473956352
+    m_Localized: "第2章\nフォクシー初めて村へ行く"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931242293358592
+    m_Localized: クリックして続行…
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931294411780096
+    m_Localized: ホイールを回してズームアウト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931314938703872
+    m_Localized: '{ZoomOut} を押してズームアウト'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931336300294144
+    m_Localized: プレイ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931362095263744
+    m_Localized: 設定
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931378494992384
+    m_Localized: クレジット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931469737881600
+    m_Localized: ヒント
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931483365175296
+    m_Localized: 字幕
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931495360884736
+    m_Localized: 振動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931572573827072
+    m_Localized: 進捗をクリア
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931587224530944
+    m_Localized: マップに戻る
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931604173713408
+    m_Localized: ズームアウト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931651519016960
+    m_Localized: ズームイン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931675774676992
+    m_Localized: ピースパネルへ移動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931695089446912
+    m_Localized: カーソル移動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931711715667968
+    m_Localized: 一時停止
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931727851155456
+    m_Localized: キャンセル／戻る
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931738152366080
+    m_Localized: インタラクト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931762236059648
+    m_Localized: カメラ回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931794234404864
+    m_Localized: プレイしてくれてありがとう！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931811586240512
+    m_Localized: ゲームをリセット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931828287959040
+    m_Localized: '<color=#6882BC>Steam</color>ウィッシュリストに登録'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500931850077368320
+    m_Localized: '<color=#E96DB4>フォロー</color>して最新情報を入手'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500933643767279616
+    m_Localized: '{ActionDown} を押して続行…'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500991849088577536
+    m_Localized: 最初からやり直しますか？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992118388060160
+    m_Localized: はい
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992213204496384
+    m_Localized: いいえ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992848855461888
+    m_Localized: 続ける
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500992975070457856
+    m_Localized: ステージクリア！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 542566366692601856
+    m_Localized: 制限なし
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591100732633227264
+    m_Localized: "さあ笑って。僕らはここに一緒にいたし、きっとまた会えるさ。\n紅茶はいつでも香り高く、ジャムは甘いまま。\nそして僕は、いつまでも星を見上げる子どものままだよ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595471939114905600
+    m_Localized: ステージの最初から
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595473789348229120
+    m_Localized: テキスト言語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595474162322518016
+    m_Localized: セリフ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595476495055990784
+    m_Localized: 字幕サイズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595477057168224256
+    m_Localized: 字幕の背景
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595477497549172736
+    m_Localized: カメラ待機アニメーション
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595481723583082496
+    m_Localized: ゲーム進捗状況をリセット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482054782103552
+    m_Localized: マスターボリューム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482410450694144
+    m_Localized: 効果音ボリューム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482458429337600
+    m_Localized: 音楽ボリューム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595482487621693440
+    m_Localized: ボイスボリューム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595483739000680448
+    m_Localized: フルスクリーンモード
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595484336558977024
+    m_Localized: 画面解像度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595484687546724352
+    m_Localized: 垂直同期
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485074601291776
+    m_Localized: フレームレート制限
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485543193128960
+    m_Localized: 明るさ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485655571116032
+    m_Localized: コントラスト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595485779957395456
+    m_Localized: グラフィック品質プリセット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486086657486848
+    m_Localized: 詳細設定
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486506339545088
+    m_Localized: アンチエイリアス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486451415134208
+    m_Localized: シャドウ品質
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486537410949120
+    m_Localized: 水の反射
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486576111792128
+    m_Localized: 反応型の水
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486629077463040
+    m_Localized: 水の品質
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486667300155392
+    m_Localized: 被写界深度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595486695645261824
+    m_Localized: クラウドシャドウ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488813168996352
+    m_Localized: ジャイロセンサーによるカメラ回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488774505902080
+    m_Localized: カメラを垂直方向に反転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488728150454272
+    m_Localized: カメラを水平方向に反転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488693002186752
+    m_Localized: コントローラーのカーソルサイズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488656880840704
+    m_Localized: カメラ回転速度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488620373618688
+    m_Localized: コントローラーのカーソル速度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595488528207982592
+    m_Localized: コントローラーの振動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595491800981450752
+    m_Localized: 色覚異常設定
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595491887291838464
+    m_Localized: 適応支援
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499287830867968
+    m_Localized: 全般
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499733530193920
+    m_Localized: 音声
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499792963481600
+    m_Localized: 映像
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499819572146176
+    m_Localized: 操作
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595499859686469632
+    m_Localized: アクセシビリティ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733779014447104
+    m_Localized: 最低
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733839307567104
+    m_Localized: 低
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733873491144704
+    m_Localized: 中
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733898308841472
+    m_Localized: 高
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543733925555040256
+    m_Localized: 最高
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544415329626198016
+    m_Localized: カスタム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373825851461632
+    m_Localized: 小
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373904616296448
+    m_Localized: 中
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544373941157072896
+    m_Localized: 大
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646242044473344
+    m_Localized: フルスクリーン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646331462840320
+    m_Localized: フルスクリーン（ウィンドウ表示）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543646348353302528
+    m_Localized: ウィンドウ表示
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647557239795712
+    m_Localized: オフ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647626101878784
+    m_Localized: 二重バッファリング
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543647753705189376
+    m_Localized: 三重バッファリング
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543766833846120448
+    m_Localized: デフォルト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543767088398430208
+    m_Localized: 常に有効
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543767921450119168
+    m_Localized: 3型色覚
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543768153692925952
+    m_Localized: 2型色覚
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543768174790275072
+    m_Localized: 1型色覚
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544374276734947328
+    m_Localized: 透明
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544374399904878592
+    m_Localized: デフォルト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595503614863618048
+    m_Localized: リセット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595648346252128256
+    m_Localized: 日本語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595851007505215488
+    m_Localized: 適用
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597054558792769536
+    m_Localized: 戻る
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597055074679578624
+    m_Localized: 選択
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597055672783134720
+    m_Localized: 変更
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597056110441979904
+    m_Localized: (長押しで)デフォルトに戻す
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597617739726512128
+    m_Localized: 終了
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597634325640306688
+    m_Localized: メインメニュー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597722047717498880
+    m_Localized: 確認
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597779708039323648
+    m_Localized: キャンセル
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597779926151520256
+    m_Localized: 注意
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597780177109311488
+    m_Localized: "本当に進行状況をリセットして\n最初からゲームを始めますか？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597976363690115072
+    m_Localized: デフォルトに戻す
+    m_Metadata:
+      m_Items: []
+  - m_Id: 599900791476305920
+    m_Localized: 調整
+    m_Metadata:
+      m_Items: []
+  - m_Id: 599954614819471360
+    m_Localized: 画面の明るさを調整してください
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600299229524660224
+    m_Localized: デモ版
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600646307766697984
+    m_Localized: 一時停止
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600665817563365376
+    m_Localized: ヒント
+    m_Metadata:
+      m_Items: []
+  - m_Id: 607807433679847424
+    m_Localized: ウィッシュリスト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610003277644587008
+    m_Localized: つながろう
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610003918450352128
+    m_Localized: フィードバック送信
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610004232649859072
+    m_Localized: メニューに戻る
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618422512393674752
+    m_Localized: 完了！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618631822881087488
+    m_Localized: プレゼント！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618677529872719872
+    m_Localized: 環境音ボリューム
+    m_Metadata:
+      m_Items: []
+  - m_Id: 620433035331133440
+    m_Localized: "第1章\nフォクシーとの出会い"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621224987546902528
+    m_Localized: はじめから
+    m_Metadata:
+      m_Items: []
+  - m_Id: 648804532495867904
+    m_Localized: デモクリア
+    m_Metadata:
+      m_Items: []
+  - m_Id: 645205303647035392
+    m_Localized: デモ完了
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643625940086448128
+    m_Localized: 思い出
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626071812759552
+    m_Localized: フォクシー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626168806039552
+    m_Localized: 村
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626228969136128
+    m_Localized: ほこりまみれの隠れ家
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626250481721344
+    m_Localized: ベン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626266743037952
+    m_Localized: 衝突
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626358132727808
+    m_Localized: 変化
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626384502317056
+    m_Localized: 冒険
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626401862541312
+    m_Localized: 海賊
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626419130490880
+    m_Localized: 秘密の島
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626448381566976
+    m_Localized: 最高の夏
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626492358844416
+    m_Localized: 肉まん
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643626518606798848
+    m_Localized: さよなら
+    m_Metadata:
+      m_Items: []
+  - m_Id: 645187364822736896
+    m_Localized: "でも、そんな時親友の\nベンに出会ったの……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209156014170112
+    m_Localized: 前のページ / 次のページ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209290047348736
+    m_Localized: タブ切替
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646209580154773504
+    m_Localized: 閉じる
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652771056181075968
+    m_Localized: Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652775859707731968
+    m_Localized: ストーリーブック
+    m_Metadata:
+      m_Items: []
+  - m_Id: 679608131463176192
+    m_Localized: DO NOT TRANSLATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 695910832375357440
+    m_Localized: カメラ移動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691191675297751040
+    m_Localized: ヒント
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691185235505995776
+    m_Localized: 弱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691186123431763968
+    m_Localized: 中
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691186229262442496
+    m_Localized: 強
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692265827580534784
+    m_Localized: 吸い付き
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691994925106225152
+    m_Localized: スティックのデッドゾーン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694800405889310720
+    m_Localized: '{0}を押して開く'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694800683380269056
+    m_Localized: 新ストーリー！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696948590376148992
+    m_Localized: オブジェクトをクリック
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970256271564800
+    m_Localized: "オブジェクトを<b>クリック</b>して\nフォーカスし、\nその周りを回転させます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696971606770343936
+    m_Localized: "{0}を押してオブジェクトにフォーカスし、\nその周りを回転させます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696951609876570112
+    m_Localized: カメラ移動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970623675817984
+    m_Localized: "<b>マウスホイールをクリック</b>\nしながらカメラを移動できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697003871403532288
+    m_Localized: "{0}を押しながら<b>左スティック</b>\nでカメラを移動できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696952031370567680
+    m_Localized: "マウスホイールで\nズームイン／アウトできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970826378141696
+    m_Localized: カメラ回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696970936705114112
+    m_Localized: "<b>左</b>または<b>右</b>ドラッグで\nカメラを回転できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006165461327872
+    m_Localized: "<b>右スティック</b>を動かして\nカメラを回転できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006611110322176
+    m_Localized: ピースパネル
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697006722221629440
+    m_Localized: "<b>方向キー</b>または\n<b>マウスホイール</b>で\nピースをスクロールできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007381771739136
+    m_Localized: "<b>左スティック</b>\n（または{0}）で\nピースをスクロールできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007269293088768
+    m_Localized: "ピースパネルから\nピースを<b>ドラッグ</b>するか、\n<b>クリック</b>して手に取ります"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007209876578304
+    m_Localized: ピースをつかむ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007462956687360
+    m_Localized: ピースパネルを選択
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007594691387392
+    m_Localized: "{0}を押すと素早く\nピースパネルに移動できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007714925305856
+    m_Localized: ズームイン／アウト
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007758420238336
+    m_Localized: "マウスホイールで\nズームイン／アウトできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697007858018181120
+    m_Localized: 虫眼鏡アイコン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697008001283022848
+    m_Localized: "虫眼鏡アイコンをクリックすると\n元の表示に戻ります"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697008088990113792
+    m_Localized: "{0}を押すとカーソルがある\nエリアをズームインでき\n{1}を押すとズームアウトします"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697067317964857344
+    m_Localized: 鍵を取る
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525365279416320
+    m_Localized: 異なる配色を提供します
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525851734794240
+    m_Localized: 簡単なピースを最初に表示するか、自動で調整します（デフォルト）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698525952217735168
+    m_Localized: ピースの配置場所を示すヒントの明瞭さを調整します
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698526043863277568
+    m_Localized: ピースのはまりやすさを調整します
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714432408225865728
+    m_Localized: ジャイロセンサーによるカーソル操作
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433828735967232
+    m_Localized: レンダリングスケール
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433144045199360
+    m_Localized: ヒントボタンをクリック
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433751531413504
+    m_Localized: '{0}を押してヒントを有効'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433778475622400
+    m_Localized: "パネルからピースをドラッグして\n配置場所をを確認"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714433804383838208
+    m_Localized: パネル内のピースをスクロール
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265083712135168
+    m_Localized: フォクシー、蛇口を閉めてね。じゃないと、花壇があふれちゃうよ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265129845284864
+    m_Localized: うん。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265155698974720
+    m_Localized: 第3章：とってもヘンな親戚
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265170488090624
+    m_Localized: 第4章：初めての冒険
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265238419038208
+    m_Localized: 第5章：終わらない夏
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265257465372672
+    m_Localized: 第6章：きっとまた会える
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722265270710984704
+    m_Localized: "フォクシーの助けなしで遊ぶなら\nこの足を押してね"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722273371853971456
+    m_Localized: 実績が解除されました
+    m_Metadata:
+      m_Items: []
+  - m_Id: 736881916268273664
+    m_Localized: オブジェクトの上にカーソルを移動し、{ActionDown} を押してズームイン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 736881725008011264
+    m_Localized: オブジェクトをクリックしてズームイン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 742952806185721856
+    m_Localized: オブジェクトにフォーカス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 742953928631803904
+    m_Localized: "虫眼鏡アイコンを押すと\n元の表示に戻ります"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 734654950664331264
+    m_Localized: "フォクシーと一緒に遊ぶなら\nこの足を押してね"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739728244748869632
+    m_Localized: ボーナスコンテンツ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739840324642562048
+    m_Localized: ボーナスコンテンツ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739878570688798720
+    m_Localized: サポーターパック
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739878975292334080
+    m_Localized: サウンドトラックパック
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744279837171277824
+    m_Localized: 音声言語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744282847800745984
+    m_Localized: 英語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744285920027762688
+    m_Localized: ドイツ語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744285980715147264
+    m_Localized: フランス語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286054413262848
+    m_Localized: ロシア語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286085644050432
+    m_Localized: 韓国語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286105374056448
+    m_Localized: スペイン語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286175083388928
+    m_Localized: 日本語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627340927524864
+    m_Localized: カーソルサイズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627344459128832
+    m_Localized: カーソル速度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627351312621568
+    m_Localized: スティックのデッドゾーン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627387765317632
+    m_Localized: 振動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627393687674880
+    m_Localized: Rスティックで回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627396556578816
+    m_Localized: "{0}を押しながら<b>Lスティック</b>\nでカメラを移動できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627398506930176
+    m_Localized: "<b>Rスティック</b>を動かして\nカメラを回転できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627400327258112
+    m_Localized: "<b>Lスティック</b>\n（または{0}）で\nピースをスクロールできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627401652658176
+    m_Localized: カーソルサイズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627402634125312
+    m_Localized: カーソル速度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627403653341184
+    m_Localized: スティックのデッドゾーン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627481088581632
+    m_Localized: 振動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627516375261184
+    m_Localized: 右スティックで回転
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746627664987840512
+    m_Localized: "{0}を押しながら<b>左スティック</b>\nでカメラを移動できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628089220718592
+    m_Localized: "<b>右スティック</b>を動かして\nカメラを回転できます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628091108155392
+    m_Localized: "<b>左スティック</b>\n（または{0}）で\nピースをスクロールできます"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746628091917656064
+    m_Localized: トロフィー獲得
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744286197669715968
+    m_Localized: 中国語
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746657659714035712
+    m_Localized: コントローラー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746988297008734208
+    m_Localized: ステージの初期化
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746988385424662528
+    m_Localized: ステージと設定の初期化
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764626393560801280
+    m_Localized: '{0} 長押しでスキップ'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764626859187265536
+    m_Localized: "<b>ティムール：</b>チェック… チェック…\nおっ！ やっとつながった！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627037893976064
+    m_Localized: '<b>ティムール：</b>もしもし？ 誰かいる？'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627051710013440
+    m_Localized: '<b>ジュリア：</b>（聞き取れず）'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627061252055040
+    m_Localized: "<b>マチルダ：</b>もしもし？ もしもし？\nここにいるよ！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627119724847104
+    m_Localized: "<b>ティムール：</b>いや、他の人の声が聞こえた\nような気がしたんだけど……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627154369798144
+    m_Localized: "<b>ドン：</b>ああ、僕も他の誰かの声が\n聞こえた気がする！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627419500142592
+    m_Localized: "<b>ドン：</b>あっ、待った、間違いない！\n 湖のそばに誰かいる！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627507031072768
+    m_Localized: "<b>マチルダ：</b>ああ……もしかして、\n誰かがこのゲームをプレイしてるのかな？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627519018393600
+    m_Localized: '<b>ジュリア：</b>そう！ その通りだと思う！'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627531530002432
+    m_Localized: "<b>マチルダ：</b>見て！ \nプレイヤーはもうここにいるよ！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627561204703232
+    m_Localized: "<b>ドン：</b>ここまで来られたなんて、\nちょっとすごいな！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627568121110528
+    m_Localized: "<b>ジュリア：</b>ねえねえ！ もし私たちの声が聞こえるなら、\n遊んでくれてありがとう！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764627579944853504
+    m_Localized: （雑音）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764641717379162112
+    m_Localized: オン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775667720087953408
+    m_Localized: 製品版
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

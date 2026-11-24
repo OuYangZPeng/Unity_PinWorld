@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35811e2f3f64d867d1de27baa4714c74, type: 3}
+  m_Name: SteamManagerSettings
+  m_EditorClassIdentifier:
+  m_steamAppID: 2572040
+  m_useCustomAppIDForDemo: 1
+  m_steamDemoAppID: 3587740
+  m_supporterPackAppID: 4795600
+  m_soundtrackPackAppID: 4795610
+  m_disableInEditor: 1
+  m_disableInBuild: 0
+  m_disableInOfflineDemo: 1
+  m_createSteamAppTxt: 0
+  m_checkLicenseInEditor: 0
+  m_checkLicenseInBuild: 0
+  m_demoBuildSettings: {fileID: 11400000, guid: c44c58a8e09956748a6439c6d2164d12, type: 2}

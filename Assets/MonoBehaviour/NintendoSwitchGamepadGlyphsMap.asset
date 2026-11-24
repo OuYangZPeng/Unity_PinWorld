@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d16a4acbcf93458019e33c8a9fc42b28, type: 3}
+  m_Name: NintendoSwitchGamepadGlyphsMap
+  m_EditorClassIdentifier:
+  UseTemplateIds: 1
+  DefaultSpriteAsset: {fileID: 11400000, guid: 6e1f5fde6d3fa44489c1b1fcfae65d2e, type: 2}
+  _inputIcons: []
+  _actionIconOverrides:
+  - ActionId: 10
+    InputIcon:
+      Comment: North
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 3e0ea5e1e49c29f49b9584a54e412159, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: X
+  - ActionId: 9
+    InputIcon:
+      Comment: South
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 6e18517cba264c846833ce016ca0b0a7, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: B
+  - ActionId: 11
+    InputIcon:
+      Comment: West
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 4016d3545f17d2542aa349392f53b959, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: Y
+  - ActionId: 12
+    InputIcon:
+      Comment: East
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 243f922a8e710f74aad4da294300e2a8, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: A
+  - ActionId: 5
+    InputIcon:
+      Comment: DPad Left
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: a2305e99c0156ad4f89782ffe1f717ff, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: DPad Left
+  - ActionId: 6
+    InputIcon:
+      Comment: DPad Right
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 74733bb24d0b966428564f18bd86f341, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: DPad Right
+  - ActionId: 14
+    InputIcon:
+      Comment: Right Trigger
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: ba916915feebdf54a944c2c810a09f82, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: ZR
+  - ActionId: 15
+    InputIcon:
+      Comment: Left Trigger
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 6239ba9b9a6d9f94cae37b32d7c474a3, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: ZL
+  - ActionId: 24
+    InputIcon:
+      Comment: UITabPrev
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 5b64fcdaa2ff5dd4a9656b51d3bd6308, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: L
+  - ActionId: 25
+    InputIcon:
+      Comment: UITabNext
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 86663a786ded74b4681d8199eb80d5fd, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: R
+  - ActionId: 23
+    InputIcon:
+      Comment: Pause
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 58b9ecbfb9aa52243aa97637ba19a139, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel: +
+  _namedIconOverrides:
+  - SpriteName: DPad Horizontal
+    InputIcon:
+      Comment:
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: 71772220d132d0c4ab362d7038c072d6, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel:
+  - SpriteName: DPad Vertical
+    InputIcon:
+      Comment:
+      InputId: 0
+      SpriteAsset: {fileID: 0}
+      IconSprite: {fileID: 21300000, guid: fbf5d793ea87142498221304dd7334ad, type: 2}
+      IconColor: {r: 1, g: 1, b: 1, a: 1}
+      IconLabel:
+  _tiltIcon:
+    Comment:
+    InputId: 0
+    SpriteAsset: {fileID: 0}
+    IconSprite: {fileID: 0}
+    IconColor: {r: 1, g: 1, b: 1, a: 1}
+    IconLabel:
+  _hardwareMap: {fileID: 11400000, guid: 53b25187dc2bc624d8ea6694ffa05c00, type: 2}

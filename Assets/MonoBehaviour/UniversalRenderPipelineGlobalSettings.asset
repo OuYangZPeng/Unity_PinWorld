@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 474283971, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Name: UniversalRenderPipelineGlobalSettings
+  m_EditorClassIdentifier:
+  m_ShaderStrippingSetting:
+    m_Version: 0
+    m_ExportShaderVariants: 1
+    m_ShaderVariantLogLevel: 0
+    m_StripRuntimeDebugShaders: 1
+  m_URPShaderStrippingSetting:
+    m_Version: 0
+    m_StripUnusedPostProcessingVariants: 0
+    m_StripUnusedVariants: 1
+    m_StripScreenCoordOverrideVariants: 1
+  m_ShaderVariantLogLevel: 0
+  m_ExportShaderVariants: 1
+  m_StripDebugVariants: 1
+  m_StripUnusedPostProcessingVariants: 0
+  m_StripUnusedVariants: 1
+  m_StripScreenCoordOverrideVariants: 1
+  supportRuntimeDebugDisplay: 0
+  m_EnableRenderGraph: 0
+  m_Settings:
+    m_RuntimeSettings:
+      m_List:
+      - rid: 2157815836915531776
+      - rid: 2157815836915531777
+      - rid: 2157815836915531778
+      - rid: 2157815836915531783
+      - rid: 2157815836915531786
+      - rid: 2157815836915531787
+      - rid: 2157815836915531789
+      - rid: 2157815836915531790
+      - rid: 2157815836915531791
+      - rid: 2157815836915531793
+      - rid: 2157815836915531794
+      - rid: 2157815836915531801
+  m_AssetVersion: 8
+  m_ObsoleteDefaultVolumeProfile: {fileID: 0}
+  m_RenderingLayerNames:
+  - Light Layer default
+  - Light Layer 1
+  - Light Layer 2
+  - Light Layer 3
+  - Light Layer 4
+  - Light Layer 5
+  - Light Layer 6
+  - Light Layer 7
+  - RenderAfterDOF
+  m_ValidRenderingLayers: 511
+  lightLayerName0: Light Layer default
+  lightLayerName1: Light Layer 1
+  lightLayerName2: Light Layer 2
+  lightLayerName3: Light Layer 3
+  lightLayerName4: Light Layer 4
+  lightLayerName5: Light Layer 5
+  lightLayerName6: Light Layer 6
+  lightLayerName7: Light Layer 7
+  apvScenesData:
+    obsoleteSceneBounds:
+      m_Keys: []
+      m_Values: []
+    obsoleteHasProbeVolumes:
+      m_Keys: []
+      m_Values:
+  references:
+    version: 2
+    RefIds:
+    - rid: 2157815836915531776
+      type: {class: UniversalRendererResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 0
+        m_CopyDepthPS: {fileID: 4800000, guid: b2b2bc491515fd6448384e38a271133c, type: 3}
+        m_CameraMotionVector: {fileID: 4800000, guid: 6f60827e5780a3f4d81bb4d72dfc7365, type: 3}
+        m_StencilDeferredPS: {fileID: 4800000, guid: fdfcb9946ef0ae9449a82e68933d8739, type: 3}
+        m_DBufferClear: {fileID: 4800000, guid: fc4874a8927835949bed8a34859922f1, type: 3}
+    - rid: 2157815836915531777
+      type: {class: ScreenSpaceAmbientOcclusionPersistentResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Shader: {fileID: 4800000, guid: 173f6ed39d1aabc4997dd0cba457f1ff, type: 3}
+        m_Version: 0
+    - rid: 2157815836915531778
+      type: {class: UniversalRenderPipelineDebugShaders, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_DebugReplacementPS: {fileID: 4800000, guid: 76bb8f9c16b8ef84c97a093895ccd7c4, type: 3}
+        m_HdrDebugViewPS: {fileID: 4800000, guid: 3050971a101cd1a4e9e0c39e0d4ce11c, type: 3}
+        m_ProbeVolumeSamplingDebugComputeShader: {fileID: 7200000, guid: 4687642dfb4f9be4f8bfd8f5fabd7e3f, type: 2}
+    - rid: 2157815836915531783
+      type: {class: ScreenSpaceAmbientOcclusionDynamicResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_BlueNoise256Textures:
+        - {fileID: 2800000, guid: 969ea42a49e385e41b7dcf0e266ccc76, type: 3}
+        - {fileID: 2800000, guid: 281a1fe8b88b2f4438e2544c0285c997, type: 3}
+        - {fileID: 2800000, guid: 969a788d5be8ebb45bd861c339c805af, type: 3}
+        - {fileID: 2800000, guid: b3b869d2bd9842440b8382f3613a9fcb, type: 3}
+        - {fileID: 2800000, guid: abc91928d920d5f49a2f9192a45fe589, type: 3}
+        - {fileID: 2800000, guid: 61077df7eb9d3c6479716bbe529d391b, type: 3}
+        - {fileID: 2800000, guid: 7ac1fac7bce724146bd64855f55541db, type: 3}
+        m_Version: 0
+    - rid: 2157815836915531786
+      type: {class: UniversalRenderPipelineRuntimeShaders, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 0
+        m_FallbackErrorShader: {fileID: 4800000, guid: 8f232d720f7903a4f85cf3ccd167cdfa, type: 3}
+        m_BlitHDROverlay: {fileID: 4800000, guid: 9124962d711823c4dbff3d8fff65fd98, type: 3}
+        m_CoreBlitPS: {fileID: 4800000, guid: dd2328a977c95df449b90e4c6cf33bf7, type: 3}
+        m_CoreBlitColorAndDepthPS: {fileID: 4800000, guid: ef58a160340ece745a918d5380ceb19b, type: 3}
+        m_SamplingPS: {fileID: 4800000, guid: 9d7b4a906875783449251cdc9e8ed29b, type: 3}
+        m_TerrainDetailLit: {fileID: 4800000, guid: 2b74fb75d63f0ec4f989efc6fbb5de95, type: 3}
+        m_TerrainDetailGrassBillboard: {fileID: 4800000, guid: d35a76747ad278c4a8f3dcec6eb7a7fb, type: 3}
+        m_TerrainDetailGrass: {fileID: 4800000, guid: 24d2cc0edc42f2142b75993ce7318e07, type: 3}
+    - rid: 2157815836915531787
+      type: {class: UniversalRenderPipelineRuntimeTextures, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 1
+        m_BlueNoise64LTex: {fileID: 2800000, guid: 48165ddcbd562024e9c4811d5682d9e2, type: 3}
+        m_BayerMatrixTex: {fileID: 2800000, guid: 67b27a2651401ce4aa7f0eb823fc4b14, type: 3}
+        m_DebugFontTex: {fileID: 2800000, guid: fb9590e2d4e82a54385347ce5bd37343, type: 3}
+    - rid: 2157815836915531789
+      type: {class: UniversalRenderPipelineRuntimeXRResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_xrOcclusionMeshPS: {fileID: 4800000, guid: 297540732872a5f4aa5cbfd84810d725, type: 3}
+        m_xrMirrorViewPS: {fileID: 4800000, guid: c9ae341009d9bf046ababfc0946a1c92, type: 3}
+        m_xrMotionVector: {fileID: 4800000, guid: 9e13c5df5b2c1c44fb355e94989cb4d9, type: 3}
+    - rid: 2157815836915531790
+      type: {class: URPDefaultVolumeProfileSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 0
+        m_VolumeProfile: {fileID: 11400000, guid: 11198f4ebb7c86f408d91decd49858f8, type: 2}
+    - rid: 2157815836915531791
+      type: {class: RenderGraphSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 0
+        m_EnableRenderCompatibilityMode: 0
+    - rid: 2157815836915531793
+      type: {class: RenderGraphGlobalSettings, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Core.Runtime}
+      data:
+        m_version: 0
+        m_EnableCompilationCaching: 1
+        m_EnableValidityChecks: 1
+    - rid: 2157815836915531794
+      type: {class: RenderGraphUtilsResources, ns: UnityEngine.Rendering.RenderGraphModule.Util, asm: Unity.RenderPipelines.Core.Runtime}
+      data:
+        m_Version: 0
+        m_CoreCopyPS: {fileID: 4800000, guid: d2554a3296e937c4aa84280a5dc3dd77, type: 3}
+    - rid: 2157815836915531801
+      type: {class: ShaderStrippingSetting, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Core.Runtime}
+      data:
+        m_Version: 0
+        m_ExportShaderVariants: 1
+        m_ShaderVariantLogLevel: 0
+        m_StripRuntimeDebugShaders: 1

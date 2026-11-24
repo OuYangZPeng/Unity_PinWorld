@@ -1,0 +1,488 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c9c04cabd011058089641344994639e, type: 3}
+  m_Name: Lines_01_Room_Timeline
+  m_EditorClassIdentifier:
+  m_levelInfo: {fileID: 11400000, guid: c28cb607d8eff5148b65af3c69761a3f, type: 2}
+  m_groups:
+  - m_groupReference:
+      serializedGuid: 00000000000000000000000000000000
+      cachedName:
+      cachedScene: {fileID: 0}
+  m_repliques:
+  - m_enabled: 1
+    m_guid: 4716d2b183b8f4149bd6d69c57edec43
+    m_id: Room_Timeline
+    m_additionalDuration: 2
+    m_textRu: Эта история посвящена Бену, моему лучшему другу.
+    m_textEn: This story is dedicated to Ben, my best friend.
+    m_textJa: この物語を、親友のベンに捧げます。
+    m_textEs: Esta historia está dedicada a Ben, mi mejor amigo.
+    m_textDe: Diese Geschichte ist für Ben, meinen besten Freund.
+    m_textZh: 这个故事献给阿本，我最好的朋友。
+    m_textZhHant: 這個故事獻給阿本，我最好的朋友。
+    m_textFr: Cette histoire est dédiée à Ben, mon meilleur ami.
+    m_textKo: 최고의 친구 벤에게 이 이야기를 바칩니다.
+    m_textTh: เรื่องนี้ขอมอบให้เบนเพื่อนสนิทที่สุดของฉัน
+    m_textEsMx: Esta historia está dedicada a Ben, mi mejor amigo.
+    m_textPtBr: Dedico esta história ao Ben, meu melhor amigo.
+    m_textIt: Questa storia è dedicata a Ben, il mio migliore amico.
+    m_textPl: Tę historię dedykuję Benowi, mojemu najlepszemu przyjacielowi.
+    m_textTr: Bu hikâye en yakın dostum Ben'e adanmıştır.
+    m_textCs: Tenhle příběh věnuji Benovi, svému nejlepšímu kamarádovi.
+    m_textHu: A történetet a legjobb barátomnak ajánlom, Beninek.
+    m_textNl: Dit verhaal is opgedragen aan Ben, mijn beste vriend.
+    m_textUk: Це історія про мого найліпшого друга Бена.
+    m_subtitleTimings:
+    - m_textLanguage: ru
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.1662184
+        - 0.18934911
+        - 0.20656267
+        - 0.25820333
+        - 0.33835396
+        - 0.34427112
+        - 0.39591178
+        - 0.39591178
+    - m_textLanguage: en
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.11111111
+        - 0.17414966
+        - 0.25623584
+        - 0.30476192
+        - 0.34829932
+        - 0.4208617
+        - 0.6530612
+        - 0.69659865
+        - 0.74965984
+        - 0.74965984
+    - m_textLanguage: de
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.10892953
+        - 0.13770844
+        - 0.21785906
+        - 0.25228617
+        - 0.30392686
+        - 0.61968803
+        - 0.76304466
+        - 0.8719742
+        - 0.8719742
+    - m_textLanguage: fr
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.16245294
+        - 0.18262507
+        - 0.20306617
+        - 0.20306617
+        - 0.21328671
+        - 0.21839699
+        - 0.22834857
+        - 0.2436794
+        - 0.30473372
+        - 0.30473372
+    - m_textLanguage: zh
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.06885422
+        - 0.71140397
+        - 0.71140397
+    - m_textLanguage: tr
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.18343195
+        - 0.24663797
+        - 0.36713287
+        - 0.36713287
+        - 0.4303389
+        - 0.61377084
+        - 0.84911245
+        - 0.9408284
+        - 0.9408284
+    - m_textLanguage: ja
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.055675093
+        - 0.36444324
+        - 0.36444324
+    - m_textLanguage: nl
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.1605702
+        - 0.2006455
+        - 0.24663797
+        - 0.28106508
+        - 0.40155998
+        - 0.48197955
+        - 0.71140397
+        - 0.8146853
+        - 0.9007531
+        - 0.9007531
+    - m_textLanguage: ja
+      m_voiceLanguage: ja
+      m_timings:
+        m_wordTimings:
+        - 0.11350171
+        - 0.11350171
+        - 0.11350171
+    - m_textLanguage: uk
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.12049489
+        - 0.1662184
+        - 0.21221086
+        - 0.24663797
+        - 0.30392686
+        - 0.4303389
+        - 0.48762774
+        - 0.48762774
+    - m_textLanguage: pl
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.29263043
+        - 0.29263043
+        - 0.36148468
+        - 0.45320064
+        - 0.84911245
+        - 0.88353956
+        - 0
+        - 0
+    - m_textLanguage: es
+      m_voiceLanguage: es
+      m_timings:
+        m_wordTimings:
+        - 0.076301165
+        - 0.10535624
+        - 0.29838303
+        - 0.3713997
+        - 0.48054573
+        - 0.53511876
+        - 0.78271854
+        - 0.8337544
+        - 0.9029813
+        - 0.9029813
+    - m_textLanguage: es
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.086605705
+        - 0.1683701
+        - 0.26949972
+        - 0.31307155
+        - 0.4190425
+        - 0.46234536
+        - 0.7175901
+        - 0.76573426
+        - 0.87170523
+        - 0.87170523
+    - m_textLanguage: fr
+      m_voiceLanguage: fr
+      m_timings:
+        m_wordTimings:
+        - 0.06295399
+        - 0.120527305
+        - 0.20661823
+        - 0.2582728
+        - 0.34436375
+        - 0.41888618
+        - 0.62550443
+        - 0.740382
+        - 0.84934086
+        - 0.84934086
+    - m_textLanguage: de
+      m_voiceLanguage: de
+      m_timings:
+        m_wordTimings:
+        - 0.099779494
+        - 0.13506064
+        - 0.25854465
+        - 0.2938258
+        - 0.35859978
+        - 0.64663726
+        - 0.73484015
+        - 0.89966923
+        - 0.89966923
+    - m_textLanguage: th
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.062937066
+        - 0.09736417
+        - 0.14335664
+        - 0.18343195
+        - 0.22377622
+        - 0.29263043
+        - 0.36713287
+        - 0.4303389
+        - 0.69419044
+        - 0.75147927
+        - 0.80311996
+        - 0.866326
+        - 0.91796666
+        - 0.9639591
+        - 0
+        - 0
+        - 0
+    - m_textLanguage: zh-Hant
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.08606778
+        - 0.72861755
+        - 0.72861755
+    - m_textLanguage: es-MX
+      m_voiceLanguage: es
+      m_timings:
+        m_wordTimings:
+        - 0.059626073
+        - 0.11470439
+        - 0.23395655
+        - 0.34866095
+        - 0.46336535
+        - 0.50934815
+        - 0.6743305
+        - 0.8029308
+        - 0.88554823
+        - 0.88554823
+    - m_textLanguage: es-MX
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.05648198
+        - 0.10355029
+        - 0.23561054
+        - 0.28267887
+        - 0.38649812
+        - 0.43356642
+        - 0.71167296
+        - 0.7590102
+        - 0.8908015
+        - 0.8908015
+    - m_textLanguage: cs
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.11457773
+        - 0.18343195
+        - 0.30392686
+        - 0.3555675
+        - 0.7802582
+        - 0.83754706
+        - 0.9467456
+        - 0.9467456
+    - m_textLanguage: ko
+      m_voiceLanguage: ko
+      m_timings:
+        m_wordTimings:
+        - 0.2084516
+        - 0.2286345
+        - 0.31598866
+        - 0.73320717
+        - 0.7398297
+        - 0.8073163
+        - 0.8073163
+    - m_textLanguage: ko
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.08606778
+        - 0.19499731
+        - 0.29827863
+        - 0.38434643
+        - 0.464766
+        - 0.65976334
+        - 0.65976334
+    - m_textLanguage: it
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.10892953
+        - 0.14900485
+        - 0.26949972
+        - 0.27541688
+        - 0.37278107
+        - 0.40155998
+        - 0.57369554
+        - 0.60247445
+        - 0.65411514
+        - 0.8090371
+        - 0.8090371
+    - m_textLanguage: pt-BR
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.119688004
+        - 0.16541152
+        - 0.19714901
+        - 0.3977945
+        - 0.43302852
+        - 0.6724045
+        - 0.732114
+        - 0.894029
+        - 0.894029
+    - m_textLanguage: hu
+      m_voiceLanguage: en
+      m_timings:
+        m_wordTimings:
+        - 0.22942442
+        - 0.23507261
+        - 0.44163528
+        - 0.44755244
+        - 0.44755244
+        - 0.59655726
+        - 0.83189887
+        - 0.83189887
+    - m_textLanguage: zh
+      m_voiceLanguage: zh
+      m_timings:
+        m_wordTimings:
+        - 0.08432148
+        - 0.71936756
+        - 0.71936756
+    - m_textLanguage: ru
+      m_voiceLanguage: ru
+      m_timings:
+        m_wordTimings:
+        - 0.11134738
+        - 0.11134738
+        - 0.1608351
+        - 0.20201044
+        - 0.24743862
+        - 0.31741735
+        - 0.35878602
+        - 0.35878602
+    m_timingsEnEn:
+      m_wordTimings:
+      - 0.11111111
+      - 0.17414966
+      - 0.25623584
+      - 0.30476192
+      - 0.34829932
+      - 0.4208617
+      - 0.6530612
+      - 0.69659865
+      - 0.74965984
+      - 0.74965984
+    m_timingsRuEn:
+      m_wordTimings:
+      - 0.61507934
+      - 0.9418367
+      - 1.8644671
+      - 2.1335602
+      - 3.6520407
+      - 3.9980273
+      - 4.247914
+      - 4.5746713
+      - 4.805329
+      - 5.1320863
+      - 5.1320863
+    m_timingsJaEn:
+      m_wordTimings: []
+    m_timingsEsEn:
+      m_wordTimings: []
+    m_timingsDeEn:
+      m_wordTimings: []
+    m_timingsZhEn:
+      m_wordTimings: []
+    m_timingsZhHantEn:
+      m_wordTimings: []
+    m_timingsFrEn:
+      m_wordTimings: []
+    m_timingsKoEn:
+      m_wordTimings: []
+    m_timingsThEn:
+      m_wordTimings: []
+    m_timingsEsMxEn:
+      m_wordTimings: []
+    m_timingsPtBrEn:
+      m_wordTimings: []
+    m_timingsItEn:
+      m_wordTimings: []
+    m_timingsPlEn:
+      m_wordTimings: []
+    m_timingsTrEn:
+      m_wordTimings: []
+    m_timingsCsEn:
+      m_wordTimings: []
+    m_timingsHuEn:
+      m_wordTimings: []
+    m_timingsNlEn:
+      m_wordTimings: []
+    m_timingsUkEn:
+      m_wordTimings: []
+    m_fmodAudioEn:
+      Guid:
+        Data1: -1689944668
+        Data2: 1283999919
+        Data3: 598273695
+        Data4: -221852339
+    m_fmodAudioFr:
+      Guid:
+        Data1: -284861381
+        Data2: 1188045689
+        Data3: 1938363539
+        Data4: -974559808
+    m_fmodAudioDe:
+      Guid:
+        Data1: 1245862802
+        Data2: 1269770160
+        Data3: 1282880394
+        Data4: -720023148
+    m_fmodAudioRu:
+      Guid:
+        Data1: -2079056575
+        Data2: 1145367856
+        Data3: 1647018625
+        Data4: -1771770588
+    m_fmodAudioKo:
+      Guid:
+        Data1: -1270248664
+        Data2: 1111447863
+        Data3: 1072588710
+        Data4: 119310445
+    m_fmodAudioEs:
+      Guid:
+        Data1: 364834295
+        Data2: 1098972985
+        Data3: 1911272589
+        Data4: 1313153348
+    m_fmodAudioJa:
+      Guid:
+        Data1: -74468862
+        Data2: 1192456408
+        Data3: -1660428878
+        Data4: 1758936877
+    m_fmodAudioZh:
+      Guid:
+        Data1: 1893473268
+        Data2: 1338827648
+        Data3: 736744609
+        Data4: -1480069873
+    m_isLastRepliqueInGroup: 0
+    m_repliqueGroupIndex: 0
+    m_color: {r: 0.6104038, g: 0.4009434, b: 1, a: 1}
+    m_needObjects: 0
+    m_position: 1
+    m_alignMode: 0
+  m_version: 1

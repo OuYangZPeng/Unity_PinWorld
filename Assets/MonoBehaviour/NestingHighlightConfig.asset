@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a51b010be9f897c00c92a369a815126, type: 3}
+  m_Name: NestingHighlightConfig
+  m_EditorClassIdentifier:
+  m_duration: 2
+  m_radiusMultiplier: 1.5
+  m_curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.8104575
+      outSlope: 0.8104575
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.59719205
+    - serializedVersion: 3
+      time: 0.17693713
+      value: 0.15433182
+      inSlope: 0.9926808
+      outSlope: 0.9926808
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.5026957
+      outWeight: 0.058008596
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.0274649
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_highlightColor: {r: 1, g: 1, b: 1, a: 0.16470589}
