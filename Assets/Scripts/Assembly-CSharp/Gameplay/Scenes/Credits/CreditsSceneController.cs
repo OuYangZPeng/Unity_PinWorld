@@ -209,7 +209,7 @@ namespace Gameplay.Scenes.Credits
 		[SerializeField]
 		private float _delayBeforeAutoExit;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[Header("Music")]
 		[SerializeField]
 		private FMODAudioSource _music;

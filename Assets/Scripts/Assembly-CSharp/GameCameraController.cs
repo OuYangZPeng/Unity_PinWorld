@@ -3,16 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using AeLa.EasyFeedback;
 #endif
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using BugReport;
 #endif
 using Cinemachine;
 using Common;
 using Data;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using GD.MinMaxSlider;
@@ -287,7 +287,7 @@ public class GameCameraController : MonoBehaviour
 
 	private ActiveScreenController _activeScreenController;
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 
 	private BugReportController _bugReportController;
 #endif
@@ -419,7 +419,7 @@ public class GameCameraController : MonoBehaviour
 
 	private CameraPositionConstraint _positionConstraint;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 	private static PARAMETER_ID? _CameraPosYParamId;
 #endif
 
@@ -493,7 +493,7 @@ public class GameCameraController : MonoBehaviour
 	{
 	}
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 	private void OnBugReportCollect(FeedbackForm form, ReportGameState reportGameState)
 	{
 	}

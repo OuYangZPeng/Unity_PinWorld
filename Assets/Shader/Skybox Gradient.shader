@@ -14,7 +14,7 @@ Shader "Skybox Gradient" {
 
 		Pass
 		{
-			// Woodo: reconstructed gradient skybox (exported body was a dummy with unbound matrices).
+			// PinWorld: reconstructed gradient skybox (exported body was a dummy with unbound matrices).
 			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag

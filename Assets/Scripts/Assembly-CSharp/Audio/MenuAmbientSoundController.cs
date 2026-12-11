@@ -1,6 +1,6 @@
 using System;
 using Configs;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 
@@ -13,7 +13,7 @@ namespace Audio
 
 		private AudioMixerController _audioMixerController;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _eventInstance;
 #endif
 

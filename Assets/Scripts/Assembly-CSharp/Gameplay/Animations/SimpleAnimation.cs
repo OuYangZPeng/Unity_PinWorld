@@ -14,7 +14,7 @@ using Utils;
 
 namespace Gameplay.Animations
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class SimpleAnimation : BaseObjectAnimator, IPrebakeHandler
 #else
 	public class SimpleAnimation : BaseObjectAnimator
@@ -248,7 +248,7 @@ namespace Gameplay.Animations
 
 		public bool m_separatedCurves;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		[CustomInspectorName("PositionCurveNameDraw", true)]
 #endif
 		public AnimationCurve m_positionCurve;
@@ -285,12 +285,12 @@ namespace Gameplay.Animations
 		[SerializeField]
 		private ObjectPart[] _waitForPlaceObjects;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		[SerializeField]
 		private BlendToWhiteTextureUnlockAnimation _waitForBlendToWhiteAnim;
 #endif
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		[SerializeField]
 		private BlendToWhiteTextureAnimationGroup _waitForBlendToWhiteAnimGroup;
 #endif
@@ -384,11 +384,11 @@ namespace Gameplay.Animations
 
 		public Transform m_waitForPlaceObjectContainer => null;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		public BlendToWhiteTextureUnlockAnimation m_waitForBlendToWhiteAnim => null;
 #endif
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		public BlendToWhiteTextureAnimationGroup m_waitForBlendToWhiteAnimGroup => null;
 #endif
 
@@ -426,13 +426,13 @@ namespace Gameplay.Animations
 		{
 		}
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		private void OnBlendToWhiteActivated(BlendToWhiteTextureUnlockAnimation blendToWhiteTextureUnlockAnimation)
 		{
 		}
 #endif
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		private void OnBlendToWhiteGroupActivated(BlendToWhiteTextureAnimationGroup blendToWhiteTextureAnimationGroup)
 		{
 		}

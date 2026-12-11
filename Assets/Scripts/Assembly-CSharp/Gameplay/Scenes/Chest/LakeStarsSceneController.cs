@@ -348,7 +348,7 @@ namespace Gameplay.Scenes.Chest
 		[SerializeField]
 		private RepliqueList _repliquesList;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _music;
 #endif

@@ -12,7 +12,7 @@ using UI.Components;
 using UI.Settings;
 using UnityEngine;
 using UnityEngine.Rendering;
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 using UnityEngine.Rendering.Universal;
 #endif
 using UnityEngine.UI;
@@ -160,7 +160,7 @@ namespace UI.HUD.PhotoMode
 		[SerializeField]
 		private float _delayBeforeShowActivateButton;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		[SerializeField]
 		private Volume _colorVolume;
 #endif
@@ -370,7 +370,7 @@ namespace UI.HUD.PhotoMode
 		{
 		}
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		public static int TryGetRendererIndex(UniversalAdditionalCameraData cameraData)
 		{
 			return 0;

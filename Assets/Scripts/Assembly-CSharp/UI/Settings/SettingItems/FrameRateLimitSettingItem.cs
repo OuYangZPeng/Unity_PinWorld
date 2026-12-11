@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -11,7 +11,7 @@ namespace UI.Settings.SettingItems
 		[SerializeField]
 		private SettingSwitchView _view;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _noLimitText;
 #endif

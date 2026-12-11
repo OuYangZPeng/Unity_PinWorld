@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Frog
+  m_Name: Frog_2
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -27,7 +27,7 @@ Mesh:
     firstVertex: 1413
     vertexCount: 88
     localAABB:
-      m_Center: {x: 1.3768673E-05, y: -0.7092937, z: 0.04315865}
+      m_Center: {x: 0.000013768673, y: -0.7092937, z: 0.04315865}
       m_Extent: {x: 0.7234474, y: 0.27125728, z: 0.6769572}
   - serializedVersion: 2
     firstByte: 15156
@@ -37,7 +37,7 @@ Mesh:
     firstVertex: 1501
     vertexCount: 82
     localAABB:
-      m_Center: {x: 2.9802322E-08, y: -0.50388193, z: 0.6312622}
+      m_Center: {x: 0.000000029802322, y: -0.50388193, z: 0.6312622}
       m_Extent: {x: 0.6976776, y: 0.11254534, z: 0.11137706}
   - serializedVersion: 2
     firstByte: 15924
@@ -57,7 +57,7 @@ Mesh:
   m_BindPose:
   - e00: -1.05308
     e01: -0.084455125
-    e02: -1.5730524E-08
+    e02: -0.000000015730524
     e03: -0.0134775415
     e10: 0.005976467
     e11: -0.07452141
@@ -73,15 +73,15 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.06658957
-    e02: -2.5850526E-09
+    e02: -0.0000000025850526
     e03: 0.013469696
-    e10: 2.0664224E-09
-    e11: 8.293399E-09
+    e10: 0.0000000020664224
+    e11: 0.000000008293399
     e12: 1.0564613
     e13: 0.005918042
     e20: 0.06658957
     e21: -1.0543605
-    e22: 8.1466585E-09
+    e22: 0.0000000081466585
     e23: -0.000576975
     e30: 0
     e31: 0
@@ -89,7 +89,7 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.06658966
-    e02: -7.123585E-09
+    e02: -0.000000007123585
     e03: -0.47543335
     e10: 0.06370753
     e11: -1.0087258
@@ -105,7 +105,7 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.06658965
-    e02: -7.721741E-09
+    e02: -0.000000007721741
     e03: 0.50237274
     e10: 0.06370752
     e11: -1.0087258
@@ -121,15 +121,15 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.066589646
-    e02: -2.582753E-09
+    e02: -0.000000002582753
     e03: 0.0134697035
-    e10: 2.0814859E-09
-    e11: 8.018394E-09
+    e10: 0.0000000020814859
+    e11: 0.000000008018394
     e12: 1.0564615
     e13: -1.1872029
     e20: 0.066589646
     e21: -1.0543606
-    e22: 7.871251E-09
+    e22: 0.000000007871251
     e23: -0.6558447
     e30: 0
     e31: 0
@@ -137,7 +137,7 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.06658943
-    e02: -7.2614716E-07
+    e02: -0.00000072614716
     e03: -0.47543266
     e10: 0.063707516
     e11: -1.0087258
@@ -153,7 +153,7 @@ Mesh:
     e33: 1
   - e00: 1.0543605
     e01: 0.06658986
-    e02: 7.201698E-07
+    e02: 0.0000007201698
     e03: 0.5023721
     e10: 0.063707516
     e11: -1.0087258
@@ -217,14 +217,14 @@ Mesh:
     e33: 1
   - e00: -0.981722
     e01: 0.3902975
-    e02: 5.248355E-07
+    e02: 0.0000005248355
     e03: -0.9537496
     e10: -0.3902976
     e11: -0.98172235
-    e12: -8.2796575E-08
+    e12: -0.000000082796575
     e13: 0.10647703
-    e20: 4.5711798E-07
-    e21: -2.7083365E-07
+    e20: 0.00000045711798
+    e21: -0.00000027083365
     e22: 1.0564615
     e23: 0.34513053
     e30: 0
@@ -233,14 +233,14 @@ Mesh:
     e33: 1
   - e00: -0.9248179
     e01: -0.5107076
-    e02: -3.3170016E-07
+    e02: -0.00000033170016
     e03: 0.92939335
     e10: 0.5107076
     e11: -0.9248179
-    e12: -1.7362296E-08
+    e12: -0.000000017362296
     e13: 0.11798756
-    e20: -2.819746E-07
-    e21: -1.7554717E-07
+    e20: -0.0000002819746
+    e21: -0.00000017554717
     e22: 1.0564615
     e23: 0.34513032
     e30: 0
@@ -313,15 +313,15 @@ Mesh:
     e33: 1
   - e00: -0.8810859
     e01: -0.5829216
-    e02: -1.0845186E-07
+    e02: -0.00000010845186
     e03: -0.93227744
-    e10: -8.475401E-08
-    e11: -6.844771E-08
+    e10: -0.00000008475401
+    e11: -0.00000006844771
     e12: 1.0564615
     e13: 0.24706097
     e20: -0.5829217
     e21: 0.881086
-    e22: 1.0320656E-08
+    e22: 0.000000010320656
     e23: 0.5391982
     e30: 0
     e31: 0
@@ -329,15 +329,15 @@ Mesh:
     e33: 1
   - e00: -0.9474231
     e01: 0.46743935
-    e02: 1.6731181E-07
+    e02: 0.00000016731181
     e03: 0.90891784
-    e10: 8.409175E-08
-    e11: -2.0770185E-07
+    e10: 0.00000008409175
+    e11: -0.00000020770185
     e12: 1.0564615
     e13: 0.24706091
     e20: 0.4674394
     e21: 0.9474232
-    e22: 1.4905774E-07
+    e22: 0.00000014905774
     e23: 0.55261713
     e30: 0
     e31: 0
@@ -345,7 +345,7 @@ Mesh:
     e33: 1
   - e00: -1.0530803
     e01: -0.084451966
-    e02: -8.932458E-07
+    e02: -0.0000008932458
     e03: 1.0855991
     e10: 0.005975383
     e11: -0.07452162
@@ -419,7 +419,7 @@ Mesh:
   - m_Min: {x: Infinity, y: Infinity, z: Infinity}
     m_Max: {x: -Infinity, y: -Infinity, z: -Infinity}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
@@ -493,60 +493,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: -0.02953118, y: -0.019080728, z: 0.34349015}
     m_Extent: {x: 1.1490531, y: 0.96147025, z: 1.0323257}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 242.18307
   m_MeshMetrics[1]: 89.33892
   m_MeshOptimizationFlags: -1
@@ -554,4 +553,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

@@ -261,7 +261,7 @@ namespace Gameplay.Scenes
 		[SerializeField]
 		private SlideInfo[] _slides;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _musicAudioSource;
 #endif

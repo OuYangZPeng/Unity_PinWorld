@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -67,32 +67,32 @@ namespace UI.Settings.SettingItems
 			public bool m_cloudsShadows;
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _veryLowText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _lowText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _mediumText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _highText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _veryHighText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _customText;
 #endif

@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization.Settings;
 #endif
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -25,7 +25,7 @@ namespace Localization
 
 			public LocalizationHandler _003C_003E4__this;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			private AsyncOperationHandle<Locale> _003Casync_003E5__2;
 #endif
 
@@ -74,21 +74,21 @@ namespace Localization
 			}
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private readonly Message<Locale> m_onSelectedLocaleChanged;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private Locale _currentLocale;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private LocalizationSettings _localizationSettings;
 #endif
 
 		private bool _subscribed;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public Locale m_currentLocale => null;
 #endif
 
@@ -108,19 +108,19 @@ namespace Localization
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnSelectedLocaleChanged(Locale locale)
 		{
 		}
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public static void Subscribe(Action<Locale> onLocaleChanged)
 		{
 		}
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public static void TryUnscribe(Action<Locale> onLocaleChanged)
 		{
 		}

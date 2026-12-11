@@ -105,7 +105,7 @@ namespace UI
 #if UNITY_EDITOR
 			if (_disableLoadSceneInEditor) yield break;
 #endif
-			WoodoEntryFlow.Load(_scene);
+			PinWorldEntryFlow.Load(_scene);
 		}
 	}
 }

@@ -5,7 +5,7 @@ using Utils;
 
 namespace GameplayPhysics
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class AttachCollidersToBone : MonoBehaviour, IPrebakeHandler
 #else
 	public class AttachCollidersToBone : MonoBehaviour

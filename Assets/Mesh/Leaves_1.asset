@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Leaves
+  m_Name: Leaves_1
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -27,15 +27,15 @@ Mesh:
   m_BindPose:
   - e00: -0.10034753
     e01: -0.6933239
-    e02: -1.2824624E-16
+    e02: -1.2824624e-16
     e03: 0.012211226
-    e10: -1.2289027E-17
-    e11: -1.278039E-16
+    e10: -1.2289027e-17
+    e11: -1.278039e-16
     e12: 0.7005482
     e13: 0.0025766552
     e20: -0.69332397
     e21: 0.10034753
-    e22: 6.1445135E-18
+    e22: 6.1445135e-18
     e23: -0.0023817373
     e30: 0
     e31: 0
@@ -51,7 +51,7 @@ Mesh:
     e13: -0.0011670757
     e20: -0.4840652
     e21: 0.5064073
-    e22: 5.42677E-11
+    e22: 5.42677e-11
     e23: -0.0101464
     e30: 0
     e31: 0
@@ -75,15 +75,15 @@ Mesh:
     e33: 1
   - e00: -0.10034753
     e01: -0.6933239
-    e02: -1.2824624E-16
+    e02: -1.2824624e-16
     e03: 0.012211235
-    e10: -1.2289027E-17
-    e11: -1.278039E-16
+    e10: -1.2289027e-17
+    e11: -1.278039e-16
     e12: 0.7005482
     e13: 0.0025766552
     e20: -0.69332397
     e21: 0.10034753
-    e22: 6.1445135E-18
+    e22: 6.1445135e-18
     e23: -0.0023817373
     e30: 0
     e31: 0
@@ -99,7 +99,7 @@ Mesh:
     e13: 0.0030193357
     e20: -0.6489743
     e21: -0.2638181
-    e22: 7.95775E-08
+    e22: 0.0000000795775
     e23: 0.005871134
     e30: 0
     e31: 0
@@ -131,7 +131,7 @@ Mesh:
     e13: -0.017800119
     e20: 0.5021305
     e21: -0.48850045
-    e22: 1.10939105E-07
+    e22: 0.000000110939105
     e23: 0.00779706
     e30: 0
     e31: 0
@@ -163,7 +163,7 @@ Mesh:
     e13: -0.019866023
     e20: 0.5723424
     e21: 0.40397006
-    e22: -2.942325E-07
+    e22: -0.0000002942325
     e23: -0.00735092
     e30: 0
     e31: 0
@@ -260,10 +260,10 @@ Mesh:
     m_Max: {x: 0.0011994431, y: 0.0065561878, z: 0.0025502136}
   - m_Min: {x: -0.00070361467, y: -0.0003808234, z: -0.0026956345}
     m_Max: {x: 0.0012377559, y: 0.006376561, z: 0.0025182746}
-  - m_Min: {x: -0.00075415586, y: -3.601762E-05, z: -0.0025363227}
+  - m_Min: {x: -0.00075415586, y: -0.00003601762, z: -0.0025363227}
     m_Max: {x: 0.00087334507, y: 0.0062303944, z: 0.002325397}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
@@ -337,60 +337,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0.0027584773, y: 0.017631447, z: -0.0018802001}
     m_Extent: {x: 0.0070422306, y: 0.024232952, z: 0.0019757017}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
   m_MeshOptimizationFlags: -1
@@ -398,4 +397,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

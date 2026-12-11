@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -9,7 +9,7 @@ namespace Localization
 	[RequireComponent(typeof(TextMeshProUGUI))]
 	public class LocalizeFont : MonoBehaviour
 	{
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedAsset<FontInfo> _fontReference;
 #endif
@@ -34,7 +34,7 @@ namespace Localization
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}

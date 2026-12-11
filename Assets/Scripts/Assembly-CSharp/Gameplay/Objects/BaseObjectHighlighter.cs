@@ -86,7 +86,7 @@ namespace Gameplay.Objects
 
 		private static readonly List<GameObject> GAME_OBJECTS;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		private static readonly List<IBlendToWhiteTextureAnimation> BLEND_TO_WHITE_TEXTURE_ANIMATIONS;
 #endif
 

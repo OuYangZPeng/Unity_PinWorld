@@ -27,7 +27,7 @@ Shader "Universal Render Pipeline/Unlit" {
 
 		Pass
 		{
-			// Woodo: built-in pipeline needs engine-bound matrices (UnityCG); honour the material's blend state.
+			// PinWorld: built-in pipeline needs engine-bound matrices (UnityCG); honour the material's blend state.
 			Blend [_SrcBlend] [_DstBlend]
 			ZWrite [_ZWrite]
 			Cull [_Cull]

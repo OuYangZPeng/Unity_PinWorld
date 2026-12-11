@@ -10,7 +10,7 @@ Shader "Custom/InvisibleRenderToStencil" {
 
 		Pass
 		{
-			// Woodo: the exported pass drew the sprite (black with unset matrices). Original is invisible: stencil only.
+			// PinWorld: the exported pass drew the sprite (black with unset matrices). Original is invisible: stencil only.
 			ColorMask 0
 			ZWrite Off
 			Stencil

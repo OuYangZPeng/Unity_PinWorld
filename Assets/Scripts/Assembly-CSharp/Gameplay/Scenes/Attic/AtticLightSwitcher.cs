@@ -6,7 +6,7 @@ using Utils;
 
 namespace Gameplay.Scenes.Attic
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class AtticLightSwitcher : MonoBehaviour, IPrebakeHandler, ISerializationCallbackReceiver
 #else
 	public class AtticLightSwitcher : MonoBehaviour, ISerializationCallbackReceiver

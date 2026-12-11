@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 using UnityEngine.Rendering.Universal;
 #endif
 
@@ -7,7 +7,7 @@ namespace Gameplay
 {
 	public class CloudsShadowsAnim : MonoBehaviour
 	{
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		[SerializeField]
 		private UniversalAdditionalLightData _lightData;
 #endif

@@ -5,7 +5,7 @@ using Utils;
 namespace GameplayPhysics
 {
 	[RequireComponent(typeof(ObjectPart))]
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class AttachCollidersToObjectPart : MonoBehaviour, IPrebakeHandler
 #else
 	public class AttachCollidersToObjectPart : MonoBehaviour

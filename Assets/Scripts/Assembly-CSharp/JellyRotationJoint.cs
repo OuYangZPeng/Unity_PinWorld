@@ -48,7 +48,7 @@ public class JellyRotationJoint : MonoBehaviour, IJellyJoint
 	public Transform m_offsetChildTransform;
 
 	[Tooltip("Положение кончика объекта относительно родителя(ParentTransform) в локальных координатах")]
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	[PositionGizmo(PositionGizmoSpace.World, "OffsetGetter", "OffsetSetter")]
 #endif
 	public Vector3 m_offset;

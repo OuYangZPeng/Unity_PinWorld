@@ -43,11 +43,11 @@ Shader "Universal Render Pipeline/Particles/Lit" {
 		[HideInInspector] _Glossiness ("gloss", Float) = 0
 		[HideInInspector] _Mode ("mode", Float) = 0
 		[HideInInspector] _Color ("color", Vector) = (1,1,1,1)
-		[HideInInspector] _WoodoSoftDot ("Woodo soft round mask", Float) = 1
+		[HideInInspector] _PinWorldSoftDot ("PinWorld soft round mask", Float) = 1
 	}
 	//DummyShaderTextExporter
 	SubShader{
-		// Woodo: exported body drew every particle as an opaque flat-white quad with unbound matrices.
+		// PinWorld: exported body drew every particle as an opaque flat-white quad with unbound matrices.
 		// Reconstructed as a transparent particle shader: texture * _BaseColor * vertex colour, honouring the
 		// material's serialized blend/zwrite state. The original dust/flare textures are missing from the
 		// export, so a soft radial falloff restores the round, translucent mote shape.
@@ -68,7 +68,7 @@ Shader "Universal Render Pipeline/Particles/Lit" {
 			sampler2D _BaseMap;
 			float4 _BaseMap_ST;
 			float4 _BaseColor;
-			float _WoodoSoftDot;
+			float _PinWorldSoftDot;
 
 			struct appdata
 			{
@@ -99,7 +99,7 @@ Shader "Universal Render Pipeline/Particles/Lit" {
 			{
 				float4 col = tex2D(_BaseMap, i.uv) * i.color;
 				float r = length(i.quad - 0.5) * 2.0;
-				col.a *= lerp(1.0, saturate(1.0 - r * r), _WoodoSoftDot);
+				col.a *= lerp(1.0, saturate(1.0 - r * r), _PinWorldSoftDot);
 				clip(col.a - 0.01); // keeps opaque-blend particle materials round too
 				return col;
 			}

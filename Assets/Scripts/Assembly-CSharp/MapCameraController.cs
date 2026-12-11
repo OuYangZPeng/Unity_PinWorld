@@ -15,8 +15,6 @@ public class MapCameraController : MonoBehaviour
 
 	private bool _clickProcessing;
 
-	private SimulationMode _storedSimulationMode;
-
 	private float _storedFixedDT;
 
 	private void OnEnable()

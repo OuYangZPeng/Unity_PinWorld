@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.UI;
@@ -16,14 +16,14 @@ namespace UI.HUD
 		[SerializeField]
 		private Button _button;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private Locale _locale;
 #endif
 
 		private bool _isSelected;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public Locale m_locale => null;
 #endif
 

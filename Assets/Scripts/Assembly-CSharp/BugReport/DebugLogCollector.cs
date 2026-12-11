@@ -1,4 +1,4 @@
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using System.Collections.Generic;
 using System.Text;
 using AeLa.EasyFeedback;

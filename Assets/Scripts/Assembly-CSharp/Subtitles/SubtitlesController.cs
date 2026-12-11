@@ -6,10 +6,10 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using Configs;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using EventInstance = FMOD.Studio.EventInstance;
 #endif
 using Gameplay;
@@ -17,7 +17,7 @@ using LeTai.TrueShadow;
 using Localization;
 using TMPro;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.Playables;
@@ -357,7 +357,7 @@ namespace Subtitles
 		[SerializeField]
 		private CanvasGroup _canvasGroup;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedAsset<FontInfo> _fontReference;
 #endif
@@ -462,7 +462,7 @@ namespace Subtitles
 
 		private FontInfo _fontInfo;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _eventInstance;
 #endif
 
@@ -506,7 +506,7 @@ namespace Subtitles
 
 		public int m_placedStoryObjectsCount => 0;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		public EventInstance m_eventInstance => default;
 #endif
 
@@ -536,7 +536,7 @@ namespace Subtitles
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}

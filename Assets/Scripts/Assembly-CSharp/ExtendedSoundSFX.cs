@@ -1,5 +1,5 @@
 using System;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMODUnity;
 #endif
 using GD.MinMaxSlider;
@@ -21,7 +21,7 @@ public class ExtendedSoundSFX : BaseSoundSFX
 		public float m_pitch;
 	}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 	[SerializeField]
 	private EventReference _audioEventReference;
 #endif
@@ -43,7 +43,7 @@ public class ExtendedSoundSFX : BaseSoundSFX
 	[SerializeField]
 	private AudioMixerGroup _soundAudioMixerGroup;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 	public override EventReference m_eventReference
 	{
 		get
@@ -70,7 +70,7 @@ public class ExtendedSoundSFX : BaseSoundSFX
 	{
 	}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 	public override void Play3D(Vector3 position, Action<EventInfo> prepareEvent)
 	{
 	}

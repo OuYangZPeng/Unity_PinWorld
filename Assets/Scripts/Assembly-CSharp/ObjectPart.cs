@@ -22,7 +22,7 @@ using UnityEngine.Serialization;
 using Utils;
 
 [RequireComponent(typeof(GuidComponent))]
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 public class ObjectPart : MonoBehaviour, IBeforePrebakeHandler, IPrebakeHandler, ISerializationCallbackReceiver, IDraggableCloneObject
 #else
 public class ObjectPart : MonoBehaviour, ISerializationCallbackReceiver, IDraggableCloneObject
@@ -409,7 +409,7 @@ public class ObjectPart : MonoBehaviour, ISerializationCallbackReceiver, IDragga
 	{
 	}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 	private void PreparePlaceSFX(BaseSoundSFX.EventInfo eventInfo)
 	{
 	}

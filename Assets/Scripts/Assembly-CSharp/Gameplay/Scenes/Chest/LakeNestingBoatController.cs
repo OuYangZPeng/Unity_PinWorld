@@ -12,7 +12,7 @@ using Utils;
 
 namespace Gameplay.Scenes.Chest
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class LakeNestingBoatController : MonoBehaviour, ISerializationCallbackReceiver, IPrebakeHandler
 #else
 	public class LakeNestingBoatController : MonoBehaviour, ISerializationCallbackReceiver

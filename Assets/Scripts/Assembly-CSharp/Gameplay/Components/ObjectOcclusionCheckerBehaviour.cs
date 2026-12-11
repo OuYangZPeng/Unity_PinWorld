@@ -4,7 +4,7 @@ using Utils;
 namespace Gameplay.Components
 {
 	[DisallowMultipleComponent]
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class ObjectOcclusionCheckerBehaviour : MonoBehaviour, IBeforePrebakeHandler, IPrebakeHandler
 #else
 	public class ObjectOcclusionCheckerBehaviour : MonoBehaviour

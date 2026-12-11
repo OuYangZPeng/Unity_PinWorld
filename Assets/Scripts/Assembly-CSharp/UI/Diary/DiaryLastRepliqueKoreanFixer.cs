@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -7,7 +7,7 @@ namespace UI.Diary
 {
 	public class DiaryLastRepliqueKoreanFixer : MonoBehaviour
 	{
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private Locale _locale;
 #endif
@@ -29,7 +29,7 @@ namespace UI.Diary
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}

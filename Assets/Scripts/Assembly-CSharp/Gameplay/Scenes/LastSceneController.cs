@@ -494,7 +494,7 @@ namespace Gameplay.Scenes
 		[SerializeField]
 		private AnimationCurve _showCutsceneBackAlphaCurve;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		[SerializeField]
 		private Volume _dofVolume;
 #endif

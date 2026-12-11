@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using GameInput;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.UI;
@@ -16,17 +16,17 @@ namespace UI.Settings.SettingItems
 		[SerializeField]
 		private GameObject _gamepadButtonIcon;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _fullScreenText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _fullScreenWindowedText;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _windowedText;
 #endif

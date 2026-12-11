@@ -15,7 +15,7 @@ namespace Gameplay.Scenes.Ben
 			End = 4
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _music;
 #endif
@@ -46,7 +46,7 @@ namespace Gameplay.Scenes.Ben
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void OnMusicPlay(FMODAudioSource audioSource)
 		{
 		}

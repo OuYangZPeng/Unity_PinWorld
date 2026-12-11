@@ -1,14 +1,14 @@
 fileFormatVersion: 2
 guid: e1ede8a5204d1b3418ede644403d4dbf
 ModelImporter:
-  serializedVersion: 22208
+  serializedVersion: 22200
   internalIDToNameTable: []
   externalObjects:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Ink wash - real geographic relief on warm rice paper
-    second: {fileID: 2100000, guid: 9dc6be0050a679945b8ae7a7dc349354, type: 2}
+    second: {fileID: 2100000, guid: f25ab3b7e66348119207f9f5a0023118, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -19,10 +19,6 @@ ModelImporter:
     bakeSimulation: 0
     resampleCurves: 1
     optimizeGameObjects: 0
-    stripInBundle: 0
-    stripGameObjectInBundle: 0
-    stripMaterialAndShaderInBundle: 0
-    stripMeshRendererAndMeshFilterInBundle: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
     rigImportErrors: 
@@ -34,8 +30,6 @@ ModelImporter:
     importAnimatedCustomProperties: 0
     importConstraints: 0
     animationCompression: 1
-    aclCompressionLevel: 4
-    aclErrorThreshold: 0.001
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -44,8 +38,6 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations: []
     isReadable: 0
-    perMeshIsReadable: []
-    perMeshVertexCompressionOverride: []
   meshes:
     lODScreenPercentages: []
     globalScale: 1
@@ -58,7 +50,7 @@ ModelImporter:
     importBlendShapes: 1
     importCameras: 0
     importLights: 0
-    nodeNameCollisionStrategy: 1
+    nodeNameCollisionStrategy: 0
     fileIdsGeneration: 2
     swapUVChannels: 0
     generateSecondaryUV: 0
@@ -90,9 +82,6 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
-    tangentFrameImport: 1
-    skinMeshCompression: 0
-    vertexSkinningDisabled: 0
   referencedClips: []
   importAnimation: 0
   humanDescription:
@@ -113,24 +102,13 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  skeletonMirrorInfo:
-    elementArray: []
   animationType: 2
   humanoidOversampling: 1
   avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
-  importBlendShapeDeformPercent: 1
+  importBlendShapeDeformPercent: 0
   remapMaterialsIfMaterialImportModeIsNone: 0
-  meshStripMask: 224
-  vertexCompressionMask: 0
-  vertexCompressionOverride: 0
-  isUnLoadable: 0
   additionalBone: 0
-  stripTrackInBuild: 0
-  motionPosPrecision: 0.001
-  motionRotPrecision: 1
-  motionNoCompress: 0
-  motionClip: {instanceID: 0}
   userData: 
   assetBundleName: 
   assetBundleVariant: 

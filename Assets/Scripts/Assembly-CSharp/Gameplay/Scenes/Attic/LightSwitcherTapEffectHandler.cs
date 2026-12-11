@@ -5,7 +5,7 @@ using Utils;
 
 namespace Gameplay.Scenes.Attic
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class LightSwitcherTapEffectHandler : MonoBehaviour, IDisableTapEffect, IPrebakeHandler
 #else
 	public class LightSwitcherTapEffectHandler : MonoBehaviour, IDisableTapEffect

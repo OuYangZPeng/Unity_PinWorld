@@ -7,7 +7,7 @@ using Utils;
 namespace UI.Components
 {
 	[ExecuteBefore(typeof(LevelObjectsLoader))]
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class SharedColorDayNight : MonoBehaviour, IPrebakeHandler
 #else
 	public class SharedColorDayNight : MonoBehaviour

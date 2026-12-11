@@ -2,17 +2,16 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &1709254077376921
 GameObject:
-  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
   m_Component:
   - component: {fileID: 224730242686860875}
   - component: {fileID: 223724804207875695}
   - component: {fileID: 114618682377417806}
   - component: {fileID: 114703437598541787}
-  - component: {fileID: 114884547391421755}
   m_Layer: 5
   m_Name: DebugUICanvas
   m_TagString: Untagged
@@ -22,7 +21,6 @@ GameObject:
   m_IsActive: 1
 --- !u!224 &224730242686860875
 RectTransform:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -42,13 +40,13 @@ RectTransform:
   m_Pivot: {x: 0, y: 0}
 --- !u!223 &223724804207875695
 Canvas:
-  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
+  serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
@@ -72,9 +70,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1980459831, guid: d3e719b59ab71ba3f6b398058c866280, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_UiScaleMode: 0
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
@@ -95,81 +93,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1301386320, guid: d3e719b59ab71ba3f6b398058c866280, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &114884547391421755
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -455843761, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  panelPrefab: {fileID: 224002669891404536, guid: 3f75e5cabe4a4c146992b265d9d2d04e, type: 2}
-  prefabs:
-  - type: UnityEngine.Rendering.DebugUI+Value, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224618682377417806, guid: 443e61adbb749d94d80f06d646d8890e, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+BoolField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224884547391421755, guid: da7d3a8db0de49a468961df04106bcfb, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+IntField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224061268324235159, guid: e59a7990f67df764c8f35132410eb7c7, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+UIntField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224061268324235159, guid: 0f2cd27477fc2774b895e91909104967, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+FloatField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224061268324235159, guid: 4bec976f1d3829b4f980e00fd961f1ff, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+EnumField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224099118695303065, guid: 7a7753abb00fae44aafe06a3f5c72f53, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Button, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224724804207875695, guid: d583b0e969f6e51479bb1b1ed0b94afb, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Foldout, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224099118695303065, guid: 16e36566b0ffbbe44b289c83d370b911, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ColorField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224256069497284392, guid: eab317fb9c05c87468c92296ecf324a2, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Vector2Field, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224589667821646929, guid: 7e13a3cf8f00ec64baee77bbf05e6910, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Vector3Field, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224985305603660343, guid: 6e777de2a8ee221478648f31fe237ea3, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Vector4Field, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224336590748365959, guid: 393fa7d289d830247b1a6b54c3387847, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+VBox, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224730242686860875, guid: aba500f12b0f374468a6d91e2317e2f1, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+HBox, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224730242686860875, guid: d862075580c68f743b897b45bc67996c, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Container, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224703437598541787, guid: 08f6298404578f14599bc2066dc8e1b7, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+BitField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224589652054545887, guid: c86feadd896e55240a35a38c24b2babe, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+HistoryBoolField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224884547391421755, guid: a8ef93d7946ec1346ae0329f094a3042, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+HistoryEnumField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224618682377417806, guid: 88b3944b1a1bbb341a7e285f20156677, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Table, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224703437598541787, guid: 08f6298404578f14599bc2066dc8e1b7, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+Table+Row, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224099118695303065, guid: f5810d47399762b4da5f6b7c8db9ff80, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+MessageBox, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224724804207875695, guid: e19d9af3e456d194db8e429e78fb0cc3, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ProgressBarValue, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224884547391421755, guid: e4c16bcf2a2807a45846c993bab62f6b, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ValueTuple, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224618682377417806, guid: b55a04e02fbcd9f40973a3cf714afc5b, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ObjectField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224618682377417806, guid: 7763420b03ed3a641ba58458a8f1ff55, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ObjectListField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224099118695303065, guid: dda80c698ce3dbc4c95c8f40e7c93282, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+ObjectPopupField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224099118695303065, guid: 86dc9f98b0e585442a9fa60941956b4d, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+RuntimeDebugShadersMessageBox, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224724804207875695, guid: e19d9af3e456d194db8e429e78fb0cc3, type: 2}
-  - type: UnityEngine.Rendering.DebugUI+RenderingLayerField, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    prefab: {fileID: 224589652054545887, guid: 510a15dbd59715546b0a2d5f9e7fdf25, type: 2}

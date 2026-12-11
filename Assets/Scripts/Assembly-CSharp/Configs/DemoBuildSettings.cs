@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.Serialization;
@@ -44,7 +44,7 @@ namespace Configs
 
 			public int m_enableMapAfterLevel;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			public Locale m_forceUseLocaleInDemo;
 #endif
 

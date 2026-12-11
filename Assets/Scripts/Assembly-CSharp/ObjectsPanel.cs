@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using AeLa.EasyFeedback;
 #endif
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using BugReport;
 #endif
 using Common;
@@ -866,7 +866,7 @@ public class ObjectsPanel : BaseObjectsPanel
 
 	private ActiveScreenController _activeScreenController;
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 
 	private BugReportController _bugReportController;
 #endif
@@ -1029,8 +1029,6 @@ public class ObjectsPanel : BaseObjectsPanel
 	private bool _lockedDirtied;
 
 	private float _currentJellyJointsFactor;
-
-	private SimulationMode _storedSimulationMode;
 
 	private float _storedFixedDT;
 
@@ -1259,7 +1257,7 @@ public class ObjectsPanel : BaseObjectsPanel
 	{
 	}
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 	private void OnBugReportCollect(FeedbackForm form, ReportGameState reportGameState)
 	{
 	}

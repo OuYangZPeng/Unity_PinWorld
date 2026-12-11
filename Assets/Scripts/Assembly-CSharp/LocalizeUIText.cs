@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -8,7 +8,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Text))]
 public class LocalizeUIText : MonoBehaviour
 {
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	[SerializeField]
 	private LocalizedString _stringReference;
 #endif
@@ -33,7 +33,7 @@ public class LocalizeUIText : MonoBehaviour
 	{
 	}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	private void OnLocaleChanged(Locale locale)
 	{
 	}

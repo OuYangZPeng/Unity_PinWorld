@@ -23,11 +23,11 @@ namespace UI.HUD
 
 			public bool panelSFXPlayed;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 			public Action<BaseSoundSFX.EventInfo> _003C_003E9__3;
 #endif
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 			internal void _003CAnimCoroutine_003Eb__0(BaseSoundSFX.EventInfo eventInfo)
 			{
 			}
@@ -41,7 +41,7 @@ namespace UI.HUD
 			{
 			}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 			internal void _003CAnimCoroutine_003Eb__3(BaseSoundSFX.EventInfo eventInfo)
 			{
 			}

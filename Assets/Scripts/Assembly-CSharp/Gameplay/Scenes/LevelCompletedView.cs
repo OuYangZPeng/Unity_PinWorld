@@ -2,7 +2,7 @@ using Configs;
 using UI;
 using UI.HUD.PhotoMode;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -49,7 +49,7 @@ namespace Gameplay.Scenes
 		[SerializeField]
 		private ObjectPart[] _allowShowInNestingObjects;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _inDemoContinueText;
 #endif
@@ -139,7 +139,7 @@ namespace Gameplay.Scenes
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public void SetContinueText(LocalizedString localizedText)
 		{
 		}

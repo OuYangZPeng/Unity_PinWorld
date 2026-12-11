@@ -2,14 +2,20 @@ Shader "Custom/UnlitVertColor" {
 	Properties {
 		[Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
 	}
-	//DummyShaderTextExporter
+	// PinWorld: the exported dummy rendered opaque and discarded the vertex alpha, turning every
+	// Lines/* splash, outline and hint arrow into a solid black blob. Vertex color alpha is the
+	// whole point of this shader, so blend it like the original unlit transparent pass.
 	SubShader{
-		Tags { "RenderType" = "Opaque" }
+		Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
 		LOD 200
 
 		Pass
 		{
-			// Woodo: use engine-bound matrices (UnityCG); loose float4x4 globals are not bound per draw.
+			// PinWorld: use engine-bound matrices (UnityCG); loose float4x4 globals are not bound per draw.
+			ZTest [_ZTest]
+			ZWrite Off
+			Blend SrcAlpha OneMinusSrcAlpha
+
 			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag

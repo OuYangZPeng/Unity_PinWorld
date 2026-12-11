@@ -14,7 +14,7 @@ Shader "Custom/SpriteStencilShader" {
 	}
 	//DummyShaderTextExporter
 	SubShader{
-		// Woodo: reconstructed as a standard transparent sprite (texture * tint * vertex colour) with stencil.
+		// PinWorld: reconstructed as a standard transparent sprite (texture * tint * vertex colour) with stencil.
 		Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" "PreviewType"="Plane" "CanUseSpriteAtlas"="True" }
 		Cull Off
 		ZWrite Off

@@ -5,7 +5,7 @@ using Utils;
 
 namespace Gameplay.JellyJoints
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class ObjectPartJellyRotationJointGroup : BaseObjectAnimator, IPrebakeHandler
 #else
 	public class ObjectPartJellyRotationJointGroup : BaseObjectAnimator

@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -14,7 +14,7 @@ namespace UI.Settings.SettingItems
 		[SerializeField]
 		protected SettingItemSelectionView _settingItemSelectionView;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _description;
 #endif
@@ -23,7 +23,7 @@ namespace UI.Settings.SettingItems
 
 		protected bool m_isLoading;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public LocalizedString m_description => null;
 #endif
 

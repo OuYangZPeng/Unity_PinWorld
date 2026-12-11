@@ -1,4 +1,4 @@
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using BugReport;
 #endif
 using Configs;
@@ -16,7 +16,7 @@ public class BootInstaller : MonoBehaviour
 	[SerializeField]
 	private DemoBuildSettings _demoBuildSettings;
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 	[SerializeField]
 	private BugReportController _bugReportControllerPrefab;
 #endif

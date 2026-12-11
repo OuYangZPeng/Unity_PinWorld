@@ -8,7 +8,7 @@ using Subtitles;
 using UnityCommon;
 using UnityEngine;
 using UnityEngine.Playables;
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 using UnityEngine.Rendering.Universal;
 #endif
 
@@ -364,7 +364,7 @@ namespace Gameplay.Tutorial
 		[SerializeField]
 		private Transform[] _arrows;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		[Header("Screen Fade")]
 		[SerializeField]
 		private UniversalRendererData _rendererData;
@@ -439,7 +439,7 @@ namespace Gameplay.Tutorial
 
 		private ManualCoroutine _screenFadeCoroutine;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private ScriptableRendererFeature _renderObjectsFeature;
 #endif
 
@@ -484,7 +484,7 @@ namespace Gameplay.Tutorial
 		{
 		}
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private ScriptableRendererFeature GetRenderObjectsFeature(string featureName)
 		{
 			return null;

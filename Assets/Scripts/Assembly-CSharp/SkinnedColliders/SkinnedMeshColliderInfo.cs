@@ -3,7 +3,7 @@ using Utils;
 
 namespace SkinnedColliders
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class SkinnedMeshColliderInfo : MonoBehaviour, IPrebakeHandler
 #else
 	public class SkinnedMeshColliderInfo : MonoBehaviour

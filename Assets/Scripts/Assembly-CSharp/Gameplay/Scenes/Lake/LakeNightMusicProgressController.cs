@@ -5,7 +5,7 @@ namespace Gameplay.Scenes.Lake
 {
 	public class LakeNightMusicProgressController : MonoBehaviour
 	{
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _nightMusic;
 #endif
@@ -13,7 +13,7 @@ namespace Gameplay.Scenes.Lake
 		[SerializeField]
 		private EndCutsceneController _cutsceneController;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private FMODAudioSource _music;
 #endif
 

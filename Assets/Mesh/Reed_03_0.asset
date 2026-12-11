@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Reed_03
+  m_Name: Reed_03_0
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -35,15 +35,15 @@ Mesh:
     channels: []
     fullWeights: []
   m_BindPose: []
-  m_BoneNameHashes:
+  m_BoneNameHashes: 
   m_RootBoneNameHash: 0
   m_BonesAABB: []
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
-  m_KeepVertices: 0
-  m_KeepIndices: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
   m_IndexFormat: 0
   m_IndexBuffer: 000001000200000002000300030002000400030004000500060007000800060008000900090008000a0009000a000b000c000d000e000c000e000f000f000e0010000f00100011001200130014001200140015001600170018001900170016001a00170019001b0017001a001c0017001b001d0017001c001e001d001c001e001c001f0020001d001e00200021001d00210017001d002200210020002200230021002300170021002400230022002400250023002500170023002600250024002600270025002700170025002800170027002900170028002a002b002c002a002d002b002e002d002a002d002f002b002e0030002d00310030002e002d0032002f00300032002d00320033002f0031003400300035003400310035003600340037003600350037003800360034003900300030003900320034003a00390032003b00330039003b0032003b003c0033003b003d003c003a003e00390039003e003b003e003d003b003a003f003e003e0040003d003f0040003e003f0041004000400042003d004000430042004400450046004400470045004800470044004800490047004a004900480049004b00470047004b004c004a004d0049004e004d004a004e004f004d00490050004b004d0050004900500051004b004f0052004d004d00520050004f005300520050005400510052005400500054005500510054005600550053005700520052005700540057005600540053005800570057005900560058005900570058005a00590059005b00560059005c005b005d005e005f005d0060005e00600061005e005e00610062005e006200630061006400620060006500610066006500600061006700640065006700610067006800640067006900680065006a0067006a00690067006b006a0065006a006c0069006b006d006a006d006c006a006d006e006c006f00700071006f007100720072007100730072007300740075007600770075007800760079007800750078007a00760079007b0078007c007b0079007c007d007b0078007e007a007b007e0078007e007f007a007e0080007f007d0081007b007b0081007e00810080007e007d008200810081008300800082008300810082008400830083008500800083008600850087008800890087008a0088008b008a0087008b008c008a008d008e008f008d008f009000910092009300910093009400
   m_VertexData:
@@ -113,60 +113,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0, y: 3.1446853, z: 0}
     m_Extent: {x: 0.596508, y: 3.1100965, z: 0.59650517}
   m_MeshUsageFlags: 16
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 288.5097
   m_MeshMetrics[1]: 37.541622
   m_MeshOptimizationFlags: -1
@@ -174,4 +173,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

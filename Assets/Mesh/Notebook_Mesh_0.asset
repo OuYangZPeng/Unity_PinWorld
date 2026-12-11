@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Notebook_Mesh
+  m_Name: Notebook_Mesh_0
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -41,39 +41,39 @@ Mesh:
     e03: -0.3973999
     e10: -0
     e11: 0.01
-    e12: 7.5497897E-10
+    e12: 7.5497897e-10
     e13: 0.042276427
     e20: -0
-    e21: -7.5497897E-10
+    e21: -7.5497897e-10
     e22: 0.01
     e23: 0
     e30: 0
     e31: 0
     e32: 0
     e33: 1
-  - e00: 4.371139E-10
-    e01: 7.5497897E-10
+  - e00: 4.371139e-10
+    e01: 7.5497897e-10
     e02: -0.01
-    e03: -1.7370901E-08
+    e03: -0.000000017370901
     e10: -0.010000001
-    e11: 3.3613503E-17
-    e12: -4.371139E-10
+    e11: 3.3613503e-17
+    e12: -4.371139e-10
     e13: 0.39739993
-    e20: 6.123234E-19
+    e20: 6.123234e-19
     e21: 0.01
-    e22: 7.5497897E-10
+    e22: 7.5497897e-10
     e23: 0.042276427
     e30: 0
     e31: 0
     e32: 0
     e33: 1
-  - e00: 3.395218E-05
+  - e00: 0.00003395218
     e01: 0.00026752448
     e02: -0.009996364
     e03: -0.000862108
     e10: -0.009978657
     e11: 0.00065280724
-    e12: -1.6421494E-05
+    e12: -0.000016421494
     e13: 0.36057246
     e20: 0.00065213046
     e21: 0.009975082
@@ -83,13 +83,13 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: -5.2074112E-05
+  - e00: -0.000052074112
     e01: -0.00021918654
     e02: -0.009997463
     e03: -0.00019021003
     e10: -0.009989334
     e11: -0.00045754074
-    e12: 6.2062994E-05
+    e12: 0.000062062994
     e13: 0.033977803
     e20: -0.0004587849
     e21: 0.009987121
@@ -115,13 +115,13 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: 4.349538E-05
+  - e00: 0.00004349538
     e01: -0.00010975228
     e02: -0.009999301
     e03: 0.0036947597
     e10: -0.009963351
     e11: 0.0008536982
-    e12: -5.2709194E-05
+    e12: -0.000052709194
     e13: 0.071640156
     e20: 0.0008542171
     e21: 0.009962887
@@ -131,13 +131,13 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: -2.67532E-05
+  - e00: -0.0000267532
     e01: -0.00017802067
     e02: -0.009998379
     e03: 0.0008951827
     e10: -0.009620813
     e11: 0.0027275318
-    e12: -2.2820643E-05
+    e12: -0.000022820643
     e13: 0.34784988
     e20: 0.002727496
     e21: 0.009619193
@@ -153,7 +153,7 @@ Mesh:
     e03: -0.0013238704
     e10: -0.009905945
     e11: -0.0013646524
-    e12: 9.9791396E-05
+    e12: 0.000099791396
     e13: 0.043325584
     e20: -0.0013634842
     e21: 0.009905931
@@ -163,13 +163,13 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: 9.419488E-05
+  - e00: 0.00009419488
     e01: 0.00016118276
     e02: -0.009998257
     e03: -0.0033590226
     e10: -0.009162361
     e11: 0.0040063304
-    e12: -2.1733395E-05
+    e12: -0.000021733395
     e13: 0.33116752
     e20: 0.0040052817
     e21: 0.0091609685
@@ -195,7 +195,7 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: 2.3605164E-05
+  - e00: 0.000023605164
     e01: 0.00041631333
     e02: -0.009991303
     e03: -0.0008436059
@@ -211,7 +211,7 @@ Mesh:
     e31: 0
     e32: 0
     e33: 1
-  - e00: -2.7153346E-05
+  - e00: -0.000027153346
     e01: 0.00034743172
     e02: -0.009993924
     e03: 0.0012266623
@@ -255,7 +255,7 @@ Mesh:
   - m_Min: {x: -0.4230146, y: -0.066416115, z: -0.07788329}
     m_Max: {x: 0.43605947, y: 0.6707076, z: 0.023369938}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
@@ -329,60 +329,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 6.115324, y: 16.11045, z: 0}
     m_Extent: {x: 33.97583, y: 25.100834, z: 42.041054}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 54674.375
   m_MeshMetrics[1]: 146030.94
   m_MeshOptimizationFlags: -1
@@ -390,4 +389,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

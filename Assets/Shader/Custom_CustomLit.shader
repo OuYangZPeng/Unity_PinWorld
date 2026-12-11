@@ -61,7 +61,7 @@ Shader "Custom/CustomLit" {
 
 		Pass
 		{
-			// Woodo: built-in pipeline needs engine-bound matrices (UnityCG); loose float4x4 globals are never set.
+			// PinWorld: built-in pipeline needs engine-bound matrices (UnityCG); loose float4x4 globals are never set.
 			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
@@ -71,10 +71,10 @@ Shader "Custom/CustomLit" {
 			float4 _MainTex_ST;
 			float4 _Color;
 			// Scene-driven pool of light (set globally by reconstructed scene controllers, e.g. the Chest menu spotlight).
-			// _WoodoSpot: xyz centre, w inner radius. _WoodoSpotParams: x strength (0 = off), y falloff width, z floor, w gain.
-			float4 _WoodoSpot;
-			float4 _WoodoSpotParams;
-			float4 _WoodoSpotTint;
+			// _PinWorldSpot: xyz centre, w inner radius. _PinWorldSpotParams: x strength (0 = off), y falloff width, z floor, w gain.
+			float4 _PinWorldSpot;
+			float4 _PinWorldSpotParams;
+			float4 _PinWorldSpotTint;
 
 			struct Vertex_Stage_Input
 			{
@@ -107,12 +107,12 @@ Shader "Custom/CustomLit" {
 				float ndl = saturate(dot(normalize(input.normal), normalize(float3(0.3, 0.8, 0.5))));
 				float4 col = tex2D(_MainTex, input.uv) * _Color;
 				col.rgb *= 0.65 + 0.45 * ndl;
-				if (_WoodoSpotParams.x > 0)
+				if (_PinWorldSpotParams.x > 0)
 				{
-					float d = distance(input.world.xz, _WoodoSpot.xz);
-					float pool = 1 - smoothstep(_WoodoSpot.w, _WoodoSpot.w + _WoodoSpotParams.y, d);
-					float lit = lerp(_WoodoSpotParams.z, _WoodoSpotParams.w, pool);
-					col.rgb *= lerp(float3(1, 1, 1), lit * _WoodoSpotTint.rgb, _WoodoSpotParams.x);
+					float d = distance(input.world.xz, _PinWorldSpot.xz);
+					float pool = 1 - smoothstep(_PinWorldSpot.w, _PinWorldSpot.w + _PinWorldSpotParams.y, d);
+					float lit = lerp(_PinWorldSpotParams.z, _PinWorldSpotParams.w, pool);
+					col.rgb *= lerp(float3(1, 1, 1), lit * _PinWorldSpotTint.rgb, _PinWorldSpotParams.x);
 				}
 				return col;
 			}

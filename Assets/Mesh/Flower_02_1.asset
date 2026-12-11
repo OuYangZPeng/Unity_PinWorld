@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Flower_02
+  m_Name: Flower_02_1
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -50,12 +50,12 @@ Mesh:
     e02: -0
     e03: -0
     e10: -0
-    e11: 6.123234E-17
+    e11: 6.123234e-17
     e12: 0.99999994
     e13: 0
     e20: -0
     e21: -1
-    e22: 6.1232336E-17
+    e22: 6.1232336e-17
     e23: 0
     e30: 0
     e31: 0
@@ -66,12 +66,12 @@ Mesh:
     e02: -0
     e03: -0.2022934
     e10: -0
-    e11: 6.123234E-17
+    e11: 6.123234e-17
     e12: 0.99999994
     e13: -0.5172586
     e20: -0
     e21: -1
-    e22: 6.1232336E-17
+    e22: 6.1232336e-17
     e23: 0
     e30: 0
     e31: 0
@@ -85,7 +85,7 @@ Mesh:
   - m_Min: {x: -0.45105067, y: -0.002429247, z: -0.45564812}
     m_Max: {x: 0.46439642, y: 0.2825451, z: 0.459799}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
@@ -159,60 +159,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0.20896627, y: -0.0020754337, z: 0.36274803}
     m_Extent: {x: 0.45772356, y: 0.45772356, z: 0.4370557}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 1183.0151
   m_MeshMetrics[1]: 4.5803146
   m_MeshOptimizationFlags: -1
@@ -220,4 +219,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

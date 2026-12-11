@@ -5,7 +5,7 @@ using Utils;
 
 namespace Gameplay.Scenes.Travel
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class CustomTravelObjectsLoaderRandomizer : BaseObjectsLoaderRandomizer, IPrebakeHandler
 #else
 	public class CustomTravelObjectsLoaderRandomizer : BaseObjectsLoaderRandomizer

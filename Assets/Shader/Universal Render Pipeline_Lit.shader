@@ -57,7 +57,7 @@ Shader "Universal Render Pipeline/Lit" {
 
 		Pass
 		{
-			// Woodo: built-in pipeline needs engine-bound matrices (UnityCG); loose float4x4 globals are never set.
+			// PinWorld: built-in pipeline needs engine-bound matrices (UnityCG); loose float4x4 globals are never set.
 			Blend [_SrcBlend] [_DstBlend]
 			ZWrite [_ZWrite]
 			Cull [_Cull]

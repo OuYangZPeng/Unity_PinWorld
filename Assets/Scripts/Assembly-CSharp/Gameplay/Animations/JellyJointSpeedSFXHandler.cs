@@ -1,5 +1,5 @@
 using Audio;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using UnityEngine;
@@ -11,7 +11,7 @@ namespace Gameplay.Animations
 		[SerializeField]
 		private JellyRotationJoint _jellyRotationJoint;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _audioSource;
 #endif
@@ -32,7 +32,7 @@ namespace Gameplay.Animations
 
 		private float _lastActiveTime;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private PARAMETER_ID? _speedParamId;
 #endif
 

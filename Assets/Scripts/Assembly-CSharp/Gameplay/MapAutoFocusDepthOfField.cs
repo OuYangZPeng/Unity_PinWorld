@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 
 namespace Gameplay
 {
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 	[RequireComponent(typeof(Volume))]
 #endif
 	public class MapAutoFocusDepthOfField : MonoBehaviour
@@ -86,11 +86,11 @@ namespace Gameplay
 		[SerializeField]
 		private AnimationCurve _transitionCurve;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private Volume _volume;
 #endif
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private BlurSettings _blurSettings;
 #endif
 

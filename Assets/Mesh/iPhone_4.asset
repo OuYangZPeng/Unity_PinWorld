@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: iPhone
+  m_Name: iPhone_4
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -150,7 +150,7 @@ Mesh:
   - e00: 0.009046103
     e01: 0.9999589
     e02: 0.00041637046
-    e03: -5.497402E-07
+    e03: -0.0000005497402
     e10: -0.9953489
     e11: 0.008964457
     e12: 0.095918246
@@ -158,7 +158,7 @@ Mesh:
     e20: 0.09591061
     e21: -0.0012821204
     e22: 0.99538904
-    e23: -2.9888386E-07
+    e23: -0.00000029888386
     e30: 0
     e31: 0
     e32: 0
@@ -2235,11 +2235,11 @@ Mesh:
   - m_Min: {x: Infinity, y: Infinity, z: Infinity}
     m_Max: {x: -Infinity, y: -Infinity, z: -Infinity}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
-  m_KeepVertices: 0
-  m_KeepIndices: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
   m_IndexFormat: 0
   m_IndexBuffer: 000001000200000002000300030002000400030004000500050004000600050006000700070006000800070008000900090008000a0009000a000b000b000a000c000b000c000d000d000c000e000d000e000f000f000e0010000f0010001100110010001200110012001300130012001400130014001500150014001600150016001700170016001800170018001900190018001a0019001a001b001c001d001e001e001f001c001e0020001f00200021001f0020002200210022002300210022002400230024002500230024002600250026002700250026002800270028002900270028002a0029002a002b0029002a002c002b002c002d002b002c002e002d002e002f002d0030003100320030003200330034003000330034003500300034003600350034003700360037003800360037003900380039003a00380039003b003a003b003c003a003b003d003c003c003d003e003c003e003f0040003f003e0040003e00410042004000410042004100430044004200430044004300450046004400450046004500470048004600470048004900460048004a00490048004b004a004c004d004e004c004f004d004f0050004d004f00510050005100520050005100530052005400520053005400530055005600540055005600550057005800560057005800570059005a00580059005a0059005b005c005d005e005c005f005d0060005f005c00600061005f006200610060006200630061006400630062006400650063006600650064006600670065006800670066006800690067006a00690068006a006b0069006c006b006a006c006d006b006e006d006c006e006f006d0070006f006e00700071006f00720071007000720073007100740073007200740075007300760075007400760077007500780079007a0078007a007b007b007a007c007b007c007d007d007c007e007d007e007f007f007e0080007f0080008100810080008200810082008300830082008400830084008500850084008600850086008700880089008a0088008a008b008b008a008c008b008c008d008d008c008e008d008e008f008f008e0090008f0090009100910090009200910092009300930092009400930094009500950094009600950096009700980099009a009a009b0098009b009c0098009b009d009c009d009e009c009d009f009e009f00a0009e009f00a100a000a100a200a000a100a300a200a300a400a200a300a500a400a500a600a400a500a700a600a700a800a600a700a900a800a900aa00a800a900ab00aa00
   m_VertexData:
@@ -2309,60 +2309,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0.00027659535, y: -0.00025099516, z: 0.025602836}
     m_Extent: {x: 0.29872152, y: 0.54884666, z: 0.04608945}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 12.14699
   m_MeshMetrics[1]: 93.38583
   m_MeshOptimizationFlags: -1
@@ -2370,4 +2369,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

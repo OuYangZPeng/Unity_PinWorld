@@ -1,7 +1,7 @@
 using Configs;
 using UI;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -27,7 +27,7 @@ namespace Gameplay.Scenes.Credits
 		[SerializeField]
 		private LocalizeTextMeshPro[] _continueTexts;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString _openMainMenuText;
 #endif
@@ -82,7 +82,7 @@ namespace Gameplay.Scenes.Credits
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public void SetContinueText(LocalizedString localizedText)
 		{
 		}

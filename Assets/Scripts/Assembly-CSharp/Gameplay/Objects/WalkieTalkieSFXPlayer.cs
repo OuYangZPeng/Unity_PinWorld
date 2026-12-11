@@ -90,7 +90,7 @@ namespace Gameplay.Objects
 
 		public readonly Message m_onAllVoicesPlayed;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private BaseSoundSFX.EventInfo _currentEventInfo;
 #endif
 

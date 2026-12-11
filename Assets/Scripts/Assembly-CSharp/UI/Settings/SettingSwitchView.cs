@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.UI;
@@ -18,7 +18,7 @@ namespace UI.Settings
 		{
 			string m_name { get; set; }
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			LocalizedString m_localizedString { get; set; }
 #endif
 		}
@@ -29,7 +29,7 @@ namespace UI.Settings
 
 			public string m_name { get; set; }
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			public LocalizedString m_localizedString { get; set; }
 #endif
 
@@ -37,7 +37,7 @@ namespace UI.Settings
 			{
 			}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			public ItemData(LocalizedString localizedString, T data)
 			{
 			}
@@ -116,7 +116,7 @@ namespace UI.Settings
 		[SerializeField]
 		private BaseSoundSFX _gamepadSwitchSound;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedString[] _localizedItems;
 #endif
@@ -141,7 +141,7 @@ namespace UI.Settings
 			}
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public LocalizedString[] m_localizedItems
 		{
 			get
@@ -189,7 +189,7 @@ namespace UI.Settings
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}

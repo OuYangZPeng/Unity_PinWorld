@@ -17,13 +17,13 @@ namespace UI.HUD
 			public SoundtrackMusicItem m_view;
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[FormerlySerializedAs("_levelAudioSource")]
 		[SerializeField]
 		private FMODAudioSource _levelMusic;
 #endif
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _levelAmbient;
 #endif
@@ -47,7 +47,7 @@ namespace UI.HUD
 
 		private int _currentPlayItemIndex;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private BaseSoundSFX.EventInfo _currentPlayingEventInfo;
 #endif
 

@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: DEF_Elbow_R_Body
+  m_Name: DEF_Elbow_R_Body_6
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -17,7 +17,7 @@ Mesh:
     firstVertex: 0
     vertexCount: 162
     localAABB:
-      m_Center: {x: 7.418741E-06, y: 0.00313432, z: -2.4396053E-05}
+      m_Center: {x: 0.000007418741, y: 0.00313432, z: -0.000024396053}
       m_Extent: {x: 0.0019318359, y: 0.003985268, z: 0.0014931457}
   m_Shapes:
     vertices: []
@@ -25,15 +25,15 @@ Mesh:
     channels: []
     fullWeights: []
   m_BindPose: []
-  m_BoneNameHashes:
+  m_BoneNameHashes: 
   m_RootBoneNameHash: 0
   m_BonesAABB: []
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 0
-  m_KeepIndices: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
   m_IndexFormat: 0
   m_IndexBuffer: 00000100020003000400050006000800070009000a000b000c000d000e000f000d000c00100011000d000f0010000d0012000f000c0012000c00130011001400150010001400110010001600140016009f001400170010000f0017001800100019001a0010001b00160010001c0017000f001c000f0012001b001d0016001d001e00160016001e009f001d001f001e001e0020009f001e00210020001f0021001e001f002200210023001c001200240012002500220026002100270026002200210026002800210028002900290028002a0026002b00280026002c002b002c002d002b002f002e002c0026002f002c0030002f002600270030002600300031002f00310032002f003400350033003600300027003900380037003a003b0027003c0027003d0042003f003e004100400043004400410043004300450046004700430048004b0049004c0050004f004d00500051004f005000520051005000530052005300540052005300550054005300560055005700530050005000580057005b005a0050005b0050004e004e005d005c005e005c005d00530059005f00530042005600620053005f00530062004200420062003f00620061003f00620039006100620064003900620063006500660042006700690068006a004a006c0012006d00120024006e0024006f00240025006f0070006e006f007200710073007500760074007700750074007800790075007a007b0079007c007b007a007d007e007b007b007f00790079008000810080008200740080008300820083008500820084006b0083006b007000830086005e0087005e0086006000860087008800890060008600890086008800890088008a0089008b0060008c0069008e008d008f0069008f009000690091009200900094004b009300950096004b009700980099009a009b009c009d002d009e002500a000a100
   m_VertexData:
@@ -103,60 +103,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: 7.418741E-06, y: 0.00313432, z: -2.4396053E-05}
+    m_Center: {x: 0.000007418741, y: 0.00313432, z: -0.000024396053}
     m_Extent: {x: 0.0019318359, y: 0.003985268, z: 0.0014931457}
   m_MeshUsageFlags: 8
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
   m_MeshOptimizationFlags: -1
@@ -164,4 +163,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -51,7 +51,7 @@ namespace Localization
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public FontInfo GetFontInfo(string key, Locale locale)
 		{
 			return null;
@@ -63,7 +63,7 @@ namespace Localization
 			return null;
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public FontInfo GetFontInfo(long key, Locale locale)
 		{
 			return null;

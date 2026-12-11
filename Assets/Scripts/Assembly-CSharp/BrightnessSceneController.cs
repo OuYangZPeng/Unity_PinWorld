@@ -205,13 +205,13 @@ public class BrightnessSceneController : MonoBehaviour
 
 	private IEnumerator Start()
 	{
-		WoodoEntryFlow.Configure(_projectConfig, _demoBuildSettings);
+		PinWorldEntryFlow.Configure(_projectConfig, _demoBuildSettings);
 		if (_fadeImage != null) _fadeImage.gameObject.SetActive(false);
 		if (_brightnessScreenView == null) throw new InvalidOperationException("Missing brightness screen reference.");
 		_brightnessScreenView.gameObject.SetActive(true);
 		yield return null;
 		// First brightness feedback frame is rendered before holding the single menu activation slot.
-		WoodoEntryFlow.PreloadMenu();
+		PinWorldEntryFlow.PreloadMenu();
 	}
 
 	private void OnDestroy()
@@ -236,6 +236,6 @@ public class BrightnessSceneController : MonoBehaviour
 
 	private void LoadNextScene()
 	{
-		WoodoEntryFlow.OpenMenu();
+		PinWorldEntryFlow.OpenMenu();
 	}
 }

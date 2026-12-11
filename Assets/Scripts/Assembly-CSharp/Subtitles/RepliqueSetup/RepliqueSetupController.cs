@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using Common;
 using Configs;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMODUnity;
 #endif
 using TMPro;
 using UI.Settings.SettingItems;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.UI;
@@ -118,7 +118,7 @@ namespace Subtitles.RepliqueSetup
 
 		private bool _mousePressed;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private static BaseSoundSFX.EventInfo _currentEventInfo;
 #endif
 
@@ -142,7 +142,7 @@ namespace Subtitles.RepliqueSetup
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}
@@ -261,7 +261,7 @@ namespace Subtitles.RepliqueSetup
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private bool PlayAudio(EventReference eventReference, float pitch)
 		{
 			return false;
@@ -288,7 +288,7 @@ namespace Subtitles.RepliqueSetup
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private static bool FMODGetAudioPosition(out float playbackTime)
 		{
 			playbackTime = default;
@@ -306,7 +306,7 @@ namespace Subtitles.RepliqueSetup
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		public static BaseSoundSFX.EventInfo CreateEventInstance(EventReference eventReference, bool autoPlay)
 		{
 			return default;

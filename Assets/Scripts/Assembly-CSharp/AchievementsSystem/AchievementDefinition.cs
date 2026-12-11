@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.Serialization;
@@ -39,11 +39,11 @@ namespace AchievementsSystem
 
 		public Sprite m_iconLocked;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public LocalizedString m_name;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public LocalizedString m_description;
 #endif
 

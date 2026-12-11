@@ -1,6 +1,6 @@
 using System;
 using Configs;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using UnityEngine;
@@ -74,7 +74,7 @@ namespace UI.Diary
 
 		private RectTransform _imageRectTransform;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private PARAMETER_ID? _sfxChapterIndexParameterId;
 #endif
 
@@ -116,7 +116,7 @@ namespace UI.Diary
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void PrepareClickSFX(BaseSoundSFX.EventInfo eventInfo)
 		{
 		}

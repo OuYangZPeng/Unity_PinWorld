@@ -1,5 +1,5 @@
 using Systems;
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using BugReport;
 #endif
 using Common;
@@ -41,7 +41,7 @@ namespace UI.HUD
 
 		private PauseStateController _pauseStateController;
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 
 		private BugReportController _bugReportController;
 #endif

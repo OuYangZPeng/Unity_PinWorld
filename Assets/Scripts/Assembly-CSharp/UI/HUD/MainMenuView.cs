@@ -150,14 +150,14 @@ namespace UI.HUD
 
 		public void OnNewGameClick()
 		{
-			Debug.Log("[Woodo Entry] OnNewGameClick view=" + GetInstanceID() + " scene=" + gameObject.scene.path);
+			Debug.Log("[PinWorld Entry] OnNewGameClick view=" + GetInstanceID() + " scene=" + gameObject.scene.path);
 			AcceptNewGame();
 		}
 
 		public void AcceptNewGame()
 		{
-			Debug.Log("[Woodo Entry] AcceptNewGame view=" + GetInstanceID());
-			WoodoEntryFlow.NewGame();
+			Debug.Log("[PinWorld Entry] AcceptNewGame view=" + GetInstanceID());
+			PinWorldEntryFlow.NewGame();
 		}
 
 		public void OnSelectLevelClick()
@@ -246,7 +246,7 @@ namespace UI.HUD
 			// Serialized reference is the outer custom Selectable; the real Button is nested.
 			var newGame = _newGameButton.GetComponentInChildren<UnityEngine.UI.Button>(true);
 			if (newGame == null) throw new System.InvalidOperationException("Main menu New Game has no nested Button.");
-			WoodoEntryLabels.SetButtonLabel(newGame.gameObject, "New Game");
+			PinWorldEntryLabels.SetButtonLabel(newGame.gameObject, "New Game");
 			// Re-register only our runtime listener; retain serialized sound/other callbacks.
 			bool serializedNewGame = false;
 			for (int i = 0; i < newGame.onClick.GetPersistentEventCount(); i++)

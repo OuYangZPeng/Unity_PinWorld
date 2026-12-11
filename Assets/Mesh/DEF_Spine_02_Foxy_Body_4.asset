@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: DEF_Spine_02_Foxy_Body
+  m_Name: DEF_Spine_02_Foxy_Body_4
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -25,15 +25,15 @@ Mesh:
     channels: []
     fullWeights: []
   m_BindPose: []
-  m_BoneNameHashes:
+  m_BoneNameHashes: 
   m_RootBoneNameHash: 0
   m_BonesAABB: []
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 0
-  m_KeepIndices: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
   m_IndexFormat: 0
   m_IndexBuffer: 0000030002000200040005000600010002000f00070009000a000b000f000f000c0008000d0012000f000d000e0012000f001200100013001400120012001400110015001800170015001a0019001a00150016001b001c001d001e001d001f0020001d0023002000230021001d0022002300250023002600230024002600280027002e00290028002e0029002b002a0029002e002b002b002d002c002b002e002d0030002f002e002e003200310033003400350037003f00350035003400370034003600370038003900370038003a0039003b003c0039003b003d003c003c00370039003f0037003c003c003e003f0040004a00410042004a004000420043004400420044004a0044004500460044004600470049004700480049004a00470047004a0044004b004c004a004a004d004e004f00500052005c005000510050005c005200540052005c00520054005300550054005900550059005600560059005700580059005a005a0059005c005c005900540051005a005c005a0051005b005d005e00620067005d00620062005e005f006200600061006200610068006e00630067006800610064006800650066006700620068006d0068006600660069006d0069006a006d006d006a006b006d006c006e00670068006d006d006e0067006f0072007100700072006f0072007300710072007700740072007600770080007000750076007800770076007a00790070007600720076007d007a007a007d007b007b007d007c007d007e007c007d0080007f0070007d0076007d0070008000
   m_VertexData:
@@ -103,60 +103,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: -0.0022099316, y: 0.23898318, z: 0.021500364}
     m_Extent: {x: 0.45238802, y: 0.27490452, z: 0.36276734}
   m_MeshUsageFlags: 8
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
   m_MeshOptimizationFlags: -1
@@ -164,4 +163,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

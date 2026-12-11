@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 
 namespace UnityTemplateProjects
 {
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 	[RequireComponent(typeof(Volume))]
 #endif
 	public class AutoFocusDepthOfField : MonoBehaviour
@@ -71,13 +71,13 @@ namespace UnityTemplateProjects
 
 		private float _objectToManualCoef;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private Volume _volume;
 #endif
 
 		private Vector3 _focusPoint;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private CustomDepthOfField _dof;
 #endif
 

@@ -235,6 +235,6 @@ public class SelectLanguageSceneController : MonoBehaviour
 
 	private void LoadNextScene()
 	{
-		WoodoEntryFlow.Load(_adjustBrightnessScene);
+		PinWorldEntryFlow.Load(_adjustBrightnessScene);
 	}
 }

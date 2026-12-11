@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using EventInstance = FMOD.Studio.EventInstance;
 #endif
 using UnityEngine;
@@ -98,7 +98,7 @@ namespace UI
 
 			private float _003CmaxWaitVideoTime_003E5__2;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 			private EventDescription _003CeventDesc_003E5__3;
 #endif
 
@@ -200,11 +200,11 @@ namespace UI
 
 		private bool _errorOnPlayVideo;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private BaseSoundSFX.EventInfo _eventInfo;
 #endif
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _eventInstance;
 #endif
 

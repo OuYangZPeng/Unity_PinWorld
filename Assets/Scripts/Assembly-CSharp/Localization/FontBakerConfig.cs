@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Subtitles;
 using TMPro;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization.Tables;
 #endif
 using UnityEngine.Serialization;
@@ -72,7 +72,7 @@ namespace Localization
 		[SerializeReference]
 		private List<ScriptableObject> _fontCharactersCollections;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[FormerlySerializedAs("_tables")]
 		[SerializeField]
 		private StringTable[] _localizationTables;

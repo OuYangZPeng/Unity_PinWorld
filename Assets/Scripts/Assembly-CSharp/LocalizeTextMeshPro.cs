@@ -3,7 +3,7 @@ using GameInput;
 using Localization;
 using TMPro;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -11,12 +11,12 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class LocalizeTextMeshPro : MonoBehaviour
 {
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	[SerializeField]
 	private LocalizedAsset<FontInfo> _fontReference;
 #endif
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	[SerializeField]
 	private LocalizedString _stringReference;
 #endif
@@ -56,7 +56,7 @@ public class LocalizeTextMeshPro : MonoBehaviour
 	{
 	}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	private void OnLocaleChanged(Locale locale)
 	{
 	}
@@ -99,7 +99,7 @@ public class LocalizeTextMeshPro : MonoBehaviour
 		return null;
 	}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 	public void SetLocalizedText(LocalizedString localizedString)
 	{
 	}

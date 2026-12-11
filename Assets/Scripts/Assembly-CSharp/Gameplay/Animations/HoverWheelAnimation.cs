@@ -1,4 +1,4 @@
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using Gameplay.Objects;
@@ -7,7 +7,7 @@ using Utils;
 
 namespace Gameplay.Animations
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class HoverWheelAnimation : BaseObjectAnimator, IPrebakeHandler
 #else
 	public class HoverWheelAnimation : BaseObjectAnimator
@@ -91,13 +91,13 @@ namespace Gameplay.Animations
 
 		private float _currentRotation;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _rotationSFXInstance;
 #endif
 
 		private float _lastActiveSFXTime;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private PARAMETER_ID? _sfxSpeedParamId;
 #endif
 

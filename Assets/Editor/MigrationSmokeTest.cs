@@ -51,7 +51,7 @@ public static class MigrationSmokeTest
 
     private static void Log(string message, string stack, LogType type)
     {
-        if (type == LogType.Error || type == LogType.Exception || message.StartsWith("[Woodo"))
+        if (type == LogType.Error || type == LogType.Exception || message.StartsWith("[PinWorld"))
             File.AppendAllText(Output, type + " " + message + "\n" + (type == LogType.Exception ? stack + "\n" : ""));
     }
 
@@ -71,7 +71,7 @@ public static class MigrationSmokeTest
             if (elapsed < 5) return;
             File.AppendAllText(Output, "BOOT scene=" + SceneManager.GetActiveScene().name + "\n");
             if (SceneManager.GetActiveScene().name != "BootScene") { Finish(3); return; }
-            WoodoEntryFlow.SelectTwoLevel(0);
+            PinWorldEntryFlow.SelectTwoLevel(0);
             stage = 1;
             started = EditorApplication.timeSinceStartup;
             waiting = true;
@@ -80,7 +80,7 @@ public static class MigrationSmokeTest
         if (stage == 0 || stage == 3)
         {
             int index = stage == 0 ? 0 : 1;
-            WoodoEntryFlow.SelectTwoLevel(index);
+            PinWorldEntryFlow.SelectTwoLevel(index);
             stage++;
             started = EditorApplication.timeSinceStartup;
             waiting = false;
@@ -90,17 +90,17 @@ public static class MigrationSmokeTest
         {
             if (!waiting)
             {
-                WoodoLevelPlayable.Attach(SceneManager.GetActiveScene());
+                PinWorldLevelPlayable.Attach(SceneManager.GetActiveScene());
                 waiting = true;
             }
-            if (!WoodoLevelPlayable.IsReady || elapsed < 3) return;
+            if (!PinWorldLevelPlayable.IsReady || elapsed < 3) return;
             if (waiting)
             {
-                File.AppendAllText(Output, "READY " + WoodoLevelPlayable.Status() + "\n");
-                File.AppendAllText(Output, "CAMERA " + WoodoLevelPlayable.SimulateOrbit() + "\n");
-                File.AppendAllText(Output, "CAMERA-RESET " + WoodoLevelPlayable.SimulateOrbitReset() + "\n");
+                File.AppendAllText(Output, "READY " + PinWorldLevelPlayable.Status() + "\n");
+                File.AppendAllText(Output, "CAMERA " + PinWorldLevelPlayable.SimulateOrbit() + "\n");
+                File.AppendAllText(Output, "CAMERA-RESET " + PinWorldLevelPlayable.SimulateOrbitReset() + "\n");
                 Capture("MigrationWork/" + SceneManager.GetActiveScene().name + "-start.png");
-                File.AppendAllText(Output, "DRAG " + WoodoLevelPlayable.SimulateDrag(0, false) + "\n");
+                File.AppendAllText(Output, "DRAG " + PinWorldLevelPlayable.SimulateDrag(0, false) + "\n");
                 waiting = false;
                 stage += 10;
                 started = EditorApplication.timeSinceStartup;
@@ -113,9 +113,9 @@ public static class MigrationSmokeTest
             try
             {
                 // Automated pointer path, including camera search; never calls Place directly.
-                File.AppendAllText(Output, "POINTER-SOLVE " + WoodoLevelPlayable.SimulateSolve(1) + "\n");
-                if (!WoodoLevelPlayable.Status().Contains("remaining=0")) return;
-                if (WoodoLevelPlayable.Status().Contains("remaining=0"))
+                File.AppendAllText(Output, "POINTER-SOLVE " + PinWorldLevelPlayable.SimulateSolve(1) + "\n");
+                if (!PinWorldLevelPlayable.Status().Contains("remaining=0")) return;
+                if (PinWorldLevelPlayable.Status().Contains("remaining=0"))
                 {
                     stage -= 9;
                     started = EditorApplication.timeSinceStartup;
@@ -131,16 +131,16 @@ public static class MigrationSmokeTest
         if (stage == 2 || stage == 5)
         {
             if (elapsed < 12) return;
-            string status = WoodoLevelPlayable.Status();
+            string status = PinWorldLevelPlayable.Status();
             if (stage == 2)
             {
-                File.AppendAllText(Output, "DOORS-BEFORE " + WoodoLevelPlayable.DoorStatus() + "\n");
+                File.AppendAllText(Output, "DOORS-BEFORE " + PinWorldLevelPlayable.DoorStatus() + "\n");
                 for (int door = 0; door < 6; door++)
                 {
-                    File.AppendAllText(Output, "DOOR-TAP " + WoodoLevelPlayable.SimulateDoorTap(door) + "\n");
-                    File.AppendAllText(Output, "DOOR-TAP-RETURN " + WoodoLevelPlayable.SimulateDoorTap(door) + "\n");
+                    File.AppendAllText(Output, "DOOR-TAP " + PinWorldLevelPlayable.SimulateDoorTap(door) + "\n");
+                    File.AppendAllText(Output, "DOOR-TAP-RETURN " + PinWorldLevelPlayable.SimulateDoorTap(door) + "\n");
                 }
-                File.AppendAllText(Output, "DOORS-AFTER " + WoodoLevelPlayable.DoorStatus() + "\n");
+                File.AppendAllText(Output, "DOORS-AFTER " + PinWorldLevelPlayable.DoorStatus() + "\n");
             }
             File.AppendAllText(Output, "COMPLETE " + status + "\n");
             Capture("MigrationWork/" + SceneManager.GetActiveScene().name + "-complete.png");

@@ -1,5 +1,5 @@
 using Audio;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using Gameplay.Animations;
@@ -9,7 +9,7 @@ namespace Gameplay.Scenes.Travel
 {
 	public class TravelSyncedSimpleAnimSFXPlayer : MonoBehaviour
 	{
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		public FMODAudioSource m_music;
 #endif
 
@@ -17,7 +17,7 @@ namespace Gameplay.Scenes.Travel
 
 		public BaseSoundSFX m_animSfx;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _eventInstance;
 #endif
 
@@ -45,7 +45,7 @@ namespace Gameplay.Scenes.Travel
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void PrepareEvent(BaseSoundSFX.EventInfo eventInfo)
 		{
 		}

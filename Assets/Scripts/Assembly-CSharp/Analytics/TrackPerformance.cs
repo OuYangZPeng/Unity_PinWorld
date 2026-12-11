@@ -1,7 +1,7 @@
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using AeLa.EasyFeedback;
 #endif
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 using BugReport;
 #endif
 using Gameplay;
@@ -25,7 +25,7 @@ namespace Analytics
 
 		private ActiveScreenController _activeScreenController;
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 
 		private BugReportController _bugReportController;
 #endif
@@ -48,7 +48,7 @@ namespace Analytics
 		{
 		}
 
-#if WOODO_ENABLE_FEEDBACK_SDK
+#if PINWORLD_ENABLE_FEEDBACK_SDK
 		private void InBugReportCollectData(FeedbackForm form, ReportGameState reportGameState)
 		{
 		}

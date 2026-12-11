@@ -1,5 +1,5 @@
 using System;
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMODUnity;
 #endif
 
@@ -10,7 +10,7 @@ namespace Subtitles
 	{
 		public string m_voiceLanguage;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		public EventReference m_fmodAudio;
 #endif
 	}

@@ -23,7 +23,7 @@ public class NestingObject : BasePostLoadStateHandler
 	[SerializeField]
 	private bool _autoCreateOutlineObject;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	[CustomInspectorName("Icon(Obsolete)", false)]
 #endif
 	[SerializeField]

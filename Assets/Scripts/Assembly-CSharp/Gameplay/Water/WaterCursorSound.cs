@@ -1,4 +1,4 @@
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 using FMOD.Studio;
 #endif
 using UnityEngine;
@@ -20,7 +20,7 @@ namespace Gameplay.Water
 		[SerializeField]
 		private float _positionLerpSpeed;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private EventInstance _eventInstance;
 #endif
 
@@ -36,7 +36,7 @@ namespace Gameplay.Water
 
 		private int _lastHitFrame;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private PARAMETER_ID _cursorSpeedParamId;
 #endif
 

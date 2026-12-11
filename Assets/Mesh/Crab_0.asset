@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Crab
+  m_Name: Crab_0
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -36,32 +36,32 @@ Mesh:
     fullWeights: []
   m_BindPose:
   - e00: 1
-    e01: -2.3841858E-07
-    e02: 1.459893E-23
+    e01: -0.00000023841858
+    e02: 1.459893e-23
     e03: 0.0015258836
     e10: -0
-    e11: 6.123234E-17
+    e11: 6.123234e-17
     e12: 1.0000001
     e13: 0.46034655
-    e20: -2.3841858E-07
+    e20: -0.00000023841858
     e21: -1
-    e22: 6.123235E-17
+    e22: 6.123235e-17
     e23: 0.019303083
     e30: 0
     e31: 0
     e32: 0
     e33: 1
   - e00: 1
-    e01: -2.3841858E-07
-    e02: 1.459893E-23
+    e01: -0.00000023841858
+    e02: 1.459893e-23
     e03: 0.0015258836
     e10: -0
-    e11: 6.123234E-17
+    e11: 6.123234e-17
     e12: 1.0000001
     e13: 0.3306109
-    e20: -2.3841858E-07
+    e20: -0.00000023841858
     e21: -1
-    e22: 6.123235E-17
+    e22: 6.123235e-17
     e23: 0.019303083
     e30: 0
     e31: 0
@@ -340,7 +340,7 @@ Mesh:
     m_Max: {x: 0.17802666, y: 0.38330883, z: 0.20860165}
   - m_Min: {x: -0.18225121, y: -0.399668, z: -0.20444179}
     m_Max: {x: 0.29470828, y: 0.38355136, z: 0.20259762}
-  - m_Min: {x: -0.1566427, y: -1.7881393E-07, z: -0.15664323}
+  - m_Min: {x: -0.1566427, y: -0.00000017881393, z: -0.15664323}
     m_Max: {x: 0.15664428, y: 0.5476334, z: 0.15664367}
   - m_Min: {x: -0.23709333, y: -0.121062785, z: -0.26232132}
     m_Max: {x: 0.21297827, y: 0.6734464, z: 0.35077128}
@@ -352,7 +352,7 @@ Mesh:
     m_Max: {x: 0.5330783, y: 0.38330853, z: 0.20860177}
   - m_Min: {x: -0.29470846, y: -0.39966786, z: -0.20444119}
     m_Max: {x: 0.18225092, y: 0.38355136, z: 0.20259804}
-  - m_Min: {x: -0.15664439, y: -1.4901161E-07, z: -0.15664308}
+  - m_Min: {x: -0.15664439, y: -0.00000014901161, z: -0.15664308}
     m_Max: {x: 0.15664266, y: 0.5476335, z: 0.1566438}
   - m_Min: {x: -0.1781785, y: -0.15215737, z: -0.1928571}
     m_Max: {x: 0.18429503, y: 0.5324925, z: 0.1696153}
@@ -363,7 +363,7 @@ Mesh:
   - m_Min: {x: -0.1823849, y: -0.15820107, z: -0.18359932}
     m_Max: {x: 0.1805552, y: 0.52698493, z: 0.17934377}
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
@@ -437,60 +437,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0, y: 0.17705059, z: 0.07433073}
     m_Extent: {x: 1.1033145, y: 1.0040478, z: 0.5349938}
   m_MeshUsageFlags: 1
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 42.419823
   m_MeshMetrics[1]: 54.1994
   m_MeshOptimizationFlags: -1
@@ -498,4 +497,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

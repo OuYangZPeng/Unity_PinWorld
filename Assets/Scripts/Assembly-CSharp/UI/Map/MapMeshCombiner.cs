@@ -1,6 +1,6 @@
 using Unity.Mathematics;
 using UnityEngine;
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 using Utils.OptimizeRenderPoly;
 #endif
 
@@ -49,7 +49,7 @@ namespace UI.Map
 		[SerializeField]
 		private float _simplifyQuality;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		[SerializeField]
 		private OptimizeRenderPolySingleObjectHandler _optimizeRenderPolySingleObjectHandler;
 #endif

@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 
@@ -12,7 +12,7 @@ namespace UI.Settings
 		[Serializable]
 		public class LanguageName
 		{
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			public Locale m_locale;
 #endif
 		}
@@ -22,12 +22,12 @@ namespace UI.Settings
 		{
 			public string m_localeCode;
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 			public LocalizedString m_languageStringReference;
 #endif
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		public LocalizedString m_languagesStringReference;
 #endif
 

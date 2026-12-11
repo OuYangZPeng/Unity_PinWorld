@@ -54,7 +54,7 @@ namespace UI.Settings
 			_applyButton.onClick.AddListener(OnApplyClick);
 			for (var t = _applyButton.transform; t != null; t = t.parent) t.gameObject.SetActive(true);
 			_applyButton.interactable = true;
-			WoodoEntryLabels.SetButtonLabel(_applyButton.gameObject, "Continue");
+			PinWorldEntryLabels.SetButtonLabel(_applyButton.gameObject, "Continue");
 		}
 
 		private void EnsureRuntimeContinueButton()
@@ -91,7 +91,7 @@ namespace UI.Settings
 			group.blocksRaycasts = true;
 			var buttonCanvas = _applyButton.GetComponentInParent<Canvas>();
 			if (buttonCanvas != null && buttonCanvas.GetComponent<GraphicRaycaster>() == null) buttonCanvas.gameObject.AddComponent<GraphicRaycaster>();
-			Debug.Log("[Woodo Verification] Brightness runtime Continue ready: Button/Image/CanvasGroup/raycast");
+			Debug.Log("[PinWorld Verification] Brightness runtime Continue ready: Button/Image/CanvasGroup/raycast");
 		}
 
 		private static void EnsureEventSystem()
@@ -131,7 +131,7 @@ namespace UI.Settings
 
 		public void OnApplyClick()
 		{
-			WoodoEntryFlow.OpenMenu();
+			PinWorldEntryFlow.OpenMenu();
 		}
 
 		public override void Hide()

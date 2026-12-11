@@ -1,5 +1,5 @@
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -10,7 +10,7 @@ namespace Localization
 	[RequireComponent(typeof(Image))]
 	public class LocalizeImageSprite : MonoBehaviour
 	{
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		[SerializeField]
 		private LocalizedAsset<Sprite> _spriteReference;
 #endif
@@ -35,7 +35,7 @@ namespace Localization
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnLocaleChanged(Locale locale)
 		{
 		}

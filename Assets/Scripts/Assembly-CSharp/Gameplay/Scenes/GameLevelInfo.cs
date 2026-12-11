@@ -15,13 +15,13 @@ namespace Gameplay.Scenes
 
 		public void LoadScene(bool showTitle, bool async = true)
 		{
-			WoodoEntryFlow.LoadLevel(this);
+			PinWorldEntryFlow.LoadLevel(this);
 		}
 
 		public void LoadScene(Color fadeColor, bool showTitle, bool async = true, Color? enterFadeColor = null, Action<object> extraBindingsMethod = null)
 		{
 			if (extraBindingsMethod != null) throw new NotSupportedException("Reconstructed entry flow does not provide a Zenject container.");
-			WoodoEntryFlow.LoadLevel(this);
+			PinWorldEntryFlow.LoadLevel(this);
 		}
 	}
 }

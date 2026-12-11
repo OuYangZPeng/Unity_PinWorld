@@ -1,7 +1,7 @@
 using GameInput;
 using UI.Settings.SettingItems;
 using UnityEngine;
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using UnityEngine.Localization;
 #endif
 using UnityEngine.UI;
@@ -39,7 +39,7 @@ namespace UI.Settings
 		{
 		}
 
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 		private void OnSelectedLocaleChanged(Locale locale)
 		{
 		}

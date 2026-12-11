@@ -9,13 +9,5 @@ namespace Gameplay.Objects
 		T m_originalObject { get; set; }
 
 		int m_originalObjectId { get; set; }
-
-		void ISerializationCallbackReceiver.OnBeforeSerialize()
-		{
-		}
-
-		void ISerializationCallbackReceiver.OnAfterDeserialize()
-		{
-		}
 	}
 }

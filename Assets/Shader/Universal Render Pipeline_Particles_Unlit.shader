@@ -44,7 +44,7 @@ Shader "Universal Render Pipeline/Particles/Unlit" {
 
 		Pass
 		{
-			// Woodo: built-in pipeline replacement. Textured, vertex-coloured particles with the material's blend state.
+			// PinWorld: built-in pipeline replacement. Textured, vertex-coloured particles with the material's blend state.
 			Blend [_SrcBlend] [_DstBlend]
 			ZWrite [_ZWrite]
 			Cull [_Cull]

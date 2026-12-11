@@ -4,20 +4,20 @@ using UnityEngine.Rendering;
 
 namespace Gameplay
 {
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 	[RequireComponent(typeof(Volume))]
 #endif
 	public class DepthOfFieldQualityHandler : MonoBehaviour
 	{
 		private const int DECREASE_AT_PIXEL_COUNT = 6000000;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private CustomDepthOfField _dof;
 #endif
 
 		private LocalGameSettings _gameSettings;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private Volume _volume;
 #endif
 

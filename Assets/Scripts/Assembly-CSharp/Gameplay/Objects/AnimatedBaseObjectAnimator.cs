@@ -10,7 +10,7 @@ using Utils;
 
 namespace Gameplay.Objects
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public abstract class AnimatedBaseObjectAnimator : BaseObjectAnimator, IPrebakeHandler
 #else
 	public abstract class AnimatedBaseObjectAnimator : BaseObjectAnimator

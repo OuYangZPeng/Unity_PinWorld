@@ -20,8 +20,8 @@ public static class PinWorldMigrationExporter
     {
         public int schemaVersion = 2;
         public string scenePath = ScenePath;
-        public string posePolicy = "Serialized edit-mode pose; Foxy skins reconstructed from bindposes using WoodoLevelPlayable.PrepareFoxySkins algorithm. BakeMesh static fallback only, NOT skeletal animation.";
-        public string panelPolicy = "WoodoLevelPlayable.CollectParts: active descendants; enabled non-particle owned renderers; bounds diagonal >=0.01m; include dontAutoAddToPanel; reset collected members to unplaced; nonzero group IDs merge; ancestor dependencies affect initial order only, not drop eligibility; largest available entry first, stable ties; Fox entry forced first";
+        public string posePolicy = "Serialized edit-mode pose; Foxy skins reconstructed from bindposes using PinWorldLevelPlayable.PrepareFoxySkins algorithm. BakeMesh static fallback only, NOT skeletal animation.";
+        public string panelPolicy = "PinWorldLevelPlayable.CollectParts: active descendants; enabled non-particle owned renderers; bounds diagonal >=0.01m; include dontAutoAddToPanel; reset collected members to unplaced; nonzero group IDs merge; ancestor dependencies affect initial order only, not drop eligibility; largest available entry first, stable ties; Fox entry forced first";
         public string doorPolicy = "Door usable when owner has no panel entry or is placed. Closed doors block any entry with an inside member. Toggle IsOpened; cannot close when canClose=false. Ray hits first, otherwise smallest projected renderer bounds.";
         public string foxyPolicy = "Only Things and Fox_Head and body supply panel members; nested Fox renderer sets merge into lead. Only Fox entry visible initially; placing Fox reveals Things; BackPack hidden. Rig motion begins on drag and placement; static export does not implement it.";
         public int panelSlotCount = 3;
@@ -297,7 +297,7 @@ public static class PinWorldMigrationExporter
 
     private static void PrepareSkins(Transform root)
     {
-        // Same bind reconstruction as WoodoLevelPlayable:507-564, on temporary scene objects only.
+        // Same bind reconstruction as PinWorldLevelPlayable:507-564, on temporary scene objects only.
         var worlds = new Dictionary<Transform, Matrix4x4>();
         foreach (var skin in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
         {

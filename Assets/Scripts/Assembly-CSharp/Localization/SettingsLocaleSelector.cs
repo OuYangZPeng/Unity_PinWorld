@@ -1,4 +1,4 @@
-#if WOODO_ENABLE_LOCALIZATION
+#if PINWORLD_ENABLE_LOCALIZATION
 using System;
 using Configs;
 using UnityEngine;

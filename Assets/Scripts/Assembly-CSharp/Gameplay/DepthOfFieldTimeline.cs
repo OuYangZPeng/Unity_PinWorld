@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 namespace Gameplay
 {
 	[ExecuteInEditMode]
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 	[RequireComponent(typeof(Volume))]
 #endif
 	public class DepthOfFieldTimeline : MonoBehaviour
@@ -21,11 +21,11 @@ namespace Gameplay
 		[SerializeField]
 		private float _manualAperture;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private Volume _volume;
 #endif
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		private CustomDepthOfField _dof;
 #endif
 

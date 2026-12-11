@@ -6,7 +6,7 @@ namespace Gameplay.Scenes.Lake
 {
 	public class LakeBoatFishProgressSoundController : MonoBehaviour
 	{
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _audioSource;
 #endif
@@ -31,7 +31,7 @@ namespace Gameplay.Scenes.Lake
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void OnPlayAudioSource(FMODAudioSource audioSource)
 		{
 		}

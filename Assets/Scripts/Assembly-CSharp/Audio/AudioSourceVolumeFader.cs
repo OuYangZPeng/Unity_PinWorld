@@ -72,7 +72,7 @@ namespace Audio
 		[SerializeField]
 		private AudioSource _audioSource;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _fmodAudioSource;
 #endif

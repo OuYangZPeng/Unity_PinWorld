@@ -8,7 +8,7 @@ namespace UI.Map
 		[SerializeField]
 		private AnimationCurve _alphaCurve;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		private BlendToWhiteTexture[] _blendToWhiteTextures;
 #endif
 

@@ -12,7 +12,7 @@ namespace UI.Map
 		[SerializeField]
 		private BaseSoundSFX _sfx;
 
-#if WOODO_ENABLE_URP_RENDERGRAPH
+#if PINWORLD_ENABLE_URP_RENDERGRAPH
 		[SerializeField]
 		private Volume _volume;
 #endif

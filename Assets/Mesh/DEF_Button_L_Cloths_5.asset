@@ -2,12 +2,12 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 11
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: DEF_Button_L_Cloths
+  m_Name: DEF_Button_L_Cloths_5
+  serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -17,7 +17,7 @@ Mesh:
     firstVertex: 0
     vertexCount: 197
     localAABB:
-      m_Center: {x: 0.00015366008, y: -3.1919335E-06, z: 0.00019163941}
+      m_Center: {x: 0.00015366008, y: -0.0000031919335, z: 0.00019163941}
       m_Extent: {x: 0.0018728746, y: 0.0017809893, z: 0.00069391576}
   m_Shapes:
     vertices: []
@@ -25,15 +25,15 @@ Mesh:
     channels: []
     fullWeights: []
   m_BindPose: []
-  m_BoneNameHashes:
+  m_BoneNameHashes: 
   m_RootBoneNameHash: 0
   m_BonesAABB: []
   m_VariableBoneCountWeights:
-    m_Data:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 0
-  m_KeepIndices: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
   m_IndexFormat: 0
   m_IndexBuffer: 0200000003000400030005000600000001000600010007000800000006000300000009000a0006000b000f000c000d000d000e0010000f000d00110011000d001000120011001300130011001400150013001600190018001a001b00170019001d0019001c001f001e0020002100220023002300240026002500230027002a00290028002b002c0028002b0028002d002e002f00300032003100300030003300350034003000360036003000350037003600380039003a003b003c0039003b003e003d003c003f0040003c003e0041003d00400042003c003c0043003e003e00440045003e00450041003d00410046003d0039003c003d00460047003d0048003900470049003d004e004a004b004e004c004d004f004e00510051004e0050005300540052005a00550056005a00560057005a00580059005b005c005a005a005d005e005a005f0060005a00600063005a00630055006300610055006300650064006200650063005a0066005d005d0066006700680069006a006b006d006c006d006e006c006f00030070007200710073007400750076007700790078007c007b007a007f007e007d007f0080007e007e008100820084008500830086008800870088008a0089008c0086008b008d00880086008e00a90088008800a9008a008f00860091009100860093009300860092009300940095009600930098009b0093009700980093009b0099009a009b009c009b009e009b009d009f00a3009b009f00a0009b00a300a100a300a200a400a300a900a500a900a300a900a600a700a800a9009000aa00a900a700ad00a900ab00ac00a700ae00af008a00a900b200b100b000b500b400b300b600b700b800ba00b900bb00be00bd00bc00c000bf00c100c300c400c200
   m_VertexData:
@@ -103,60 +103,59 @@ Mesh:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UV:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Normals:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Tangents:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Weights:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_NormalSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_TangentSigns:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_FloatColors:
       m_NumItems: 0
       m_Range: 0
       m_Start: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_BoneIndices:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_Triangles:
       m_NumItems: 0
-      m_Data:
+      m_Data: 
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: 0.00015366008, y: -3.1919335E-06, z: 0.00019163941}
+    m_Center: {x: 0.00015366008, y: -0.0000031919335, z: 0.00019163941}
     m_Extent: {x: 0.0018728746, y: 0.0017809893, z: 0.00069391576}
   m_MeshUsageFlags: 8
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh:
-  m_BakedTriangleCollisionMesh:
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
   m_MeshOptimizationFlags: -1
@@ -164,4 +163,4 @@ Mesh:
     serializedVersion: 2
     offset: 0
     size: 0
-    path:
+    path: 

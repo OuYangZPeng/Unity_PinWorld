@@ -6,7 +6,7 @@ namespace Audio
 	{
 		private struct AudioInfo
 		{
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 			public FMODAudioSource m_audioSource;
 #endif
 
@@ -19,7 +19,7 @@ namespace Audio
 		[SerializeField]
 		private AudioSource[] _audioSources;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource[] _fmodAudioSources;
 #endif

@@ -4,7 +4,7 @@ using Utils;
 
 namespace Gameplay.Scenes
 {
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 	public class DoorRulesHandler : AnimationEventBoolHandler, IPrebakeHandler
 #else
 	public class DoorRulesHandler : AnimationEventBoolHandler

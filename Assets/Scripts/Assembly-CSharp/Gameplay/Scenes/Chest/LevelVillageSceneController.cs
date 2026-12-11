@@ -385,7 +385,7 @@ namespace Gameplay.Scenes.Chest
 		[SerializeField]
 		private ObjectPart[] _foxyObjectParts;
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _music;
 #endif
@@ -656,7 +656,7 @@ namespace Gameplay.Scenes.Chest
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void OnMusicPlay(FMODAudioSource audioSource)
 		{
 		}

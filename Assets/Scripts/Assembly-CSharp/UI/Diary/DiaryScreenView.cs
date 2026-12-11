@@ -248,7 +248,7 @@ namespace UI.Diary
 
 		private readonly List<TextMeshProUGUI> _textMeshProList;
 
-#if WOODO_ENABLE_UTILS_FMOD_DEPENDENT
+#if PINWORLD_ENABLE_UTILS_FMOD_DEPENDENT
 		private readonly List<TextSizer> _textSizerList;
 #endif
 

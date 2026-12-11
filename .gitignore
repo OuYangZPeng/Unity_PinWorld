@@ -1,3 +1,17 @@
 # Unity 生成目录
 /Library/
+/Temp/
+/Obj/
+/Builds/
 /MigrationWork/
+
+# 日志与扫描报告
+/Logs/
+
+# 清理脚本移出的失效资源备份（保留在本地，不入库）
+/_OrphanedAssets/
+
+# IDE / 系统
+.vs/
+.idea/
+.DS_Store

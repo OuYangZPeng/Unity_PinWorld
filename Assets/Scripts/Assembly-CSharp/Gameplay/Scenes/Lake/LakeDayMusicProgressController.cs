@@ -15,11 +15,11 @@ namespace Gameplay.Scenes.Lake
 			Cutscene = 5
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		public static FMODAudioSource m_Music;
 #endif
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		[SerializeField]
 		private FMODAudioSource _music;
 #endif
@@ -53,7 +53,7 @@ namespace Gameplay.Scenes.Lake
 		{
 		}
 
-#if WOODO_ENABLE_FMOD
+#if PINWORLD_ENABLE_FMOD
 		private void OnMusicPlay(FMODAudioSource audioSource)
 		{
 		}
