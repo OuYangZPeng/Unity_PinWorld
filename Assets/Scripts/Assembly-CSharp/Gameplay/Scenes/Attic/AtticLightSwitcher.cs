@@ -31,10 +31,10 @@ namespace Gameplay.Scenes.Attic
 		private BaseSoundSFX _switchOffSFX;
 
 		[SerializeField]
-		private ObjectMaterialInfo[] _objectMaterialInfos;
+		private ObjectMaterialInfo[] _objectMaterialInfos = Array.Empty<ObjectMaterialInfo>();
 
 		[SerializeField]
-		private GameObject[] _glowObjects;
+		private GameObject[] _glowObjects = Array.Empty<GameObject>();
 
 		[Disable]
 		[SerializeField]
@@ -64,18 +64,40 @@ namespace Gameplay.Scenes.Attic
 
 		private void Cache()
 		{
+			if (_cached)
+				return;
+
+			foreach (var info in _objectMaterialInfos)
+			{
+				if (info.m_renderer != null)
+					info.m_materialOff = info.m_renderer.sharedMaterials;
+			}
+			_cached = true;
 		}
 
 		public void SetSwitchOn()
 		{
+			SetSwitch(true);
 		}
 
 		public void SetSwitchOff()
 		{
+			SetSwitch(false);
 		}
 
-		private void SetSwitch(bool on, bool canPlaySound)
+		private void SetSwitch(bool on)
 		{
+			Cache();
+			foreach (var info in _objectMaterialInfos)
+			{
+				if (info.m_renderer != null && (!on || (info.m_materialOn != null && info.m_materialOn.Length > 0)))
+					info.m_renderer.sharedMaterials = on ? info.m_materialOn : info.m_materialOff;
+			}
+			foreach (var glow in _glowObjects)
+			{
+				if (glow != null)
+					glow.SetActive(on);
+			}
 		}
 
 		public void OnPrebake()

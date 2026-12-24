@@ -66,30 +66,30 @@ public class DiaryRepliqueTextLayoutElement : MonoBehaviour, ILayoutElement, ILa
 
 	public float m_paddingPixels
 	{
-		get
-		{
-			return 0f;
-		}
+		get => _paddingPixels;
 		set
 		{
+			if (Mathf.Approximately(_paddingPixels, value)) return;
+			_paddingPixels = value;
+			SetDirty();
 		}
 	}
 
-	public float minWidth => 0f;
+	public float minWidth => -1f;
 
-	public float preferredWidth => 0f;
+	public float preferredWidth => -1f;
 
-	public float flexibleWidth => 0f;
+	public float flexibleWidth => -1f;
 
-	public float preferredHeight => 0f;
+	public float preferredHeight => _ignoreLayout ? -1f : GetPreferredHeight();
 
-	public float minHeight => 0f;
+	public float minHeight => -1f;
 
-	public float flexibleHeight => 0f;
+	public float flexibleHeight => -1f;
 
-	public int layoutPriority => 0;
+	public int layoutPriority => _layoutPriority;
 
-	public RectTransform m_rectTransform => null;
+	public RectTransform m_rectTransform => (RectTransform)transform;
 
 	public bool m_fitHeightToBottom
 	{
@@ -129,7 +129,12 @@ public class DiaryRepliqueTextLayoutElement : MonoBehaviour, ILayoutElement, ILa
 
 	private float GetPreferredHeight()
 	{
-		return 0f;
+		var rect = m_rectTransform;
+		var text = GetComponent<TextMeshProUGUI>();
+		float width = Mathf.Max(1f, rect.rect.width);
+		float padding = Mathf.Max(0f, _paddingPixels + width * _paddingPercentOfWidth);
+		float textHeight = text.GetPreferredValues(text.text, width, 0f).y;
+		return Mathf.Max(width * _minSizePercentOfWidth, textHeight + padding);
 	}
 
 	private void CalculatePreferredSize()
@@ -152,6 +157,7 @@ public class DiaryRepliqueTextLayoutElement : MonoBehaviour, ILayoutElement, ILa
 
 	public void SetDirty()
 	{
+		if (isActiveAndEnabled) LayoutRebuilder.MarkLayoutForRebuild(m_rectTransform);
 	}
 
 	protected void OnRectTransformDimensionsChange()

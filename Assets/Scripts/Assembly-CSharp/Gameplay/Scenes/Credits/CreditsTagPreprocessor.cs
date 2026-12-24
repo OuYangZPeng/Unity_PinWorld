@@ -1,42 +1,25 @@
 using System;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
 namespace Gameplay.Scenes.Credits
 {
 	[DisallowMultipleComponent]
-	[ExecuteInEditMode]
-	[RequireComponent(typeof(TMP_Text))]
+	[ExecuteAlways]
+	[RequireComponent(typeof(TextMeshProUGUI))]
 	public sealed class CreditsTagPreprocessor : MonoBehaviour, ITextPreprocessor
 	{
 		[Serializable]
 		private class TagReplaceInfo
 		{
 			public string m_tag;
-
 			public bool m_useColor;
-
 			public Color m_textColor;
-
 			public bool m_useSize;
-
 			public float m_textSize;
-
 			public string m_customTagOpen;
-
 			public string m_customTagClose;
-
-			[NonSerialized]
-			public string m_textOpenStr;
-
-			[NonSerialized]
-			public string m_textCloseStr;
-
-			[NonSerialized]
-			public string m_textOpenReplaceStr;
-
-			[NonSerialized]
-			public string m_textCloseReplaceStr;
 		}
 
 		[SerializeField]
@@ -44,29 +27,39 @@ namespace Gameplay.Scenes.Credits
 
 		private TextMeshProUGUI _target;
 
-		private void Awake()
-		{
-		}
-
 		private void OnEnable()
 		{
+			_target = GetComponent<TextMeshProUGUI>();
+			if (!_target) return;
+			_target.textPreprocessor = this;
+			_target.SetAllDirty();
 		}
 
 		private void OnDisable()
 		{
+			if (!_target || !ReferenceEquals(_target.textPreprocessor, this)) return;
+			_target.textPreprocessor = null;
+			_target.SetAllDirty();
 		}
 
 		private void OnValidate()
 		{
-		}
-
-		private void Install()
-		{
+			if (_target && isActiveAndEnabled) _target.SetAllDirty();
 		}
 
 		public string PreprocessText(string source)
 		{
-			return null;
+			if (string.IsNullOrEmpty(source) || _tags == null) return source;
+			foreach (var tag in _tags)
+			{
+				if (tag == null || string.IsNullOrEmpty(tag.m_tag)) continue;
+				string color = tag.m_useColor ? "<color=#" + ColorUtility.ToHtmlStringRGBA(tag.m_textColor) + ">" : "";
+				string size = tag.m_useSize ? "<size=" + tag.m_textSize.ToString(CultureInfo.InvariantCulture) + ">" : "";
+				string opening = color + size + tag.m_customTagOpen;
+				string closing = tag.m_customTagClose + (tag.m_useSize ? "</size>" : "") + (tag.m_useColor ? "</color>" : "");
+				source = source.Replace("<" + tag.m_tag + ">", opening).Replace("</" + tag.m_tag + ">", closing);
+			}
+			return source;
 		}
 	}
 }

@@ -5,9 +5,11 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Gameplay.Objects;
+using Utils;
 
-// Reconstructed Level1/Level2 loops (original gameplay bodies are IL2CPP stubs).
-// Meshes, materials, grouping, camera poses and Level2 animation curves come from the loaded scene.
+// Reconstructed placement loop using the loaded scene's meshes, materials and ObjectPart data.
+// Room and Foxy retain their scene-specific presentation.
 public sealed class PinWorldLevelPlayable : MonoBehaviour
 {
     private sealed class Member
@@ -66,6 +68,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private readonly List<Entry> entries = new List<Entry>();
     private readonly List<Entry> queue = new List<Entry>();
+    private readonly List<CompoundObjectsEventsHandler> blendUnlockHandlers = new List<CompoundObjectsEventsHandler>();
     private Camera cam;
     private Camera panelCam;
     private RectTransform panelRect;
@@ -81,7 +84,6 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private bool paused;
     private float startTime;
     private float finishTime;
-    private float hintUntil;
     private float toastUntil;
     private string toast;
     private string lastEvent = "none";
@@ -95,7 +97,17 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private Vector2 orbitPress;
     private Vector2 lastMouse;
     private Vector3? completedCameraPos;
+    private bool IsRoom { get { return gameObject.scene.name == "Level1_Room"; } }
     private bool IsFoxy { get { return gameObject.scene.name == "Level2_Foxy"; } }
+    private bool IsVillage { get { return gameObject.scene.name == "Level3_Village"; } }
+    private bool IsLegacyPuzzle { get { return IsRoom || IsFoxy; } }
+    private bool IsStars { get { return gameObject.scene.name == "Level13_LastScene_Stars"; } }
+    private bool noPuzzle;
+    private Gameplay.Scenes.Chest.LakeStarsSceneController starsFinale;
+#if UNITY_EDITOR
+    public static Gameplay.Scenes.Chest.LakeStarsSceneController StarsFinale => Instance != null ? Instance.starsFinale : null;
+#endif
+    private ObjectFocusCamera levelFocus;
     private bool photoMode, takingPhoto, leaving;
     private float photoFlashUntil;
     private readonly List<GameObject> photoHidden = new List<GameObject>();
@@ -103,7 +115,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     public static void Attach(Scene level)
     {
-        if (!level.IsValid() || !level.isLoaded || (level.name != "Level1_Room" && level.name != "Level2_Foxy") || Instance != null) return;
+        if (!level.IsValid() || !level.isLoaded || Instance != null ||
+            !level.path.StartsWith("Assets/scenes/Levels/", StringComparison.Ordinal) ||
+            !level.GetRootGameObjects().Any(g => g.GetComponent<ObjectPlacementController>() != null)) return;
         var go = new GameObject("PinWorld Level Playable (reconstructed)");
         SceneManager.MoveGameObjectToScene(go, level);
         go.AddComponent<PinWorldLevelPlayable>();
@@ -118,16 +132,17 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private Texture2D bubbleTex;
 
     public static bool IsReady { get { return Instance != null && Instance.ready; } }
+    public static bool AcceptsPlacementInput => IsReady && !Instance.intro && !Instance.noPuzzle && Instance.panelCam != null;
 
     public static void PlayIntro(float seconds)
     {
-        if (Instance != null) Instance.StartCoroutine(Instance.IntroRoutine(seconds));
+        if (Instance != null && Instance.IsLegacyPuzzle) Instance.StartCoroutine(Instance.IntroRoutine(seconds));
     }
 
     // Camera pose for the first frame of the intro, so it can be set before the card starts dissolving.
     public static void PrimeIntro()
     {
-        if (Instance == null || !Instance.ready) return;
+        if (Instance == null || !Instance.ready || !Instance.IsLegacyPuzzle) return;
         Instance.intro = true;
         Instance.SetIntroPose(0f);
     }
@@ -225,47 +240,87 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         yield return null; // let scene Awake/Start (stubs + FadeLevelEnter) run first
         PrepareView();
         FixIncompatibleShaders();
-        SetupPanel();
-        LateUpdate(); // restore converted bone positions before measuring/baking panel pieces
-        CollectParts();
-        SetupFoxyAnimations();
-        RepairFoxyNotebookRendering();
-        SetupDoors();
+        if (cam != null && !IsStars)
+        {
+            if (IsLegacyPuzzle) SetupPanel();
+            LateUpdate(); // restore converted Foxy bones before measuring and baking panel pieces
+            CollectParts();
+            noPuzzle = entries.Count == 0;
+            if (!noPuzzle)
+            {
+                if (!IsLegacyPuzzle) SetupPanel();
+                SetupFoxyAnimations();
+                RepairFoxyNotebookRendering();
+                SetupDoors();
+                UpdateProgress();
+            }
+        }
+        else noPuzzle = true;
+        if (noPuzzle)
+        {
+            SetGameplayUIVisible(false);
+            if (!IsStars) Debug.LogWarning("[PinWorld Playable] No usable assembly data in " + gameObject.scene.name);
+        }
         WireButtons();
-        UpdateProgress();
         startTime = Time.unscaledTime;
         ready = true;
+        if (IsStars && cam != null)
+        {
+            starsFinale = FindObjectsOfType<Gameplay.Scenes.Chest.LakeStarsSceneController>()
+                .FirstOrDefault(controller => controller.gameObject.scene == gameObject.scene && controller.FinaleReady);
+            if (starsFinale != null) StartCoroutine(starsFinale.PlayFinale(cam, CompleteStars));
+            else Debug.LogWarning("[PinWorld Stars] Finale data is missing or unsupported.");
+        }
         Debug.Log("[PinWorld Playable] Ready. " + Status());
+    }
+
+    private void CompleteStars()
+    {
+        if (leaving) return;
+        completed = showComplete = true;
+        PinWorldEntryFlow.MarkLevelCompleted(gameObject.scene.name);
+        Debug.Log("[PinWorld Stars] Thanks screen shown. Finale complete.");
     }
 
     // ---------------- setup ----------------
     private void PrepareView()
     {
-        if (IsFoxy)
+        if (!IsRoom)
             foreach (var director in FindObjectsOfType<UnityEngine.Playables.PlayableDirector>(true)
                          .Where(d => d.gameObject.scene == gameObject.scene))
             {
+                // Later exports bind the shared Foxy start timeline to scene objects. The original scene
+                // controllers that coordinate it with placement are stubs; keep the serialized puzzle pose.
+                if (!IsFoxy && director.name != "_T_LevelStart") continue;
                 director.Stop();
                 director.enabled = false;
             }
-        cam = FindObjectsOfType<Camera>().FirstOrDefault(c => c.CompareTag("MainCamera") && c.gameObject.scene == gameObject.scene) ?? Camera.main;
-        if (cam == null) throw new InvalidOperationException(gameObject.scene.name + " has no MainCamera.");
+        cam = FindObjectsOfType<Camera>().FirstOrDefault(c => c.isActiveAndEnabled && c.CompareTag("MainCamera") && c.gameObject.scene == gameObject.scene);
+        if (cam == null)
+        {
+            Debug.LogWarning("[PinWorld Playable] Missing scene camera in " + gameObject.scene.name);
+            return;
+        }
         // TutorialScreenFade is a camera-attached mask mesh with a dummy opaque shader; it would cover the view.
         var fade = cam.transform.Find("TutorialScreenFade");
         if (fade != null) fade.gameObject.SetActive(false);
-        // Pose: keep serialized pan-focus view (LevelFocusCamera: m_pointOffset / m_defaultCameraPosOffset).
-        var focus = FindObjectsOfType<ObjectFocusCamera>(true).FirstOrDefault(f => f.name == "LevelFocusCamera" && f.gameObject.scene == gameObject.scene);
+        var focuses = FindObjectsOfType<ObjectFocusCamera>(true).Where(f => f.gameObject.scene == gameObject.scene).ToArray();
+        levelFocus = focuses.FirstOrDefault(f => f.name == (IsStars ? "CameraUpPos" : "LevelFocusCamera"));
+        if (levelFocus == null && !IsLegacyPuzzle) levelFocus = focuses.FirstOrDefault(f => f.name == "LevelFocusPoint");
         pivot = cam.transform.position + cam.transform.forward * 20f;
-        if (focus != null)
+        if (levelFocus != null)
         {
-            var look = focus.transform.TransformPoint(focus.m_pointOffset);
-            var pos = focus.transform.TransformPoint(focus.m_defaultCameraPosOffset);
-            if (IsFoxy || Vector3.Angle(cam.transform.forward, look - cam.transform.position) > 3f)
+            var look = levelFocus.transform.TransformPoint(levelFocus.m_pointOffset);
+            var pos = FocusPosition(levelFocus);
+            if ((look - pos).sqrMagnitude > 0.001f &&
+                (!IsRoom || Vector3.Angle(cam.transform.forward, look - cam.transform.position) > 3f))
                 cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(look - pos));
-            pivot = look;
+            if ((look - cam.transform.position).sqrMagnitude > 0.001f) pivot = look;
         }
         if (IsFoxy) PrepareFoxyRendering();
         baseOffset = cam.transform.position - pivot;
+        levelViewPivot = pivot;
+        levelViewOffset = baseOffset;
         baseRight = cam.transform.right;
 
         var controller = FindObjectsOfType<MonoBehaviour>(true).FirstOrDefault(m => m != null && m.gameObject.scene == gameObject.scene && m.GetType().Name == "Level1SceneController");
@@ -284,6 +339,12 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             if (t != null && t.gameObject.activeSelf) { t.gameObject.SetActive(false); hidden.Add(path); }
         }
         Debug.Log("[PinWorld Playable] Hidden stub overlays: " + string.Join(", ", hidden));
+    }
+
+    private static Vector3 FocusPosition(ObjectFocusCamera focus)
+    {
+        return focus.m_defaultCameraPosObject != null ? focus.m_defaultCameraPosObject.position :
+            focus.transform.TransformPoint(focus.m_defaultCameraPosOffset);
     }
 
     private Material foxySky, previousSky;
@@ -767,7 +828,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         {
             if (r == null || r.gameObject.scene != gameObject.scene) continue;
             if (r is ParticleSystemRenderer || r is SpriteRenderer) continue;
-            var mats = r.sharedMaterials;
+            var blend = r.GetComponent<BlendToWhiteTexture>();
+            var mats = blend != null ? (Material[])blend.GetColoredMaterials().Clone() : r.sharedMaterials;
             bool dirty = false;
             for (int i = 0; i < mats.Length; i++)
             {
@@ -776,7 +838,12 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
                 mats[i] = builtin;
                 dirty = true;
             }
-            if (dirty) { r.sharedMaterials = mats; converted++; }
+            if (dirty)
+            {
+                if (blend != null) blend.UseColoredMaterials(mats);
+                else r.sharedMaterials = mats;
+                converted++;
+            }
         }
         if (converted > 0) Debug.Log("[PinWorld Playable] URP materials converted to Built-in: " + converted + " renderers.");
     }
@@ -865,16 +932,28 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         }
     }
 
+    private static bool CanCopyMesh(Renderer renderer)
+    {
+        if (renderer is SkinnedMeshRenderer skin) return skin.sharedMesh != null;
+        if (!(renderer is MeshRenderer)) return false;
+        var filter = renderer.GetComponent<MeshFilter>();
+        return filter != null && filter.sharedMesh != null;
+    }
+
+    private static readonly System.Reflection.FieldInfo AutoplaceClonesField = typeof(ObjectPart).GetField(
+        "_autoplaceClones", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
     private void CollectParts()
     {
-        var root = FindLevelTransform(IsFoxy ? "PlacementController/Objects" : "PlacementController/ObjectsRoot");
+        var placement = FindLevelTransform("PlacementController");
+        var root = IsFoxy ? placement?.Find("Objects") : placement?.Find("ObjectsRoot") ?? placement?.Find("Objects");
         var things = IsFoxy && root != null ? root.Find("Things") : null;
-        if (IsFoxy && things == null) throw new InvalidOperationException("Level2_Foxy has no PlacementController/Objects/Things.");
+        var foxRoot = IsFoxy && root != null ? root.Find("Fox_Head and body") : null;
+        if (IsFoxy && (things == null || foxRoot == null)) return;
         foxThings = things;
-        var foxRoot = IsFoxy ? root.Find("Fox_Head and body") : null;
         IEnumerable<ObjectPart> source = IsFoxy ? things.GetComponentsInChildren<ObjectPart>().Concat(foxRoot.GetComponentsInChildren<ObjectPart>()) : root != null
             ? root.GetComponentsInChildren<ObjectPart>()
-            : FindObjectsOfType<ObjectPart>().Where(p => p.gameObject.scene == gameObject.scene);
+            : IsRoom ? FindObjectsOfType<ObjectPart>().Where(p => p.gameObject.scene == gameObject.scene) : Enumerable.Empty<ObjectPart>();
         if (IsFoxy && root != null)
             foreach (var p in root.GetComponentsInChildren<ObjectPart>())
                 if (!p.transform.IsChildOf(things) && !p.transform.IsChildOf(foxRoot)) p.m_isPlaced = true;
@@ -895,8 +974,10 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             // NestingObjectZoomIconStencil "ObjectLockedIcon"), not assemblable meshes: they used to take a
             // panel slot with an empty clone because BuildPanelClone only rebuilds Mesh/SkinnedMesh renderers.
             var own = p.GetComponentsInChildren<Renderer>()
-                .Where(r => r.enabled && !(r is ParticleSystemRenderer) && !(r is SpriteRenderer) && OwnerPart(r.transform, set) == p).ToList();
-            if (own.Count == 0) continue;
+                .Where(r => r.enabled && OwnerPart(r.transform, set) == p && (IsLegacyPuzzle
+                    ? !(r is ParticleSystemRenderer) && !(r is SpriteRenderer)
+                    : CanCopyMesh(r) && (cam.cullingMask & (1 << r.gameObject.layer)) != 0)).ToList();
+            if ((!IsLegacyPuzzle && (!p.enabled || p.m_isPlaced)) || own.Count == 0) continue;
             var b = own[0].bounds;
             foreach (var r in own.Skip(1)) b.Encapsulate(r.bounds);
             if (b.size.magnitude < 0.01f) continue;
@@ -904,7 +985,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             var m = new Member { part = p, center = b.center, size = b.size.magnitude };
             foreach (var r in own)
             {
-                m.renderers.Add(new KeyValuePair<Renderer, Material[]>(r, r.sharedMaterials));
+                var blend = r.GetComponent<BlendToWhiteTexture>();
+                m.renderers.Add(new KeyValuePair<Renderer, Material[]>(r,
+                    blend != null ? blend.GetColoredMaterials() : r.sharedMaterials));
                 var mf = r.GetComponent<MeshFilter>();
                 if (r is MeshRenderer && mf != null && mf.sharedMesh != null)
                     m.meshes.Add(new KeyValuePair<Mesh, Matrix4x4>(mf.sharedMesh, r.transform.localToWorldMatrix));
@@ -916,7 +999,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         {
             // Fox is one draggable item, including every mesh owned by its nested ObjectParts.
             var foxMembers = all.Where(p => p.transform.IsChildOf(foxRoot) && members.ContainsKey(p)).ToList();
-            if (foxMembers.Count == 0) throw new InvalidOperationException("Foxy has no visible meshes.");
+            if (foxMembers.Count == 0) return;
             var lead = members[foxMembers[0]];
             foreach (var p in foxMembers.Skip(1))
             {
@@ -930,18 +1013,19 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             lead.size = bounds.size.magnitude;
         }
 
-        // m_groupID != 0: identical pieces handled as one panel item that places the whole group (autoplace clones).
+        // A shared group ID alone does not imply autoplace (notably the Lake variants).
         var byGroup = new Dictionary<int, Entry>();
         foreach (var p in all)
         {
             Member m;
             if (!members.TryGetValue(p, out m)) continue;
+            bool group = p.m_groupID != 0 && (IsLegacyPuzzle || Equals(AutoplaceClonesField?.GetValue(p), true));
             Entry e;
-            if (p.m_groupID != 0 && byGroup.TryGetValue(p.m_groupID, out e)) { e.members.Add(m); continue; }
+            if (group && byGroup.TryGetValue(p.m_groupID, out e)) { e.members.Add(m); continue; }
             e = new Entry();
             e.members.Add(m);
             entries.Add(e);
-            if (p.m_groupID != 0) byGroup[p.m_groupID] = e;
+            if (group) byGroup[p.m_groupID] = e;
         }
         foreach (var e in entries)
         {
@@ -975,7 +1059,14 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
                 kv.Key.sharedMaterials = kv.Value.Select(WhiteModel).ToArray();
             m.part.m_isPlaced = false;
         }
-        if (!IsFoxy) WhitenDecor(root, set);
+        if (IsRoom) WhitenDecor(root, set);
+        foreach (var part in set)
+            if (part.m_isPlaced && CompoundObjectsEventsHandler.HasBlendTarget(part.m_onPlacedAtStartEvent))
+                part.m_onPlacedAtStartEvent.Invoke();
+        blendUnlockHandlers.Clear();
+        foreach (var sceneRoot in gameObject.scene.GetRootGameObjects())
+            foreach (var handler in sceneRoot.GetComponentsInChildren<CompoundObjectsEventsHandler>())
+                if (handler.InitializeBlendUnlock()) blendUnlockHandlers.Add(handler);
         collectSnapshot.Clear();
         foreach (var r in FindObjectsOfType<Renderer>(true).Where(x => x.gameObject.scene == gameObject.scene))
             collectSnapshot[r] = "enabled=" + r.enabled + " active=" + r.gameObject.activeInHierarchy;
@@ -1318,7 +1409,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         var wired = new List<string>();
         foreach (var b in FindObjectsOfType<Button>(true))
         {
-            if (b == null || !b.gameObject.scene.isLoaded) continue;
+            if (b == null || (b.gameObject.scene != gameObject.scene && b.gameObject.scene.name != "HUD")) continue;
             var path = Path(b.transform);
             UnityEngine.Events.UnityAction action = null;
             if (b.name == "PauseButton") action = TogglePause;
@@ -1326,11 +1417,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             else if (path.Contains("TutorialButton")) action = () => startTime = Time.unscaledTime;
             else if (path.Contains("Camera4DragObject") && b.name == "ScrollViewUpButton") action = () => Scroll(-1);
             else if (path.Contains("Camera4DragObject") && b.name == "ScrollViewDownButton") action = () => Scroll(1);
-            if (action == null && IsFoxy)
-            {
-                if (b.name == "PhotoModeButton" || b.name == "CameraButton") action = TogglePhotoMode;
-                else if (b.name == "MainMenuButton" || b.name == "MapButton") action = ReturnToMap;
-            }
+            if (action == null && IsFoxy && (b.name == "PhotoModeButton" || b.name == "CameraButton")) action = TogglePhotoMode;
+            if (action == null && !IsRoom && b.name == "MapButton") action = ReturnToMap;
+            if (action == null && IsFoxy && b.name == "MainMenuButton") action = ReturnToMap;
             if (action == null) continue;
             b.onClick.AddListener(action);
             b.interactable = true;
@@ -1439,11 +1528,13 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private Vector2 TargetScreen(Entry e, Vector2 near)
     {
-        Vector2 best = cam.WorldToScreenPoint(LiveCenter(e.lead));
-        float bestD = Vector2.Distance(best, near);
-        foreach (var m in e.members.Skip(1))
+        Vector2 best = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+        float bestD = float.PositiveInfinity;
+        foreach (var m in e.members)
         {
-            Vector2 s = cam.WorldToScreenPoint(LiveCenter(m));
+            var projected = cam.WorldToScreenPoint(LiveCenter(m));
+            if (!IsLegacyPuzzle && !IsDropPoint(projected)) continue;
+            Vector2 s = projected;
             float d = Vector2.Distance(s, near);
             if (d < bestD) { best = s; bestD = d; }
         }
@@ -1492,6 +1583,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             if (d <= Mathf.Max(40f, slotPx * 0.5f) && d < bestDist) { best = e; bestDist = d; }
         }
         if (best == null) return false;
+        // Reframe an unreachable target before the player starts moving the piece.
+        if (!IsLegacyPuzzle && !IsDropPoint(TargetScreen(best, screen))) FocusHintTarget(best);
         dragging = best;
         if (IsFoxy) StartFoxyRig(best, false);
         var bh = best.holder;
@@ -1533,8 +1626,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         float r = SnapRadiusPx(e);
         var blocker = ClosedDoorFor(e);
         // Never accept a drop back in the panel or onto a target behind the camera.
-        bool targetVisible = e.members.Any(m => cam.WorldToScreenPoint(LiveCenter(m)).z > cam.nearClipPlane);
-        bool canSnap = targetVisible && !PanelScreenRect().Contains(screen) && d <= r;
+        bool targetVisible = !IsLegacyPuzzle || e.members.Any(m => cam.WorldToScreenPoint(LiveCenter(m)).z > cam.nearClipPlane);
+        bool canSnap = targetVisible && (IsLegacyPuzzle ? !PanelScreenRect().Contains(screen) : IsDropPoint(screen)) && d <= r;
         if (canSnap && blocker != null)
         {
             lastEvent = "blocked " + e.name + " by closed " + blocker.name;
@@ -1558,6 +1651,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             m.part.m_isPlaced = true;
             try { if (m.part.m_onPlaceEvent != null) m.part.m_onPlaceEvent.Invoke(); }
             catch (Exception ex) { Debug.LogWarning("[PinWorld Playable] m_onPlaceEvent failed on " + m.part.name + ": " + ex.Message); }
+            foreach (var handler in blendUnlockHandlers)
+                if (handler != null) handler.NotifyBlendUnlockPlacement(m.part);
             if (!IsFoxy) StartCoroutine(Pop(m.part.transform, m.part.transform.localScale));
         }
         if (e.holder != null) Destroy(e.holder.gameObject);
@@ -1645,21 +1740,58 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     // ---------------- hint / pause / completion ----------------
     public void ShowHint()
     {
-        if (!ready || completed || paused) return;
-        var e = Visible().FirstOrDefault(x => x != dragging);
+        if (!ready || completed || paused || intro || photoMode || leaving || noPuzzle || dragging != null) return;
+        var e = Visible().FirstOrDefault(x => !x.returning);
         if (e == null) return;
+        if (!IsLegacyPuzzle) FocusHintTarget(e);
         StopCoroutine("HintRoutine");
         StartCoroutine(HintRoutine(e));
         if (ClosedDoorFor(e) != null) ShowToast("这件物品在柜子里，先点击柜门打开");
         lastEvent = "hint " + e.name;
     }
 
+    private GameObject activeHint;
+
+    private Vector3 levelViewPivot, levelViewOffset;
+
+    private void FocusHintTarget(Entry e)
+    {
+        var target = LiveCenter(e.lead);
+        if (IsDropPoint(cam.WorldToScreenPoint(target))) return;
+
+        ObjectFocusCamera focus = e.lead.part.m_objectFocusCamera;
+        for (var t = e.lead.part.transform; focus == null && t != null; t = t.parent)
+            focus = t.GetComponent<ObjectFocusCamera>();
+        var offset = focus != null && focus != levelFocus ? FocusPosition(focus) - target : levelViewOffset;
+        if (offset.sqrMagnitude < 0.001f) offset = -cam.transform.forward;
+        // An authored focus can describe a different staging set (Travel); keep the local shot inside the clip range.
+        float maxDistance = Mathf.Min(cam.farClipPlane * 0.8f, levelViewOffset.magnitude * 2f);
+        float minDistance = Mathf.Max(cam.nearClipPlane + e.lead.size, e.lead.size * 1.5f);
+        float distance = Mathf.Min(Mathf.Max(offset.magnitude, minDistance), Mathf.Max(maxDistance, minDistance));
+        pivot = target;
+        baseOffset = offset.normalized * distance;
+        yaw = pitch = 0f;
+        zoom = 1f;
+        ApplyOrbit();
+        baseRight = cam.transform.right;
+        orbiting = false;
+        LayoutPanel();
+    }
+
+    private bool IsDropPoint(Vector3 projected) => projected.z > cam.nearClipPlane &&
+        projected.z < cam.farClipPlane && IsDropPoint((Vector2)projected);
+
+    private bool IsDropPoint(Vector2 screen) => screen.x >= 4f && screen.x <= Screen.width - 4f &&
+        screen.y >= 4f && screen.y <= Screen.height - 4f && !PanelScreenRect().Contains(screen);
+
     private IEnumerator HintRoutine(Entry e)
     {
+        if (activeHint != null) Destroy(activeHint);
         ShowGhost(e, true, hintMaterial);
         var ghost = e.ghost;
-        hintUntil = Time.unscaledTime + 2.5f;
-        while (Time.unscaledTime < hintUntil && ghost != null && e.ghost == ghost && !e.placed)
+        activeHint = ghost;
+        float end = Time.unscaledTime + 2.5f;
+        while (Time.unscaledTime < end && ghost != null && e.ghost == ghost && activeHint == ghost && !e.placed)
         {
             var c = hintMaterial.color;
             c.a = 0.35f + 0.25f * Mathf.Sin(Time.unscaledTime * 6f);
@@ -1671,8 +1803,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     public void TogglePause()
     {
-        if (!ready || completed) return;
+        if (!ready || completed || leaving) return;
         if (dragging != null) EndDrag(new Vector2(-1000f, -1000f));
+        orbiting = false;
         paused = !paused;
         Time.timeScale = paused ? 0f : 1f;
         lastEvent = paused ? "paused" : "resumed";
@@ -1690,8 +1823,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         yield return new WaitForSecondsRealtime(0.6f);
         var fromPos = cam.transform.position;
         var fromRot = cam.transform.rotation;
-        var toPos = completedCameraPos ?? (pivot + baseOffset);
-        var toRot = Quaternion.LookRotation(pivot - toPos);
+        var finishPivot = IsLegacyPuzzle ? pivot : levelViewPivot;
+        var toPos = completedCameraPos ?? (finishPivot + (IsLegacyPuzzle ? baseOffset : levelViewOffset));
+        var toRot = Quaternion.LookRotation(finishPivot - toPos);
         for (float k = 0; k < 1f; k += Time.unscaledDeltaTime / 2.2f)
         {
             float s = Mathf.SmoothStep(0f, 1f, k);
@@ -1781,7 +1915,14 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private void Update()
     {
-        if (!ready || cam == null || panelCam == null || leaving) return;
+        if (!ready || leaving) return;
+        if (noPuzzle)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape)) ReturnToMap();
+            else if (cam != null) HandleInput();
+            return;
+        }
+        if (cam == null || panelCam == null) return;
         AnimateFoxy();
         if ((!completed || photoMode) && !paused && !intro) HandleInput();
         else if (IsFoxy && completed && showComplete && Input.GetKeyDown(KeyCode.P)) TogglePhotoMode();
@@ -1876,19 +2017,24 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         photoFlashUntil = Time.unscaledTime + 0.18f;
     }
 
+    public bool CanReturnFromCompletion => showComplete && !paused && !photoMode && !leaving;
+
+    public void ReturnFromCompletion()
+    {
+        if (CanReturnFromCompletion) ReturnToMap();
+    }
+
     public void ReturnToMap()
     {
         if (!ready || leaving || takingPhoto) return;
+        if (PinWorldEntryFlow.ReturnToMap()) BeginLeaving();
+    }
+
+    private void BeginLeaving()
+    {
         leaving = true;
         paused = false;
         Time.timeScale = 1f;
-        StartCoroutine(ReturnMapRoutine());
-    }
-
-    private IEnumerator ReturnMapRoutine()
-    {
-        yield return PinWorldFader.To(new Color(251f / 255f, 235f / 255f, 193f / 255f), 1f, 0.7f);
-        PinWorldMapFlow.Begin(); // MapRoutine owns LoadSingle and the fade back out.
     }
 
     private bool OverFoxyControls(Vector2 screen)
@@ -1904,7 +2050,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         if (!intro && !paused && showComplete && !photoMode)
         {
             if (GUI.Button(new Rect(W * 0.48f, H * 0.90f, W * 0.04f, H * 0.045f), "◉", button)) TogglePhotoMode();
-            if (GUI.Button(new Rect(W * 0.91f, H * 0.95f, W * 0.085f, H * 0.045f), "返回地图 ›", button)) ReturnToMap();
+            if (GUI.Button(new Rect(W * 0.91f, H * 0.95f, W * 0.085f, H * 0.045f), "返回地图 ›", button)) ReturnFromCompletion();
         }
         if (photoMode)
         {
@@ -1939,6 +2085,26 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     {
         if (!ready || cam == null || takingPhoto || leaving) return;
         float H = Screen.height, W = Screen.width;
+        if (noPuzzle)
+        {
+            var back = new Rect(W * 0.81f, H * 0.93f, W * 0.17f, H * 0.055f);
+            if (starsFinale != null && !string.IsNullOrEmpty(starsFinale.CurrentSubtitle))
+            {
+                var subtitle = new GUIStyle(GUI.skin.label)
+                {
+                    alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = Mathf.RoundToInt(H * 0.024f)
+                };
+                var box = new Rect(W * 0.15f, H * 0.66f, W * 0.70f, H * 0.23f);
+                Panel(box, new Color(0f, 0f, 0f, 0.55f));
+                ShadowLabel(box, starsFinale.CurrentSubtitle, subtitle, Color.white);
+            }
+            if (GUI.Button(back, "返回地图"))
+            {
+                if (CanReturnFromCompletion) ReturnFromCompletion();
+                else ReturnToMap();
+            }
+            return;
+        }
         var label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.022f) };
         var cream = new Color(1f, 0.97f, 0.9f, 1f);
         if (IsFoxy) DrawFoxyControls(W, H, label, cream);
@@ -2002,34 +2168,18 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             ShadowLabel(new Rect(box.x, box.y + h * 0.33f, w, h * 0.15f), "共放置 " + entries.Count + " 件物品    用时 " + (secs / 60) + ":" + (secs % 60).ToString("00"), info, cream);
             var btn = new GUIStyle(GUI.skin.button) { fontSize = Mathf.RoundToInt(h * 0.08f) };
             if (GUI.Button(new Rect(box.x + w * 0.08f, box.y + h * 0.62f, w * 0.38f, h * 0.22f), "重新开始", btn)) Restart();
-            if (GUI.Button(new Rect(box.x + w * 0.54f, box.y + h * 0.62f, w * 0.38f, h * 0.22f), IsFoxy ? "返回地图" : "返回菜单", btn)) { if (IsFoxy) ReturnToMap(); else ReturnToMenu(); }
+            if (GUI.Button(new Rect(box.x + w * 0.54f, box.y + h * 0.62f, w * 0.38f, h * 0.22f), IsRoom ? "返回菜单" : "返回地图", btn))
+            {
+                if (IsRoom) ReturnToMenu(); else ReturnFromCompletion();
+            }
         }
     }
 
     public void Restart()
     {
-        if (leaving || takingPhoto) return;
-        Time.timeScale = 1f;
-        if (!IsFoxy) { PinWorldEntryFlow.NewGame(); return; }
-        leaving = true;
-        string levelPath = gameObject.scene.path;
-        var common = FindInLoadedScenes("LevelCommon");
-        string hudPath = common != null && common.gameObject.scene != gameObject.scene ? common.gameObject.scene.path : null;
-        PinWorldFader.Instance.StartCoroutine(RestartFoxyRoutine(levelPath, hudPath));
-    }
-
-    private static IEnumerator RestartFoxyRoutine(string levelPath, string hudPath)
-    {
-        yield return PinWorldFader.To(new Color(251f / 255f, 235f / 255f, 193f / 255f), 1f, 0.5f);
-        yield return PinWorldEntryFlow.LoadSingle(levelPath);
-        var level = SceneManager.GetSceneByPath(levelPath);
-        SceneManager.SetActiveScene(level);
-        if (!string.IsNullOrEmpty(hudPath) && !SceneManager.GetSceneByPath(hudPath).isLoaded)
-            yield return SceneManager.LoadSceneAsync(hudPath, LoadSceneMode.Additive);
-        Attach(level);
-        float wait = 0f;
-        while (!IsReady && wait < 10f) { wait += Time.unscaledDeltaTime; yield return null; }
-        yield return PinWorldFader.FadeOut(0.7f);
+        if (!ready || leaving || takingPhoto) return;
+        if (PinWorldEntryFlow.RestartLevel()) BeginLeaving();
+        else ShowToast("当前场景无法重新加载");
     }
 
     public void ReturnToMenu()
@@ -2179,8 +2329,13 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         var e = i.Visible().ElementAtOrDefault(slot);
         if (e == null) throw new InvalidOperationException("No panel item in slot " + slot + ".");
         Vector2 from = i.HolderScreen(e);
-        Vector2 to = toTarget ? i.TargetScreen(e, from) : new Vector2(Screen.width * 0.04f, Screen.height * 0.5f);
         if (!i.BeginDrag(from)) throw new InvalidOperationException("Pick failed at " + from);
+        Vector2 to = toTarget ? i.TargetScreen(e, from) : new Vector2(Screen.width * 0.04f, Screen.height * 0.5f);
+        if (toTarget && !i.IsLegacyPuzzle && !i.IsDropPoint(to))
+        {
+            i.EndDrag(new Vector2(-1000f, -1000f));
+            throw new InvalidOperationException("No visible drop target for " + Path(e.lead.part.transform));
+        }
         for (int s = 1; s <= 10; s++) i.Drag(Vector2.Lerp(from, to, s / 10f));
         i.EndDrag(to);
         return Status();
@@ -2211,7 +2366,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             // Search only camera poses available through normal orbit/zoom controls. No direct placement.
             var from = i.HolderScreen(next);
             var target = i.TargetScreen(next, from);
-            if (i.PanelScreenRect().Contains(target) || target.x < 4 || target.x > Screen.width - 4 || target.y < 4 || target.y > Screen.height - 4)
+            if (i.IsLegacyPuzzle && (i.PanelScreenRect().Contains(target) || target.x < 4 || target.x > Screen.width - 4 || target.y < 4 || target.y > Screen.height - 4))
             {
                 bool found = false;
                 foreach (float z in new[] { 1.25f, 1f, 0.8f, 0.55f })

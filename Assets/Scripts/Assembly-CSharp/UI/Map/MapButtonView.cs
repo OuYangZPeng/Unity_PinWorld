@@ -88,7 +88,7 @@ namespace UI.Map
 			}
 		}
 
-		public GameLevelInfo m_gameLevelInfo => null;
+		public GameLevelInfo m_gameLevelInfo => _gameLevelInfo;
 
 		public MapButtonTooltipView m_selectionTooltip => null;
 

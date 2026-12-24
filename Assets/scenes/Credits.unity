@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 167}
   - component: {fileID: 107}
   - component: {fileID: 284}
+  - component: {fileID: 259}
   m_Layer: 5
   m_Name: QuanticText
   m_TagString: Untagged
@@ -148,6 +149,7 @@ GameObject:
   - component: {fileID: 172}
   - component: {fileID: 111}
   - component: {fileID: 289}
+  - component: {fileID: 261}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -200,6 +202,7 @@ GameObject:
   - component: {fileID: 175}
   - component: {fileID: 113}
   - component: {fileID: 292}
+  - component: {fileID: 262}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -218,6 +221,7 @@ GameObject:
   - component: {fileID: 176}
   - component: {fileID: 114}
   - component: {fileID: 294}
+  - component: {fileID: 263}
   m_Layer: 5
   m_Name: DaedalicText
   m_TagString: Untagged
@@ -337,6 +341,7 @@ GameObject:
   - component: {fileID: 183}
   - component: {fileID: 118}
   - component: {fileID: 298}
+  - component: {fileID: 265}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -490,6 +495,7 @@ GameObject:
   - component: {fileID: 190}
   - component: {fileID: 122}
   - component: {fileID: 305}
+  - component: {fileID: 267}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -508,6 +514,7 @@ GameObject:
   - component: {fileID: 191}
   - component: {fileID: 123}
   - component: {fileID: 307}
+  - component: {fileID: 268}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -591,6 +598,7 @@ GameObject:
   - component: {fileID: 196}
   - component: {fileID: 125}
   - component: {fileID: 309}
+  - component: {fileID: 270}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -660,6 +668,7 @@ GameObject:
   - component: {fileID: 200}
   - component: {fileID: 128}
   - component: {fileID: 313}
+  - component: {fileID: 272}
   m_Layer: 5
   m_Name: BraveZebraText
   m_TagString: Untagged
@@ -748,6 +757,7 @@ GameObject:
   - component: {fileID: 205}
   - component: {fileID: 132}
   - component: {fileID: 318}
+  - component: {fileID: 273}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -784,6 +794,7 @@ GameObject:
   - component: {fileID: 207}
   - component: {fileID: 134}
   - component: {fileID: 322}
+  - component: {fileID: 274}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -834,6 +845,7 @@ GameObject:
   - component: {fileID: 210}
   - component: {fileID: 135}
   - component: {fileID: 324}
+  - component: {fileID: 275}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -937,6 +949,7 @@ GameObject:
   - component: {fileID: 216}
   - component: {fileID: 139}
   - component: {fileID: 328}
+  - component: {fileID: 277}
   m_Layer: 5
   m_Name: LocalizationText
   m_TagString: Untagged
@@ -1110,6 +1123,7 @@ GameObject:
   - component: {fileID: 226}
   - component: {fileID: 144}
   - component: {fileID: 336}
+  - component: {fileID: 280}
   m_Layer: 5
   m_Name: SpecialThanksText
   m_TagString: Untagged
@@ -5814,8 +5828,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8184a8520180b8847a8f609593fcb9b6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 2734bcf32efdec94886590790ebcb5c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6149,8 +6163,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8184a8520180b8847a8f609593fcb9b6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 2734bcf32efdec94886590790ebcb5c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6445,3 +6459,1291 @@ SceneRoots:
   - {fileID: 220}
   - {fileID: 240}
   - {fileID: 256}
+--- !u!114 &259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>CEO & Founder:</p>\r\nStefan Seicarescu\r\n \r\n<p>Head of Business Development:</p>\r\nMarius Popa\r\n\r\n<p>International Business Development Manager:</p>\r\nNeil Soane\r\n\r\n<p>Account Manager & Business Development:</p>\r\nAlexandra Nitescu\r\n\r\n<p>Account Manager & Sales Operations Team Lead:</p>\r\nRaluca Cozma\r\n\r\n<p>Technical Director:</p>\r\nSzilveszter Pap\r\n\r\n<p>Quality Control Director:</p>\r\nGizella Varga\r\n\r\n<p>Project Manager:</p>\r\nGeorge Lupu\r\n\r\n<p>QA Managers:</p>\r\nRaluca Maria Buzdug\r\n\r\n<p>QA Lead Testers:</p>\r\nJulia Buncila\r\n\r\n<p>QA Testers:</p>\r\nMelinda Jucan\r\nHoratiu Lucaciu\r\n\r\n<p>IT Infrastructure Managers:</p>\r\nIonel Aurelian Rau\r\nLevente Szabo\r\n\r\n<p>Technical Operations Officer:</p>\r\nHajnalka Szilagyi\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287927444
+  m_fontColor: {r: 0.57861626, g: 0.57861626, b: 0.57861626, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Animator</p>\nAleksandr Ivanov\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4284459030
+  m_fontColor: {r: 0.08711998, g: 0.66, b: 0.37356, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>SFX</p>\nNatalia Maksymenko\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287927444
+  m_fontColor: {r: 0.5803922, g: 0.5803922, b: 0.5803922, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>CEO and Founder</p>\r\nCarsten Fichtelmann\r\n\r\n<p>COO</p>\r\nJonas Hüsges\r\n\r\n<p>CFO</p>\r\nJohannes Martin Ditter\r\n\r\n<o>Production</o>\r\n\r\n<p>Publishing Director</p>\r\nJonas Hüsges\r\n\r\n<p>Executive Producer</p>\r\nCarsten Fichtelmann\r\n\r\n<p>Lead Producer</p>\r\nKristin von der Wense\r\n\r\n<p>Lead Producer</p>\r\nGunnar Götzfried\r\n\r\n<p>Senior Producer</p>\r\nKai Fiebig\r\n\r\n<p>Senior Producer</p>\r\nNils Brodersen\r\n\r\n<p>Producer</p>\r\nJacob Lüdtke\r\n\r\n<p>Producer</p>\r\nGunnar Götzfried\r\n\r\n<p>Producer</p>\r\nKristin von der Wense\r\n\r\n<p>Editorial Producer</p>\r\nBade Schmidt\r\n\r\n<o>Product Management</o>\r\n\r\n<p>Product Manager</p>\r\nMaximilian Bernardi\r\n\r\n<p>Product Manager</p>\r\nAyumi Wegner\r\n\r\n<p>Product and Production Manager</p>\r\nEduard Wolf\r\n\r\n<p>Motion Designer</p>\r\nMartin Kailuweit\r\n\r\n<p>2D/ 3D Artist</p>\r\nEkaterina Chekhova-Dasko\r\n\r\n<o>Business Development</o>\r\n\r\n<p>Business Development Manager</p>\r\nMax Kübler\r\n\r\n<p>Console Porting</p>\r\n\r\n<p>Release Manager Consoles</p>\r\nSven Eimuth\r\n\r\n<p>Release Manager Consoles</p>\r\nJacob Lüdtke\r\n\r\n<p>Console Assistant</p>\r\nMarcel Faust\r\n\r\n\r\n<o>Localization</o>\r\n\r\n<p>Localization Director</p>\r\nMaria Lesk\r\n\r\n<p>Localization Manager</p>\r\nBen Kuhn\r\n\r\n<o>Communications</o>\r\n\r\n<p>Marketing Director</p>\r\nDominik Heineccius\r\n\r\n<p>Communications Manager</p>\r\nBernd Berheide\r\n\r\n<p>Marketing Manager</p>\r\nNaïwenn Brun\r\n\r\n<o>Community Management and Support</o>\r\n\r\n<p>Community Strategist</p>\r\nDaniel Fahrtmann\r\n\r\n<p>Community Manager</p>\r\nLeanne Bradbury\r\n\r\n<p>Social Media Manager</p>\r\nHenri Bazire\r\n\r\n<p>Costumer Support</p>\r\nPat Schmitt\r\n\r\n<o>Sales</o>\r\n\r\n<p>Sales Manager</p>\r\nTim Lehmann\r\n\r\n<p>Sales Manager</p>\r\nAleksandra Dominich\r\n\r\n<o>Human Resources</o>\r\n\r\n<p>Head of Finance and Human Resources</p>\r\nJohannes Martin Ditter\r\n\r\n<p>Human Resources</p>\r\nKai Fiebig\r\n\r\n<o>Finance and Back Office</o>\r\n\r\n<p>CFO</p>\r\nJohannes Martin Ditter\r\n\r\n<p>Senior Accountant</p>\r\nIsidora Radu\r\n\r\n<p>Accountant</p>\r\nNils Kühl\r\n\r\n<p>Working Student Finance</p>\r\nRafael Ditter\r\n\r\n<o>IT</o>\r\n\r\n<p>System Administrator</p>\r\nFilipe Alves Fonseca\r\n\r\n<o>Merchandise</o>\r\n\r\n<p>Merchandising Manager</p>\r\nSven Eimuth\r\n\r\n<p>Daedalic Thanks</p>\r\n\r\nJoschka Ziesemer\r\nJulius Klengel\r\nNina Post\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4290295992
+  m_fontColor: {r: 0.72327036, g: 0.72327036, b: 0.72327036, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Sound Designer</p>\nMathilde Hoffmann\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278746566
+  m_fontColor: {r: 0.77647066, g: 0.4901961, b: 0.03137255, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Love & Support</p>\nRameta Bogotova"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4283651071
+  m_fontColor: {r: 1, g: 0.3254902, b: 0.3254902, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Art & Design</p>\nJulia Prohorova\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4286877455
+  m_fontColor: {r: 0.058087036, g: 0.5597484, b: 0.5179432, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Support, Food & Help with Art</p>\nAlbert Novikov\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4288772095
+  m_fontColor: {r: 1, g: 0.46855342, b: 0.6301463, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<o>Production</o>\r\n\r\n<p>Producer</p>\r\nDanae Romero Sánchez\r\n\r\n<p>Producer</p>\r\nXabier Adrados Garrido\r\n\r\n<p>Managing Director</p>\r\nAxel M. Garcia Garcia\r\n\r\n<o>Development</o>\r\n\r\n<p>Programmer</p>\r\nJonathan Salazar Sánchez\r\n\r\n<p>Programmer</p>\r\nAlejandro Guerrero Martínez\r\n\r\n<p>Programmer</p>\r\nRaúl Lerma Minguez\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287927444
+  m_fontColor: {r: 0.57861626, g: 0.57861626, b: 0.57861626, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Programmer</p>\nTimur Bogotov\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4283651071
+  m_fontColor: {r: 1, g: 0.32599998, b: 0.32599998, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 46}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Music Composer</p>\nDon Roberts\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4291581909
+  m_fontColor: {r: 0.836478, g: 0.3393259, b: 0.8012814, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>The Spider’s Voice</p>\r\nDesmond Roberts\r\n\r\n<p>The Caterpillar’s Voice</p>\r\nPrimrose Roberts\r\n\r\n<p>Rigging</p>\r\nJosé Manuel Rodríguez Jiménez\r\n\r\n<p>Help with Modeling</p>\r\nAgustí Garcia Vila\r\n\r\n<p>Help with SFX</p>\r\nRafael del Olmo Alonso\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287927444
+  m_fontColor: {r: 0.57861626, g: 0.57861626, b: 0.57861626, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>English Proofreading</p>\r\nTom Murton\r\n\r\n<o>German Localization</o>\r\n<p>Translation & LQA</p>\r\nMaria Lesk\r\nBen Kuhn\r\n\r\n<p>Proofreading & LQA</p>\r\nJane Schröder\r\n\r\n<o>French Localization</o>\r\nWords of Magic\r\n\r\n<o>Spanish Localization</o>\r\nJosué Monchan\r\nRamón Méndez\r\n\r\n<o>Latin American Spanish Localization</o>\r\nJuan Ignacio Luque\r\n\r\n<o>Russian Localization</o>\r\n<p>Proofreading & LQA</p>\r\nUliana Erofeeva\r\n\r\n<o>Korean Localization</o>\r\nLee Gowon\r\nIm Bada\r\n\r\n<o>Japanese Localization</o>\r\nWhisperGames\r\n\r\n<p>Translation, Proofreading & LQA</p>\r\nTobineta\r\n\r\n<o>Chinese Localization</o>\r\nWhisperGames\r\n\r\n<p>Simplified Chinese</p>\r\nQiu Peilin\r\n<p>Traditional Chinese</p>\r\nKage Wang\r\n\r\n<o>Thai Localization</o>\r\nSprytosaur Games\r\n\r\n<p>Translation, Proofreading & LQA</p>\r\nPhilip Whitehall\r\nSuchaya Preechachanachai\r\n\r\n<o>Italian Localization</o>\r\nGaia Talamini\r\nElena Zaffaroni\r\n\r\n<o>Turkish Localization</o>\r\nAibell Game Localization\r\n\r\n<o>Founder & Manager: Aybars Sapan</o>\r\n<p>Translation & LQA</p>\r\nSencer Coşkun\r\n\r\n<o>Ukrainian Localization</o>\r\n\r\n<p>Translation</p>\r\nKira Nepochatova\r\n\r\n<p>Proofreading</p>\r\nLeo Shestakov\r\n\r\n<p>LQA</p>\r\nYuliia Vlaskova\r\n\r\n<o>Hungarian Localization</o>\r\nHerczeg Ádám\r\n\r\n<o>Czech Localization</o>\r\n<p>Context Heroes:</p>\r\nVojtěch Schubert\r\nJiří Petrů\r\nLenka Fejfarová\r\n\r\n<o>Brazilian Portuguese Localization</o>\r\nFlávio Bonfiglio\r\nIara Passos\r\nLetícia Araujo\r\n\r\n<o>Polish Localization</o>\r\nMichał Tosza\r\n\r\n<o>Dutch Localization</o>\r\nHeleen Kleiboer\r\n\r\n\r\n<o>English Voiceover Cast and Recorded at OMUK</o>\r\n\r\n<p>Foxy</p>\r\nMiriam-Teak Lee\r\n\r\n<p>Voice Director</p>\r\nTom Murton\r\n\r\n<p>Casting Director</p>\r\nBeth Robb Adams\r\n\r\n<p>Dialogue Recording</p>\r\nTabby Griffiths\r\n\r\n<p>Dialogue Recording</p>\r\nLukas Jakubenas\r\n\r\n<p>Dialogue Recording</p>\r\nJoel Douglas\r\n\r\n<p>Dialogue Editing</p>\r\nAdam Douglas Jones\r\n\r\n<p>Dialogue Editing</p>\r\nTabby Griffiths\r\n\r\n<p>Dialogue Editing</p>\r\nJoel Douglas\r\n\r\n<p>Dialogue Editing</p>\r\nTom Murton\r\n\r\n<p>Dialogue Editing</p>\r\nJerome Watson\r\n\r\n<p>Dialogue Mastering</p>\r\nJosh Hayward\r\n\r\n<p>Audio Manager</p>\r\nJosh Hayward\r\n\r\n<p>Project Manager</p>\r\nTom Murton\r\n\r\n<p>Dialogue Production Tech</p>\r\nCreative Dialogue Tools\r\n\r\n\r\n<o>Voiceover Production for German, Spanish, Russian, Korean</o>\r\nKeywords Studios\r\n\r\n<p>Portfolio Director</p>\r\nVictor Alonso\r\n\r\n<p>Senior Production Manager</p>\r\nMichael Denkers\r\n\r\n<p>Project Managers</p>\r\nMichael Denkers\r\nSergi Escrivà Morant\r\n\r\n<p>Global Sound Engineering</p>\r\nAdrián Espinosa\r\n\r\n<p>Multilingual Postproduction</p>\r\nAndrea Gambaro\r\n\r\n<p>Multilingual Audio Quality Assurance Coordination</p>\r\nSilvia Manca Liaci\r\n\r\n<o>Global Audio Quality Assurance:</o>\r\n<p>German</p>\r\nMai Ly Nguyen\r\n\r\n<p>Spanish</p>\r\nErica Corbetta\r\n\r\n<p>Russian</p>\r\nJeanna Sergeeva\r\n\r\n<p>Korean</p>\r\nJenny Kang\r\n\r\n<o>German VO - Recorded with Keywords Studios Germany GmbH</o>\r\n\r\n<p>Recording Studio Lead</p>\r\nFinn Seliger\r\n\r\n<p>Recording Studio Project Management</p>\r\nEvelyn Huber\r\n\r\n<p>Booking Coordination</p>\r\nJulia Kurle\r\n\r\n<p>Voice Direction</p>\r\nMarcus Just\r\n\r\n<p>Sound Engineering</p>\r\nConstantin Tannhäuser\r\nPaul Hoffschneider\r\n\r\n<o>German Cast</o>\r\n\r\n<p>Foxy</p>\r\nFranciska Friede\r\n\r\n\r\n<o>Spanish VO - Recorded with Keywords Studios Spain S.L.U.</o>\r\n\r\n<p>Recording Studio Lead</p>\r\nLina Ballesteros\r\n\r\n<p>Recording Studio Project Management</p>\r\nMaribel Martínez\r\n\r\n<p>Planning Coordination</p>\r\nCarmen Gambín\r\n\r\n<p>Voice Direction</p>\r\nIsabel Martínez\r\n\r\n<p>Sound Engineering</p>\r\nAdrián Ortiz\r\n\r\n<o>Spanish Cast</o>\r\n\r\n<p>Foxy</p>\r\nAlicia Valadés\r\n\r\n<o>Russian VO - Recorded with Logrus IT</o>\r\n\r\n<p>Recording Studio Project Management</p>\r\nIrina Demchenkova\r\n\r\n<p>Voice Direction</p>\r\nEugenia Churikova\r\n\r\n<p>Sound Engineering</p>\r\nAndrey Vakaev\r\nSergey Vorobyev\r\n\r\n<o>Russian Cast</o>\r\n\r\n<p>Foxy</p>\r\nEva Finkelstein\r\n\r\n<o>Korean VO - Recorded with MUSAI Co. Ltd.</o>\r\n\r\n<p>Recording Studio Lead</p>\r\nMichael Kong\r\n\r\n<p>Recording Studio Project Management</p>\r\nKim Chaehyun\r\n\r\n<p>Booking Coordination + Voice Direction</p>\r\nMoon Hyunjoo\r\n\r\n<p>Sound Engineering</p>\r\nRyu Jina\r\nHong Kipyo\r\n\r\n<p>Adaption</p>\r\nChoe Eunsol\r\n\r\n<o>Korean Cast</o>\r\n\r\n<p>Foxy</p>\r\nKim Arong\r\n\r\n<o>Chinese Voiceover</o>\r\n<p>Director</p>\r\nGraffie Voice Studio Qi Duan\r\n\r\n<p>Voice Actress</p>\r\nHaitian Studio Tingting Chen\r\n\r\n<p>Producer</p>\r\nTapTap Chuchu Liu\r\n\r\n\r\n<o>French Voiceover by Native Prime</o>\r\n\r\n<p>Audio Localization Team Lead</p>\r\nCyril Jegou\r\n\r\n<p>Audio Senior Project Manager</p>\r\nEléna Champiré\r\n\r\n<p>Voice Direction</p>\r\nWords of Magic\r\n\r\n<p>Dialogue Editor</p>\r\nPaul Verdier / Román Arroyo\r\n\r\n<p>Sound Engineer</p>\r\nArnaud Mathé\r\n\r\n<p>Foxy</p>\r\nLaure Grandbesançon\r\n\r\n\r\n<o>Japanese Voiceover by Side</o>\r\n\r\n<p>Foxy</p>\r\nYui Kondo\r\n\r\n<p>Audio Coordinator</p>\r\nJonathan Yu\r\n\r\n<p>Audio Director</p>\r\nYuki Okaya\r\n\r\n<p>Audio Engineer</p>\r\nKatsuaki Yamagishi\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287927444
+  m_fontColor: {r: 0.57861626, g: 0.57861626, b: 0.57861626, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<p>Support</p>\r\nJavier Giménez Aznar\r\nRubén Picó Ruiz\r\n\r\n<p>Help with Code</p>\r\nMichael Panin\r\n\r\n<p>By our side from the very beginning</p>\r\nJenny Windom\r\n\r\n<p>Help with Game Design</p>\r\nNicolae (Xelu) Berbece\r\n\r\n<p>Discord Community Manager</p>\r\nMihai Gavrila\r\n\r\n<p>Great Marketing Help</p>\r\nNick Zuclich\r\n\r\n<p>Testers</p>\nÁlvaro Arias Clerc\r\nIrene Alfaro Gutiérrez\r\nPablo García Orts\r\nMario Ceballos Fernández\r\nÁlvar Fernández Martínez\r\nFabián Marcelo Molinaro San Martín\r\nPablo Martínez Carratalá\r\nJosep Baño Terencio\r\nJosé Manuel Palenzuela Criado\r\nDiana Ridaura Martínez\r\nAdriá Marí Ferrer\r\nMar Amorós Ferriz\r\nRicard Cabrera Sendra\r\nJosé Manuel Rodríguez Jiménez\r\nDiana Redón García\r\nJavier Benito Abolafio\r\n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: da0daa37a7225ee49859f9cb0869e945, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 6c04f8e9641c2a04e881d0ab5122f102, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4286757511
+  m_fontColor: {r: 0.5309259, g: 0.72955966, b: 0.5116094, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 200
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}

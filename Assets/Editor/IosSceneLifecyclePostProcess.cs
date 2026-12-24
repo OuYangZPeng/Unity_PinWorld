@@ -2,7 +2,9 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+#if UNITY_IOS
 using UnityEditor.iOS.Xcode;
+#endif
 using UnityEngine;
 
 namespace PinWorld.EditorTools
@@ -24,6 +26,7 @@ namespace PinWorld.EditorTools
 
         public void OnPostprocessBuild(BuildReport report)
         {
+#if UNITY_IOS
             if (report.summary.platform != BuildTarget.iOS)
                 return;
 
@@ -33,9 +36,11 @@ namespace PinWorld.EditorTools
             PatchControllerImpl(projRoot);
             PatchMain(projRoot);
             Debug.Log("[IosSceneLifecycle] UIScene lifecycle support patched into " + projRoot);
+#endif
         }
 
         // ---------------------------------------------------------------- Info.plist
+#if UNITY_IOS
         static void PatchInfoPlist(string projRoot)
         {
             string path = Path.Combine(projRoot, "Info.plist");
@@ -77,6 +82,7 @@ namespace PinWorld.EditorTools
 
             plist.WriteToFile(path);
         }
+#endif
 
         // ------------------------------------------------- UnityAppController.h
         static void PatchControllerHeader(string projRoot)

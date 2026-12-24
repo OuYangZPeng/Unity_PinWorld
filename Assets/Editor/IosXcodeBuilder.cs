@@ -112,6 +112,7 @@ public static class IosXcodeBuilder
 
     private static void ConfigureSigning(string output, StringBuilder sb)
     {
+#if UNITY_IOS
         try
         {
             string pbxPath = UnityEditor.iOS.Xcode.PBXProject.GetPBXProjectPath(output);
@@ -143,6 +144,7 @@ public static class IosXcodeBuilder
         {
             Write(sb, "[IosXcodeBuilder] signing config failed: " + ex.Message);
         }
+#endif
     }
 
     private static void ExcludeIncompatiblePlugins(StringBuilder sb)

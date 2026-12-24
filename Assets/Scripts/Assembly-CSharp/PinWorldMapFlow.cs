@@ -1,46 +1,47 @@
 using System.Collections;
+using System.Collections.Generic;
+using Gameplay.Scenes;
+using UI.Map;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-// Reconstructed Map -> chapter card -> first level hand-off (MapView/LevelButton/TransitionWithChapter are stubs).
-// Visual sources are the serialized sprites of Map.unity (ColoredMap "Villade base", CloudsUI "Map_clouds",
-// LevelButtons/Level1_Room ToPlayBack/ToPlayUp/Hover) and TransitionChapterRoom.unity (TitleImage "Memory",
-// background colour). Layout/timing follow the original capture.
+// Reuses the Map scene's sprites, anchors and GameLevelInfo bindings. The original MapView is stubbed.
 public sealed class PinWorldMapFlow : MonoBehaviour
 {
-    private const string MapScene = "Assets/scenes/Map.unity";
-    private const string ChapterScene = "Assets/scenes/TransitionChapterRoom.unity";
-    private const string LevelName = "回忆";
     private const string ChapterSubtitle = "序章：此刻，长大后的弗希正在追溯她最珍贵的回忆。";
-    private const string ChapterLabel = "(回忆)";
+    private static readonly Color Cream = new Color32(251, 235, 193, 255);
+    private static readonly Rect HouseRect = new Rect(0.40f, 0.17f, 0.23f, 0.40f);
+    private static readonly Vector2 HousePin = new Vector2(0.49f, 0.255f);
+
+    private sealed class Pin
+    {
+        public GameLevelInfo level;
+        public Vector2 position;
+        public string label;
+        public Sprite back, hover, glow, icon;
+        public bool room, unlocked;
+    }
 
     private static PinWorldMapFlow instance;
-    private static readonly Color Cream = new Color(251f / 255f, 235f / 255f, 193f / 255f);
-    private static readonly Color Pink = new Color(0.914f, 0.765f, 0.722f);
-    private static readonly Color CloudTint = new Color(1f, 1f, 1f);
-    // Original framing: map image covers the screen with ~2% zoom; Level1 house area in screen fractions (y down).
-    private static readonly Rect HouseRect = new Rect(0.40f, 0.17f, 0.23f, 0.40f);
-    private static readonly Vector2 ButtonPos = new Vector2(0.49f, 0.255f);
-
-    private Sprite mapSprite, cloudSprite, playBack, playUp, hoverGlow, title;
-    private Sprite foxBack, foxUp, foxGlow, foxIcon;
-    private static readonly Vector2 FoxButtonPos = new Vector2(0.40f, 0.73f);
-    private bool foxSelected;
-    private bool secondUnlocked;
+    private readonly List<Pin> pins = new List<Pin>();
+    private Pin selected;
+    private GameLevelInfo lakeNight;
+    private bool starsUnlocked;
+    private Sprite mapSprite, cloudSprite, title;
     private Material mapMat;
-    private Texture2D reveal;
     private Camera blankCam;
 
     private enum Stage { None, Map, Card }
     private Stage stage;
-    private float mapAlpha, cardAlpha, cardBgAlpha, buttonT;
-    private bool selected, busy, hoverButton;
-    private float stageStart;
+    private Color cardColor;
+    private string cardLabel, cardSubtitle;
+    private float cardAlpha, cardBgAlpha, stageStart, selectedAt;
 
-    // Called when the chest starts opening so the map is already loaded once the cream cover is up.
-    public static void PreloadMap() { PinWorldEntryFlow.Preload(MapScene); }
+    public static void PreloadMap() { PinWorldEntryFlow.Preload(PinWorldEntryFlow.MapPath()); }
+    public static void Begin() { PinWorldEntryFlow.ReturnToMap(); }
 
-    public static void Begin()
+    internal static void Show(Scene scene)
     {
         if (instance == null)
         {
@@ -48,27 +49,49 @@ public sealed class PinWorldMapFlow : MonoBehaviour
             DontDestroyOnLoad(go);
             instance = go.AddComponent<PinWorldMapFlow>();
         }
-        instance.StartCoroutine(instance.MapRoutine());
+        instance.SetupMap(scene);
     }
 
-    private static Sprite SpriteOf(GameObject[] roots, string path)
+    internal static void Hide()
+    {
+        if (instance == null) return;
+        instance.stage = Stage.None;
+        instance.selected = null;
+        instance.pins.Clear();
+        instance.mapSprite = instance.cloudSprite = instance.title = null;
+        if (instance.mapMat != null) Destroy(instance.mapMat);
+        instance.mapMat = null;
+        if (instance.blankCam != null) instance.blankCam.gameObject.SetActive(false);
+    }
+
+    private static Transform Find(GameObject[] roots, string path)
     {
         int slash = path.IndexOf('/');
         string rootName = slash < 0 ? path : path.Substring(0, slash);
-        Transform t = null;
         foreach (var root in roots)
-        {
-            if (root.name != rootName) continue;
-            t = slash < 0 ? root.transform : root.transform.Find(path.Substring(slash + 1));
-            if (t != null) break;
-        }
-        var img = t != null ? t.GetComponent<UnityEngine.UI.Image>() : null;
-        if (img == null || img.sprite == null) Debug.LogWarning("[PinWorld Map] Sprite not found: " + path);
-        return img != null ? img.sprite : null;
+            if (root.name == rootName)
+            {
+                var result = slash < 0 ? root.transform : root.transform.Find(path.Substring(slash + 1));
+                if (result != null) return result;
+            }
+        return null;
     }
 
-    // The serialized scene content only drives stubbed views; keep its assets, hide the rest behind our overlay.
-    private void SilenceScene(Scene scene)
+    private static Sprite SpriteOf(Transform parent, string path)
+    {
+        var node = parent != null ? parent.Find(path) : null;
+        var image = node != null ? node.GetComponent<Image>() : null;
+        return image != null ? image.sprite : null;
+    }
+
+    private static Sprite SceneSprite(GameObject[] roots, string path)
+    {
+        var node = Find(roots, path);
+        var image = node != null ? node.GetComponent<Image>() : null;
+        return image != null ? image.sprite : null;
+    }
+
+    private void SilenceScene(Scene scene, Color background)
     {
         foreach (var root in scene.GetRootGameObjects()) root.SetActive(false);
         if (blankCam == null)
@@ -78,268 +101,287 @@ public sealed class PinWorldMapFlow : MonoBehaviour
             blankCam.clearFlags = CameraClearFlags.SolidColor;
             blankCam.cullingMask = 0;
         }
-        blankCam.backgroundColor = Cream;
+        blankCam.backgroundColor = background;
         blankCam.gameObject.SetActive(true);
     }
 
-    private IEnumerator MapRoutine()
+    private void SetupMap(Scene scene)
     {
-        busy = true;
-        double started = Time.realtimeSinceStartupAsDouble;
-        yield return PinWorldEntryFlow.LoadSingle(MapScene);
-        PinWorldEntryFlow.LogElapsed("Map load wait", started);
-        double initializeStarted = Time.realtimeSinceStartupAsDouble;
-        var scene = SceneManager.GetSceneByPath(MapScene);
+        Hide();
         var roots = scene.GetRootGameObjects();
-        // Keep the original suffixes, rooted at their confirmed serialized parents (not LevelNamesCanvas).
-        const string buttons = "MainCamera/CanvasRoot/CanvasUI3d_MapView/LevelButtons/";
-        mapSprite = SpriteOf(roots, "MainCamera/CanvasRoot/Mask/ColoredMap");
-        cloudSprite = SpriteOf(roots, "CloudsUI/CloudsParent/Clouds");
-        playBack = SpriteOf(roots, buttons + "Level1_Room/Content/ToPlayBack");
-        playUp = SpriteOf(roots, buttons + "Level1_Room/Content/ToPlayUp");
-        hoverGlow = SpriteOf(roots, buttons + "Level1_Room/Content/Hover/Graphic");
-        foxBack = SpriteOf(roots, buttons + "Level2_Foxy/Content/ToPlayBack");
-        foxUp = SpriteOf(roots, buttons + "Level2_Foxy/Content/ToPlayUp");
-        foxGlow = SpriteOf(roots, buttons + "Level2_Foxy/Content/Hover/Graphic");
-        foxIcon = SpriteOf(roots, buttons + "Level2_Foxy/Content/Icon");
-        PinWorldEntryFlow.LogElapsed("Map serialized sprite lookup", initializeStarted);
-        secondUnlocked = PinWorldEntryFlow.IsSecondLevelUnlocked;
-        foxSelected = false;
-        SilenceScene(scene);
-        reveal = Resources.Load<Texture2D>("PinWorldMapRevealLevel1");
+        var buttons = Find(roots, "MainCamera/CanvasRoot/CanvasUI3d_MapView/LevelButtons");
+        var views = new Dictionary<GameLevelInfo, MapButtonView>();
+        if (buttons != null)
+            foreach (var view in buttons.GetComponentsInChildren<MapButtonView>(true))
+                if (view.m_gameLevelInfo != null && !views.ContainsKey(view.m_gameLevelInfo)) views.Add(view.m_gameLevelInfo, view);
+
+        mapSprite = SceneSprite(roots, "MainCamera/CanvasRoot/Mask/ColoredMap");
+        cloudSprite = SceneSprite(roots, "CloudsUI/CloudsParent/Clouds");
+        lakeNight = null;
+        var lakeDay = PinWorldEntryFlow.LakeDay;
+        int index = 0;
+        foreach (var level in PinWorldEntryFlow.CampaignLevels())
+        {
+            if (PinWorldEntryFlow.IsLakeNight(level) && lakeDay != null && pins.Exists(pin => pin.level == lakeDay))
+            {
+                lakeNight = level;
+                continue;
+            }
+            views.TryGetValue(level, out var view);
+            var rect = view != null ? view.transform as RectTransform : null;
+            var anchor = rect != null ? (rect.anchorMin + rect.anchorMax) * 0.5f : new Vector2(0.14f + 0.18f * (index % 5), 0.24f - 0.075f * (index / 5));
+            bool room = PinWorldEntryFlow.IsRoom(level);
+            pins.Add(new Pin
+            {
+                level = level,
+                room = room,
+                unlocked = PinWorldEntryFlow.IsLevelUnlocked(level),
+                position = room ? HousePin : new Vector2(anchor.x, 1f - anchor.y),
+                label = LevelLabel(level),
+                back = SpriteOf(rect, "Content/ToPlayBack"),
+                hover = SpriteOf(rect, "Content/ToPlayUp"),
+                glow = SpriteOf(rect, "Content/Hover/Graphic"),
+                icon = SpriteOf(rect, "Content/Icon"),
+            });
+            index++;
+        }
+        starsUnlocked = PinWorldEntryFlow.EndingStarsUnlocked;
+        SilenceScene(scene, Cream);
+        var reveal = Resources.Load<Texture2D>("PinWorldMapRevealLevel1");
         var shader = Shader.Find("PinWorld/MapView");
-        if (shader != null && mapSprite != null)
+        if (shader != null && mapSprite != null && reveal != null && !PinWorldEntryFlow.IsLevelCompleted("Level1_Room"))
         {
             mapMat = new Material(shader) { mainTexture = mapSprite.texture };
             mapMat.SetTexture("_RevealTex", reveal);
         }
-        Debug.Log("[PinWorld Map] Ready: map=" + (mapSprite != null) + " clouds=" + (cloudSprite != null) + " reveal=" + (reveal != null) + " shader=" + (shader != null));
-        PinWorldEntryFlow.LogElapsed("Map initialization", initializeStarted);
         stage = Stage.Map;
         stageStart = Time.unscaledTime;
-        mapAlpha = 1f;
-        selected = false;
-        buttonT = 0f;
-        // Draw the map once under the cover so texture upload / shader compile happen before the fade starts.
-        yield return null;
-        yield return null;
-        PinWorldEntryFlow.LogElapsed("Map first rendered frames", started);
-        yield return PinWorldFader.FadeOut(0.9f);
-        busy = false;
-        PinWorldEntryFlow.LogElapsed("Map visible/interactable", started);
     }
 
-    private void Update()
+    private static string LevelLabel(GameLevelInfo level)
     {
-        if (stage == Stage.Map && selected) buttonT = Mathf.Min(1f, buttonT + PinWorldFader.Step(0.35f));
-    }
-
-    private Rect ToScreen(Rect r) { return new Rect(r.x * Screen.width, r.y * Screen.height, r.width * Screen.width, r.height * Screen.height); }
-
-    private Rect ButtonRect(float scale)
-    {
-        float s = Screen.height * 0.075f * scale;
-        return new Rect(ButtonPos.x * Screen.width - s * 0.5f, ButtonPos.y * Screen.height - s * 0.5f, s, s);
+        if (PinWorldEntryFlow.IsRoom(level)) return "回忆";
+        var label = level.name;
+        int separator = label.IndexOf('_');
+        return separator >= 0 ? label.Substring(separator + 1).Replace('_', ' ') : label;
     }
 
     private void OnGUI()
     {
         if (stage == Stage.None) return;
         GUI.depth = -500;
-        float W = Screen.width, H = Screen.height;
-        var e = Event.current;
-        if (stage == Stage.Map) DrawMap(W, H, e);
-        else DrawCard(W, H);
+        if (stage == Stage.Map) DrawMap(Screen.width, Screen.height, Event.current);
+        else DrawCard(Screen.width, Screen.height);
     }
 
-    private static void DrawSprite(Rect r, Sprite s, Material m = null)
+    private static void DrawSprite(Rect rect, Sprite sprite, Material material = null)
     {
-        if (s == null) return;
-        var tr = s.textureRect;
-        var tex = s.texture;
-        var uv = new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height);
-        if (m != null && e_repaint) Graphics.DrawTexture(r, tex, uv, 0, 0, 0, 0, m);
-        else GUI.DrawTextureWithTexCoords(r, tex, uv);
+        if (sprite == null || Event.current.type != EventType.Repaint) return;
+        // Sprite.rect also works for tightly packed sprites, whose textureRect getter throws.
+        var source = sprite.packed && sprite.packingMode == SpritePackingMode.Tight ? sprite.rect : sprite.textureRect;
+        var texture = sprite.texture;
+        var uv = new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height);
+        if (material != null) Graphics.DrawTexture(rect, texture, uv, 0, 0, 0, 0, material);
+        else GUI.DrawTextureWithTexCoords(rect, texture, uv);
     }
 
-    private static bool e_repaint { get { return Event.current.type == EventType.Repaint; } }
-
-    private void DrawMap(float W, float H, Event e)
+    private void DrawMap(float width, float height, Event e)
     {
-        GUI.color = new Color(1f, 1f, 1f, mapAlpha);
-        // Map image: cover the screen width with 2% zoom, centred (fitted to the original framing).
-        float iw = W * 1.02f, ih = iw * 9f / 16f;
-        if (ih < H * 1.02f) { ih = H * 1.02f; iw = ih * 16f / 9f; }
-        var mapRect = new Rect((W - iw) * 0.5f, (H - ih) * 0.5f, iw, ih);
-        if (mapSprite != null)
-        {
-            if (mapMat != null) DrawSprite(mapRect, mapSprite, mapMat);
-            else DrawSprite(mapRect, mapSprite);
-        }
-        // Clouds frame (slow parallax drift like MapParallax).
-        if (cloudSprite != null)
-        {
-            float t = Time.unscaledTime - stageStart;
-            var drift = new Vector2(Mathf.Sin(t * 0.15f) * W * 0.004f, Mathf.Sin(t * 0.11f) * H * 0.004f);
-            GUI.color = new Color(CloudTint.r, CloudTint.g, CloudTint.b, mapAlpha);
-            DrawSprite(new Rect(-W * 0.17f + drift.x, -H * 0.2f + drift.y, W * 1.34f, H * 1.4f), cloudSprite);
-        }
+        float imageWidth = Mathf.Max(width, height * 16f / 9f) * 1.02f;
+        float imageHeight = imageWidth * 9f / 16f;
+        var imageRect = new Rect((width - imageWidth) * 0.5f, (height - imageHeight) * 0.5f, imageWidth, imageHeight);
+        DrawSprite(imageRect, mapSprite, mapMat);
+        float t = Time.unscaledTime - stageStart;
+        var drift = new Vector2(Mathf.Sin(t * 0.15f) * width * 0.004f, Mathf.Sin(t * 0.11f) * height * 0.004f);
+        DrawSprite(new Rect(-width * 0.17f + drift.x, -height * 0.2f + drift.y, width * 1.34f, height * 1.4f), cloudSprite);
 
-        var house = ToScreen(HouseRect);
-        bool overHouse = !busy && house.Contains(e.mousePosition);
-        if (!selected && overHouse && hoverGlow != null)
+        float size = Mathf.Min(height * 0.067f, width * 0.065f);
+        bool canClick = !PinWorldEntryFlow.IsLoading;
+        var label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(10, Mathf.RoundToInt(size * 0.38f)) };
+        label.normal.textColor = Cream;
+        Pin hovered = null;
+        Pin room = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var pin in pins)
         {
-            GUI.color = new Color(1f, 1f, 1f, 0.55f * mapAlpha);
-            float g = H * 0.09f;
-            DrawSprite(new Rect(ButtonPos.x * W - g * 0.5f, ButtonPos.y * H - g * 0.5f, g, g), hoverGlow);
-        }
-        if (selected)
-        {
-            float pop = buttonT < 0.7f ? Mathf.Lerp(0f, 1.15f, buttonT / 0.7f) : Mathf.Lerp(1.15f, 1f, (buttonT - 0.7f) / 0.3f);
-            var br = ButtonRect(pop);
-            hoverButton = !busy && ButtonRect(1f).Contains(e.mousePosition);
-            if (hoverGlow != null)
+            if (pin.room) room = pin;
+            var center = new Vector2(
+                Mathf.Clamp(imageRect.x + imageWidth * pin.position.x, size, width - size),
+                Mathf.Clamp(imageRect.y + imageHeight * pin.position.y, size, height - size));
+            bool isSelected = selected == pin;
+            var rect = Centered(center, size);
+            bool over = canClick && rect.Contains(e.mousePosition);
+            float distance = (center - e.mousePosition).sqrMagnitude;
+            if (over && pin.unlocked && distance < nearest) { hovered = pin; nearest = distance; }
+            if (!pin.unlocked)
             {
-                GUI.color = new Color(1f, 1f, 1f, 0.8f * mapAlpha);
-                var gr = new Rect(br.center.x - br.width * 0.75f, br.center.y - br.height * 0.75f, br.width * 1.5f, br.height * 1.5f);
-                DrawSprite(gr, hoverGlow);
+                GUI.color = new Color(0.32f, 0.23f, 0.16f, 0.75f);
+                GUI.Label(rect, "•", label);
+                continue;
             }
-            GUI.color = new Color(1f, 1f, 1f, mapAlpha);
-            DrawSprite(br, hoverButton && playUp != null ? playUp : playBack);
-            var label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.026f) };
-            label.normal.textColor = new Color(1f, 1f, 1f, buttonT * mapAlpha);
-            var shadow = new GUIStyle(label);
-            shadow.normal.textColor = new Color(0.35f, 0.25f, 0.2f, 0.45f * buttonT * mapAlpha);
-            var lr = new Rect(ButtonPos.x * W - W * 0.1f, ButtonPos.y * H - H * 0.095f, W * 0.2f, H * 0.05f);
-            GUI.Label(new Rect(lr.x + 1, lr.y + 2, lr.width, lr.height), LevelName, shadow);
-            GUI.Label(lr, LevelName, label);
-        }
-        if (secondUnlocked)
-        {
-            float pulse = 1f + 0.05f * Mathf.Sin((Time.unscaledTime - stageStart) * 3f);
-            float size = H * 0.062f * pulse;
-            var fr = new Rect(FoxButtonPos.x * W - size * 0.5f, FoxButtonPos.y * H - size * 0.5f, size, size);
-            bool overFox = !busy && fr.Contains(e.mousePosition);
-            if (foxGlow != null)
+            GUI.color = Color.white;
+            if (!pin.room || isSelected || over)
             {
-                GUI.color = new Color(1f, 0.92f, 0.52f, mapAlpha * (overFox || foxSelected ? 1f : 0.7f));
-                DrawSprite(new Rect(fr.x - size * 0.4f, fr.y - size * 0.4f, size * 1.8f, size * 1.8f), foxGlow);
+                if (over || isSelected) DrawSprite(Centered(center, size * 1.5f), pin.glow);
+                float pop = isSelected ? Mathf.SmoothStep(0.8f, 1f, (Time.unscaledTime - selectedAt) / 0.25f) : 1f;
+                var face = over && pin.hover != null ? pin.hover : pin.back;
+                if (face != null) DrawSprite(Centered(center, size * pop), face);
+                if (pin.icon != null) DrawSprite(Centered(center, size * 0.76f * pop), pin.icon);
+                else if (face == null) GUI.Box(rect, "▶");
             }
-            GUI.color = new Color(1f, 1f, 1f, mapAlpha);
-            DrawSprite(fr, overFox && foxUp != null ? foxUp : foxBack);
-            DrawSprite(new Rect(fr.x + size * 0.12f, fr.y + size * 0.12f, size * 0.76f, size * 0.76f), foxIcon);
-            if (foxSelected)
+            if (isSelected)
             {
-                var label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.026f) };
-                label.normal.textColor = Cream;
-                GUI.Label(new Rect(fr.center.x - W * 0.1f, fr.y - H * 0.055f, W * 0.2f, H * 0.05f), "弗希", label);
-            }
-            if (overFox && e.type == EventType.MouseUp && e.button == 0)
-            {
-                e.Use();
-                if (foxSelected) { busy = true; StartCoroutine(PlayFoxRoutine()); }
-                else { foxSelected = true; selected = false; }
+                var textRect = new Rect(center.x - size * 1.9f, center.y - size, size * 3.8f, size * 0.46f);
+                GUI.Box(textRect, GUIContent.none);
+                GUI.Label(textRect, pin.label, label);
             }
         }
         GUI.color = Color.white;
 
-        if (busy || e.type != EventType.MouseUp || e.button != 0) return;
-        if (selected && hoverButton) { e.Use(); Play(); }
-        else if (overHouse) { e.Use(); Select(); }
-        else if (selected) { selected = false; buttonT = 0f; }
+        bool wasEnabled = GUI.enabled;
+        GUI.enabled = wasEnabled && canClick;
+        float buttonHeight = Mathf.Max(25, height * 0.045f);
+        float buttonWidth = Mathf.Clamp(width * 0.14f, 82f, 180f);
+        if (GUI.Button(new Rect(12f, height - buttonHeight - 12f, buttonWidth, buttonHeight), "返回大厅")) PinWorldEntryFlow.OpenMenu();
+        if (selected != null && selected.level == PinWorldEntryFlow.LakeDay && lakeNight != null)
+        {
+            GUI.enabled = wasEnabled && canClick && PinWorldEntryFlow.IsLevelUnlocked(lakeNight);
+            if (GUI.Button(new Rect(width - buttonWidth - 12f, height - buttonHeight - 12f, buttonWidth, buttonHeight), "湖畔 · 夜"))
+                PinWorldEntryFlow.EnterLevel(lakeNight, this);
+        }
+        if (selected != null && selected.level == PinWorldEntryFlow.Ending && starsUnlocked)
+        {
+            GUI.enabled = wasEnabled && canClick;
+            if (GUI.Button(new Rect(width - buttonWidth - 12f, height - buttonHeight - 12f, buttonWidth, buttonHeight), "星空"))
+                PinWorldEntryFlow.EnterEndingStars();
+        }
+        GUI.enabled = wasEnabled;
+
+        if (!canClick) return;
+        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { e.Use(); PinWorldEntryFlow.OpenMenu(); return; }
+        if (e.type != EventType.MouseUp || e.button != 0) return;
+        if (hovered != null)
+        {
+            e.Use();
+            if (selected == hovered) PinWorldEntryFlow.EnterLevel(hovered.level, this);
+            else Select(hovered);
+        }
+        else if (room != null && room.unlocked && new Rect(HouseRect.x * width, HouseRect.y * height, HouseRect.width * width, HouseRect.height * height).Contains(e.mousePosition))
+        {
+            e.Use();
+            Select(room);
+        }
+        else selected = null;
     }
 
-    private IEnumerator PlayFoxRoutine()
+    private static Rect Centered(Vector2 center, float size) { return new Rect(center.x - size * 0.5f, center.y - size * 0.5f, size, size); }
+
+    private void Select(Pin pin)
     {
-        PinWorldEntryFlow.Preload(PinWorldEntryFlow.SecondLevelPath);
-        yield return PinWorldFader.To(Cream, 1f, 0.6f);
-        stage = Stage.None;
-        if (blankCam != null) blankCam.gameObject.SetActive(false);
-        PinWorldEntryFlow.EnterSecondLevel();
-        busy = false;
+        if (selected == pin) return;
+        selected = pin;
+        selectedAt = Time.unscaledTime;
     }
 
-    private void Select()
+    internal IEnumerator ShowChapter(GameLevelInfo level, string levelPath)
     {
-        foxSelected = false;
-        if (selected) return;
-        selected = true;
-        buttonT = 0f;
-        Debug.Log("[PinWorld Map] Level1_Room selected.");
-    }
-
-    private void Play()
-    {
-        if (busy) return;
-        busy = true;
-        StartCoroutine(PlayRoutine());
-    }
-
-    // Map -> pink chapter card ("a MEMORY") -> first level.
-    private IEnumerator PlayRoutine()
-    {
-        Debug.Log("[PinWorld Map] Play Level1_Room.");
-        PinWorldEntryFlow.Preload(ChapterScene);
-        yield return PinWorldFader.To(Pink, 1f, 0.7f);
-        stage = Stage.None;
-        yield return PinWorldEntryFlow.LoadSingle(ChapterScene);
-        var scene = SceneManager.GetSceneByPath(ChapterScene);
-        title = SpriteOf(scene.GetRootGameObjects(), "TransitionWithChapter/TitleContainer/TitleImage");
-        SilenceScene(scene);
-        blankCam.backgroundColor = Pink;
-        // Hand the pink cover from the fader to the card in the same frame; both are IMGUI quads of the same
-        // colour, so there is no visible step (the camera clear colour goes through a different colour path).
+        string chapterPath = PinWorldEntryFlow.ScenePath(level.m_transitionScene);
+        cardColor = level.m_transitionColor;
+        cardLabel = LevelLabel(level);
+        cardSubtitle = PinWorldEntryFlow.IsRoom(level) ? ChapterSubtitle : null;
+        PinWorldEntryFlow.Preload(chapterPath);
+        yield return PinWorldFader.To(cardColor, 1f, 0.7f);
+        Hide();
+        yield return PinWorldEntryFlow.LoadSingle(chapterPath);
+        var scene = SceneManager.GetSceneByPath(chapterPath);
+        title = SceneSprite(scene.GetRootGameObjects(), "TransitionWithChapter/TitleContainer/TitleImage");
+        SilenceScene(scene, cardColor);
         stage = Stage.Card;
         cardBgAlpha = 1f;
         cardAlpha = 0f;
-        PinWorldFader.Set(Pink, 0f);
-        PinWorldEntryFlow.Preload(PinWorldEntryFlow.FirstLevelPath());
+        PinWorldFader.Set(cardColor, 0f);
+        PinWorldEntryFlow.Preload(levelPath);
         for (float t = 0; t < 1f; t += PinWorldFader.Step(0.9f)) { cardAlpha = Mathf.SmoothStep(0f, 1f, t); yield return null; }
         cardAlpha = 1f;
         yield return new WaitForSecondsRealtime(1.6f);
-        // Level was loading behind the card; activate it, then the card dissolves while the room camera flies in.
-        PinWorldEntryFlow.EnterFirstLevel(this);
     }
 
-    // Called by the entry flow once Level1 + HUD are loaded and the playable is attached.
-    public IEnumerator DissolveCard(float seconds)
+    internal IEnumerator DissolveCard(float seconds)
     {
         if (blankCam != null) blankCam.gameObject.SetActive(false);
         for (float t = 0; t < 1f; t += PinWorldFader.Step(seconds)) { cardAlpha = cardBgAlpha = 1f - Mathf.SmoothStep(0f, 1f, t); yield return null; }
         cardAlpha = cardBgAlpha = 0f;
-        stage = Stage.None;
-        busy = false;
+        Hide();
     }
 
-    private void DrawCard(float W, float H)
+    private void DrawCard(float width, float height)
     {
-        GUI.color = new Color(Pink.r, Pink.g, Pink.b, cardBgAlpha);
-        GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+        GUI.color = new Color(cardColor.r, cardColor.g, cardColor.b, cardBgAlpha);
+        GUI.DrawTexture(new Rect(0, 0, width, height), Texture2D.whiteTexture);
         GUI.color = new Color(1f, 1f, 1f, cardAlpha);
         if (title != null)
         {
-            float tw = W * 0.53f, th = tw * title.rect.height / title.rect.width;
-            DrawSprite(new Rect((W - tw) * 0.5f, H * 0.41f - th * 0.5f, tw, th), title);
+            float titleWidth = width * 0.53f;
+            float titleHeight = titleWidth * title.rect.height / title.rect.width;
+            DrawSprite(new Rect((width - titleWidth) * 0.5f, height * 0.41f - titleHeight * 0.5f, titleWidth, titleHeight), title);
         }
-        var sub = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.024f) };
-        sub.normal.textColor = new Color(1f, 0.94f, 0.80f, cardAlpha);
-        GUI.Label(new Rect(0, H * 0.62f, W, H * 0.05f), ChapterSubtitle, sub);
-        var lab = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.03f) };
-        lab.normal.textColor = new Color(0.70f, 0.58f, 0.56f, cardAlpha);
-        GUI.Label(new Rect(0, H * 0.94f, W, H * 0.05f), ChapterLabel, lab);
+        var label = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(height * 0.03f) };
+        label.normal.textColor = Cream;
+        if (cardSubtitle != null) GUI.Label(new Rect(0, height * 0.62f, width, height * 0.05f), cardSubtitle, label);
+        GUI.Label(new Rect(0, title != null ? height * 0.94f : height * 0.39f, width, height * 0.05f), cardLabel, label);
         GUI.color = Color.white;
     }
 
-    public static string SimulatePlaySecond()
+    // Used by the migration smoke test to go through the same selection and load checks as the map buttons.
+    public static string SimulatePlayAt(int index)
     {
         if (instance == null || instance.stage != Stage.Map) return "no map";
-        if (!instance.secondUnlocked) return "locked";
-        if (instance.busy) return "busy";
-        instance.busy = true;
-        instance.StartCoroutine(instance.PlayFoxRoutine());
-        return "play Level2_Foxy";
+        if (PinWorldEntryFlow.IsLoading) return "busy";
+        if (index < 0 || index >= instance.pins.Count) return "no level";
+        var pin = instance.pins[index];
+        if (!pin.unlocked) return "locked";
+        instance.Select(pin);
+        return PinWorldEntryFlow.EnterLevel(pin.level, instance) ? "play " + pin.level.name : "busy";
     }
-    public static string SimulateSelect() { if (instance == null || instance.stage != Stage.Map) return "no map"; instance.Select(); return "selected"; }
-    public static string SimulatePlay() { if (instance == null || instance.stage != Stage.Map) return "no map"; instance.selected = true; instance.Play(); return "play"; }
-    public static string State() { return instance == null ? "none" : instance.stage + " selected=" + instance.selected + " busy=" + instance.busy + " card=" + instance.cardAlpha.ToString("F2"); }
+
+#if UNITY_EDITOR
+    public static string SimulatePlayScene(string sceneName)
+    {
+        if (instance == null || instance.stage != Stage.Map) return "no map";
+        for (int i = 0; i < instance.pins.Count; i++)
+        {
+            var pin = instance.pins[i];
+            if (MatchesScene(pin.level, sceneName)) return SimulatePlayAt(i);
+        }
+        if (sceneName == "Level13_LastScene_Stars")
+        {
+            if (!instance.starsUnlocked) return "stars locked";
+            var ending = instance.pins.Find(pin => pin.level == PinWorldEntryFlow.Ending);
+            if (ending == null) return "no ending pin";
+            instance.Select(ending);
+            return PinWorldEntryFlow.EnterEndingStars() ? "play " + sceneName : "busy";
+        }
+        if (MatchesScene(instance.lakeNight, sceneName))
+        {
+            var day = instance.pins.Find(pin => pin.level == PinWorldEntryFlow.LakeDay);
+            if (day == null || !day.unlocked) return "day pin locked";
+            instance.Select(day);
+            return PinWorldEntryFlow.EnterLevel(instance.lakeNight, instance) ? "play " + sceneName : "night locked";
+        }
+        return "no level";
+    }
+
+    private static bool MatchesScene(GameLevelInfo level, string sceneName) =>
+        PinWorldEntryFlow.TryLevelPath(level, out var path) && System.IO.Path.GetFileNameWithoutExtension(path) == sceneName;
+#endif
+
+    public static string SimulatePlaySecond() { return SimulatePlayAt(1); }
+    public static string SimulatePlay() { return SimulatePlayAt(0); }
+    public static string SimulateSelect()
+    {
+        if (instance == null || instance.stage != Stage.Map || instance.pins.Count == 0) return "no map";
+        instance.Select(instance.pins[0]);
+        return "selected";
+    }
+    public static string State() { return instance == null ? "none" : instance.stage + " selected=" + (instance.selected != null) + " busy=" + PinWorldEntryFlow.IsLoading + " card=" + instance.cardAlpha.ToString("F2"); }
 }

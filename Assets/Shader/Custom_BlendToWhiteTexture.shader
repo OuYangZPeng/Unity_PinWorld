@@ -1,6 +1,9 @@
 Shader "Custom/BlendToWhiteTexture" {
 	Properties {
-		_WorkflowMode ("WorkflowMode", Float) = 1
+		_ColorTex ("Colored Albedo", 2D) = "white" {}
+		_ColorTint ("Colored Tint", Color) = (1,1,1,1)
+		_GrayTex ("Locked Albedo", 2D) = "white" {}
+		_GrayTint ("Locked Tint", Color) = (1,1,1,1)
 		_BlendFactor ("Blend Factor", Range(0, 1)) = 0
 		_BaseMap ("Albedo", 2D) = "white" {}
 		_BaseColor ("Color", Vector) = (1,1,1,1)
@@ -54,54 +57,50 @@ Shader "Custom/BlendToWhiteTexture" {
 	SubShader{
 		Tags { "RenderType"="Opaque" }
 		LOD 200
-
 		Pass
 		{
-			HLSLPROGRAM
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
+			#pragma multi_compile_local __ _EMISSION
+			#include "UnityCG.cginc"
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-			float4 _MainTex_ST;
+			sampler2D _ColorTex, _GrayTex, _EmissionMap;
+			float4 _ColorTex_ST, _GrayTex_ST, _ColorTint, _GrayTint, _EmissionColor;
+			float _BlendFactor;
 
-			struct Vertex_Stage_Input
+			struct Varyings
 			{
-				float4 pos : POSITION;
+				float4 position : SV_POSITION;
 				float2 uv : TEXCOORD0;
+				float3 normal : TEXCOORD1;
 			};
 
-			struct Vertex_Stage_Output
+			Varyings vert(appdata_base input)
 			{
-				float2 uv : TEXCOORD0;
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				Varyings output;
+				output.position = UnityObjectToClipPos(input.vertex);
+				output.uv = input.texcoord.xy;
+				output.normal = UnityObjectToWorldNormal(input.normal);
 				return output;
 			}
 
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-			float4 _Color;
-
-			struct Fragment_Stage_Input
+			float4 frag(Varyings input) : SV_Target
 			{
-				float2 uv : TEXCOORD0;
-			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy) * _Color;
+				float2 colorUV = TRANSFORM_TEX(input.uv, _ColorTex);
+				float4 colored = tex2D(_ColorTex, colorUV) * _ColorTint;
+				float4 gray = tex2D(_GrayTex, TRANSFORM_TEX(input.uv, _GrayTex)) * _GrayTint;
+				float4 surface = lerp(gray, colored, _BlendFactor);
+				float light = saturate(dot(normalize(input.normal), normalize(float3(0.3, 0.8, 0.5))));
+				surface.rgb *= 0.65 + 0.45 * light;
+				#if defined(_EMISSION)
+				surface.rgb += tex2D(_EmissionMap, colorUV).rgb * _EmissionColor.rgb * _BlendFactor;
+				#endif
+				return surface;
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
-	Fallback "Hidden/Universal Render Pipeline/FallbackError"
+	Fallback Off
 	//CustomEditor "UnityEditor.Rendering.Universal.ShaderGUI.LitShader"
 }

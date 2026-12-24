@@ -43,43 +43,65 @@ Shader "PinWorld/Skybox/Procedural Star Trails" {
 		_PulseAmount ("Brightness Pulse Amount", Range(0, 1)) = 0.055
 		_PulseSpeed ("Brightness Pulse Speed", Range(0, 4)) = 0.16
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+	SubShader {
+		Tags { "Queue" = "Background" "RenderType" = "Background" "PreviewType" = "Skybox" }
+		Cull Off ZWrite Off
+		Pass {
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
+			#pragma target 3.0
+			#include "UnityCG.cginc"
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
+			float _SkyBrightness, _StarBrightness, _ArcLengthScale, _Exposure;
+			float _Seed, _TrailDensity, _MinimumArcLength, _MaximumArcLength, _WidthBias;
+			float _ThinWidthPixels, _ThickWidthPixels, _SegmentsPerRing, _BrightnessBias;
+			float _FaintBrightness, _BrightBrightness, _Rotation, _RotationSpeed, _ArcFlowSpeed;
+			float _HorizonHeight, _HorizonSoftness, _GradientPower, _GroundFade;
+			float4 _ZenithColor, _HorizonColor, _GroundColor, _PoleDirection;
+			float4 _BlueColor, _CyanColor, _VioletColor, _WarmColor;
 
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
+			struct Varyings { float4 position : SV_POSITION; float3 direction : TEXCOORD0; };
 
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+			Varyings vert(float4 vertex : POSITION) {
+				Varyings output;
+				output.position = UnityObjectToClipPos(vertex);
+				output.direction = vertex.xyz;
 				return output;
 			}
 
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+			float hash(float2 cell) {
+				return frac(sin(dot(cell, float2(127.1, 311.7)) + _Seed) * 43758.5453);
 			}
 
-			ENDHLSL
+			float4 frag(Varyings input) : SV_Target {
+				float3 ray = normalize(input.direction);
+				float height = ray.y - _HorizonHeight;
+				float gradient = pow(saturate(height), _GradientPower);
+				float3 sky = lerp(_HorizonColor.rgb, _ZenithColor.rgb, gradient);
+				sky = lerp(_GroundColor.rgb, sky, smoothstep(-_GroundFade, _HorizonSoftness, height));
+
+				float3 pole = normalize(_PoleDirection.xyz);
+				float3 axis = normalize(cross(abs(pole.y) > 0.99 ? float3(1, 0, 0) : float3(0, 1, 0), pole));
+				float angle = atan2(dot(ray, cross(pole, axis)), dot(ray, axis)) / (2.0 * UNITY_PI);
+				float rings = max(8.0, round(_TrailDensity / max(1.0, _SegmentsPerRing)));
+				float segments = max(1.0, round(_SegmentsPerRing));
+				float radial = acos(clamp(dot(ray, pole), -1.0, 1.0)) / UNITY_PI;
+				float ring = min(floor(radial * rings), rings - 1.0);
+				float along = frac(angle + (_Rotation + _RotationSpeed * _Time.y) / 360.0 + _ArcFlowSpeed * _Time.y + hash(float2(ring, 0))) * segments;
+				float2 cell = float2(ring, floor(along));
+				float across = abs(frac(radial * rings) - lerp(0.2, 0.8, hash(cell + 3.0)));
+				float pixel = max(fwidth(radial) * rings, 0.001);
+				float width = min(0.12, pixel * lerp(_ThinWidthPixels, _ThickWidthPixels, pow(hash(cell + 7.0), _WidthBias)));
+				float stripe = 1.0 - smoothstep(width, width + pixel, across);
+				float arc = max(fwidth(angle) * segments, lerp(_MinimumArcLength, _MaximumArcLength, hash(cell + 2.0)) * _ArcLengthScale);
+				float trail = stripe * (1.0 - smoothstep(arc, arc + 0.025, abs(frac(along) - 0.5)));
+				float intensity = lerp(_FaintBrightness, _BrightBrightness, pow(hash(cell + 4.0), _BrightnessBias));
+				float tint = hash(cell + 5.0);
+				float3 star = tint < 0.5 ? lerp(_BlueColor.rgb, _CyanColor.rgb, tint * 2.0) : lerp(_VioletColor.rgb, _WarmColor.rgb, tint * 2.0 - 1.0);
+				return float4((sky * _SkyBrightness + star * trail * intensity * _StarBrightness * smoothstep(-0.12, 0.08, height)) * _Exposure, 1.0);
+			}
+			ENDCG
 		}
 	}
 }

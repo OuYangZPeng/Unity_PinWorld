@@ -324,11 +324,11 @@ namespace Gameplay.Scenes.Chest
 			}
 		}
 
-		private static readonly int SKY_BRIGHTNESS;
+		private static readonly int SKY_BRIGHTNESS = Shader.PropertyToID("_SkyBrightness");
 
-		private static readonly int ARC_LENGTH_SCALE;
+		private static readonly int ARC_LENGTH_SCALE = Shader.PropertyToID("_ArcLengthScale");
 
-		private static readonly int STAR_BRIGHTNESS;
+		private static readonly int STAR_BRIGHTNESS = Shader.PropertyToID("_StarBrightness");
 
 		[SerializeField]
 		private float _musicEndTailDuration;
@@ -477,8 +477,127 @@ namespace Gameplay.Scenes.Chest
 			return null;
 		}
 
+		internal bool FinaleReady => _repliquesList != null && _repliquesList.m_repliques != null &&
+			_repliquesList.m_repliques.Exists(line => line != null && line.m_enabled && !string.IsNullOrWhiteSpace(line.m_textEn)) &&
+			_upFocusCamera != null && _thanksCanvas != null && _thanksCanvasGroup != null &&
+			_skyboxMaterial != null && _skyboxMaterial.shader.isSupported && _skyboxMaterial.HasProperty("_ArcLengthScale");
+
+		internal string CurrentSubtitle { get; private set; }
+		public int PresentedLines { get; private set; }
+		public bool CameraRaised { get; private set; }
+		public bool ThanksVisible => _thanksCanvas != null && _thanksCanvas.isActiveAndEnabled &&
+			_thanksCanvasGroup != null && _thanksCanvasGroup.alpha >= 0.99f;
+
+		private Material runtimeSky;
+		private Material previousSky;
+		private Coroutine skyTransition;
+
+		internal IEnumerator PlayFinale(Camera camera, Action finished)
+		{
+			if (!FinaleReady || camera == null || runtimeSky != null) yield break;
+			while (PinWorldEntryFlow.IsLoading) yield return null;
+			previousSky = RenderSettings.skybox;
+			runtimeSky = new Material(_skyboxMaterial);
+			RenderSettings.skybox = runtimeSky;
+			if (_initialTransition != null) StartSkyTransition(_initialTransition);
+			yield return new WaitForSecondsRealtime(_delayBeforeStartRepliques);
+
+			bool chinese = Application.systemLanguage == SystemLanguage.Chinese ||
+				Application.systemLanguage == SystemLanguage.ChineseSimplified || Application.systemLanguage == SystemLanguage.ChineseTraditional;
+			var lines = _repliquesList.m_repliques.FindAll(line => line != null && line.m_enabled);
+			lines.Sort((a, b) => a.m_position.CompareTo(b.m_position));
+			foreach (var line in lines)
+			{
+				CurrentSubtitle = chinese && !string.IsNullOrWhiteSpace(line.m_textZh) ? line.m_textZh : line.m_textEn;
+				if (string.IsNullOrWhiteSpace(CurrentSubtitle)) continue;
+				PresentedLines++;
+				UnityEngine.Debug.Log("[PinWorld Stars] Subtitle " + line.m_id);
+				var transition = Array.Find(_transitions ?? Array.Empty<MaterialTransitionInfo>(),
+					item => item != null && item.m_repliqueReference.m_guid == line.m_guid);
+				if (transition != null) StartSkyTransition(transition);
+				// No native voice bank in this migration. Leave enough reading time and let each authored sky cue finish.
+				float readingTime = Mathf.Clamp(CurrentSubtitle.Length / (chinese ? 5f : 17f), 4f, 32f);
+				float duration = Mathf.Max(readingTime, transition != null ? transition.m_transitionDuration : 0f);
+				double start = Time.realtimeSinceStartupAsDouble;
+				if (!CameraRaised && transition != null && transition.m_arcLengthScale >= 1f)
+				{
+					yield return new WaitForSecondsRealtime(Mathf.Max(0f, _delayBeforeCameraUpMin));
+					yield return RaiseCamera(camera);
+				}
+				while (Time.realtimeSinceStartupAsDouble - start < duration) yield return null;
+			}
+			CurrentSubtitle = null;
+			if (!CameraRaised) yield return RaiseCamera(camera);
+			if (_usePostTransition && _postTransition != null) StartSkyTransition(_postTransition);
+			yield return new WaitForSecondsRealtime(Mathf.Min(_delayBeforeShowThanksMin, _delayBeforeShowThanksMax));
+			_thanksCanvasGroup.alpha = 0f;
+			_thanksCanvas.gameObject.SetActive(true);
+			for (float t = 0f; t < 1f; t += PinWorldFader.Step(_showThanksDuration))
+			{
+				_thanksCanvasGroup.alpha = Evaluate(_showThanksCurve, t);
+				yield return null;
+			}
+			_thanksCanvasGroup.alpha = 1f;
+			if (ThanksVisible) finished?.Invoke();
+		}
+
+		private IEnumerator RaiseCamera(Camera camera)
+		{
+			var from = camera.transform.position;
+			var rotation = camera.transform.rotation;
+			var to = from;
+			to.y = Mathf.Max(_minCamY, from.y + _camYOffset);
+			var focus = _upFocusCamera.transform.TransformPoint(_upFocusCamera.m_pointOffset);
+			var forward = Vector3.ProjectOnPlane(focus - from, Vector3.up).normalized;
+			if (forward.sqrMagnitude < 0.01f) forward = _upFocusCamera.transform.forward;
+			var target = Quaternion.LookRotation(forward * _camLookOffsetXZ + Vector3.up * _camLookOffsetY);
+			float duration = _cameraTransitionCurve != null && _cameraTransitionCurve.length > 0
+				? _cameraTransitionCurve.keys[_cameraTransitionCurve.length - 1].time : 3f;
+			for (float t = 0f; t < 1f; t += PinWorldFader.Step(duration))
+			{
+				float blend = _cameraTransitionCurve != null && _cameraTransitionCurve.length > 0
+					? Mathf.Clamp01(_cameraTransitionCurve.Evaluate(t * duration)) : Mathf.SmoothStep(0f, 1f, t);
+				camera.transform.SetPositionAndRotation(Vector3.Lerp(from, to, blend), Quaternion.Slerp(rotation, target, blend));
+				yield return null;
+			}
+			camera.transform.SetPositionAndRotation(to, target);
+			CameraRaised = true;
+			UnityEngine.Debug.Log("[PinWorld Stars] Camera raised");
+		}
+
+		private void StartSkyTransition(MaterialTransitionInfo transition)
+		{
+			if (skyTransition != null) StopCoroutine(skyTransition);
+			skyTransition = StartCoroutine(BlendSky(transition));
+		}
+
+		private IEnumerator BlendSky(MaterialTransitionInfo transition)
+		{
+			var from = new Vector3(runtimeSky.GetFloat(SKY_BRIGHTNESS), runtimeSky.GetFloat(STAR_BRIGHTNESS), runtimeSky.GetFloat(ARC_LENGTH_SCALE));
+			var to = new Vector3(transition.m_skyBrightness, transition.m_starBrightness, transition.m_arcLengthScale);
+			for (float t = 0f; t < 1f; t += PinWorldFader.Step(transition.m_transitionDuration))
+			{
+				SetSky(Vector3.Lerp(from, to, Evaluate(transition.m_curve, t)));
+				yield return null;
+			}
+			SetSky(to);
+		}
+
+		private void SetSky(Vector3 values)
+		{
+			runtimeSky.SetFloat(SKY_BRIGHTNESS, values.x);
+			runtimeSky.SetFloat(STAR_BRIGHTNESS, values.y);
+			runtimeSky.SetFloat(ARC_LENGTH_SCALE, values.z);
+		}
+
+		private static float Evaluate(AnimationCurve curve, float t) =>
+			curve != null && curve.length > 0 ? Mathf.Clamp01(curve.Evaluate(t)) : Mathf.SmoothStep(0f, 1f, t);
+
 		protected override void OnDestroy()
 		{
+			if (runtimeSky == null) return;
+			if (RenderSettings.skybox == runtimeSky) RenderSettings.skybox = previousSky;
+			Destroy(runtimeSky);
 		}
 
 		private void OnPauseStateChanged(PauseStateController.State prevState, PauseStateController.State newState)

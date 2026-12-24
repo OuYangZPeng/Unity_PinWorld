@@ -48,6 +48,7 @@ namespace UI.Settings
 
 		protected override void Awake()
 		{
+			if (gameObject.scene.name != "BrightnessAdjustScene") return;
 			EnsureEventSystem();
 			EnsureRuntimeContinueButton();
 			_applyButton.onClick.RemoveListener(OnApplyClick);

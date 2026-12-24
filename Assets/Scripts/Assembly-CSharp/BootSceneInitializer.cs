@@ -33,6 +33,6 @@ public class BootSceneInitializer : MonoBehaviour
 
 	private void LoadNextScene()
 	{
-		PinWorldEntryFlow.ShowTwoLevelMenu();
+		PinWorldEntryFlow.OpenMenu();
 	}
 }

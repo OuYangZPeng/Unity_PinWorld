@@ -50,53 +50,77 @@ namespace Gameplay.Objects
 		[SerializeField]
 		private List<ObjectPart> _ignoreObjects;
 
-		private readonly HashSet<ObjectPart> _parts;
+		private readonly HashSet<ObjectPart> _parts = new HashSet<ObjectPart>();
+		private readonly HashSet<ObjectPart> _completedParts = new HashSet<ObjectPart>();
+		private bool _complete;
 
-		private readonly HashSet<ObjectPart> _completedParts;
+		public IReadOnlyCollection<ObjectPart> m_parts => _parts;
+		public IReadOnlyCollection<ObjectPart> m_completedParts => _completedParts;
+		public bool m_allCompleted => _complete;
+		public int m_allCount => _parts.Count;
 
-		private static readonly HashSet<ObjectPart> OBJECT_PARTS_SET;
-
-		private int? _compoundLevel;
-
-		private ObjectPart _parentNestingObjectPart;
-
-		private NestingLevelManager _nestingLevelManager;
-
-		public IReadOnlyCollection<ObjectPart> m_parts => null;
-
-		public IReadOnlyCollection<ObjectPart> m_completedParts => null;
-
-		public bool m_allCompleted => false;
-
-		public int m_allCount => 0;
-
-		private void Awake()
+		internal bool InitializeBlendUnlock()
 		{
+			if (!isActiveAndEnabled || (!HasBlendTarget(_onAlreadyAssembledEvent) && !HasBlendTarget(_onAssembleEvent)))
+				return false;
+
+			_parts.Clear();
+			_completedParts.Clear();
+			if (_findInSelf) AddChildren(gameObject);
+			if (_objects != null)
+			{
+				foreach (var source in _objects)
+				{
+					if (source == null) continue;
+					if (_findChildrenInObjects) AddChildren(source);
+					else Add(source.GetComponent<ObjectPart>() ?? source.GetComponentInChildren<ObjectPart>(_includeInactiveObjects));
+				}
+			}
+			foreach (var part in _parts)
+				if (part.m_isPlaced) _completedParts.Add(part);
+			_complete = _parts.Count != 0 && _completedParts.Count == _parts.Count;
+			if (_complete) _onAlreadyAssembledEvent?.Invoke();
+			return _parts.Count != 0 && !_complete;
 		}
 
-		private bool CheckValid(ObjectPart part)
+		internal void NotifyBlendUnlockPlacement(ObjectPart part)
 		{
+			if (_complete || !isActiveAndEnabled || !_parts.Contains(part) || !_completedParts.Add(part)) return;
+			if (_completedParts.Count != _parts.Count) return;
+			_complete = true;
+			_onAssembleEvent?.Invoke();
+		}
+
+		private void AddChildren(GameObject source)
+		{
+			foreach (var part in source.GetComponentsInChildren<ObjectPart>(_includeInactiveObjects)) Add(part);
+		}
+
+		private void Add(ObjectPart part)
+		{
+			if (part == null || (_ignoreSelf && part.gameObject == gameObject) ||
+				(!_includeInactiveObjects && !part.gameObject.activeInHierarchy) ||
+				(_checkOnlyObjectsOnPanel && part.m_dontAutoAddToPanel) ||
+				(_ignoreObjects != null && _ignoreObjects.Contains(part))) return;
+			if (_searchOnlyInCurrentNesting && FindNesting(part.transform) != FindNesting(transform)) return;
+			_parts.Add(part);
+		}
+
+		private static NestingObject FindNesting(Transform item)
+		{
+			return item.parent == null ? null : item.parent.GetComponentInParent<NestingObject>(true);
+		}
+
+		internal static bool HasBlendTarget(UnityEvent callback)
+		{
+			if (callback == null) return false;
+			for (int i = 0; i < callback.GetPersistentEventCount(); i++)
+			{
+				var target = callback.GetPersistentTarget(i);
+				if (target is Utils.BlendToWhiteTextureUnlockAnimation || target is Utils.BlendToWhiteTextureAnimationGroup)
+					return true;
+			}
 			return false;
-		}
-
-		private static void GetObjectPartsInChildren(Transform t, HashSet<ObjectPart> resParts, bool includeInactive)
-		{
-		}
-
-		private void OnDestroy()
-		{
-		}
-
-		private void Subscribe()
-		{
-		}
-
-		private void Unscribe()
-		{
-		}
-
-		private void OnObjectPlace(ObjectPart objectPart, bool playWithSoundAndAnim)
-		{
 		}
 	}
 }

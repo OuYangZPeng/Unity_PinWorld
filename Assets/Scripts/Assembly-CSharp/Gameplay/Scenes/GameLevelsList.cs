@@ -38,6 +38,8 @@ namespace Gameplay.Scenes
 
 		public GameLevelInfo m_lastSceneLevelInfo;
 
+		public LevelInfo m_endingStarsLevelInfo;
+
 		public SceneField m_mapMenuScene;
 
 		public SceneField m_hudScene;

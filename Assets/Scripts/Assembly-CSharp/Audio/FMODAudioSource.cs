@@ -1,8 +1,4 @@
-#if PINWORLD_ENABLE_FMOD
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using FMOD.Studio;
-using FMODUnity;
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -10,154 +6,127 @@ namespace Audio
 {
 	public class FMODAudioSource : MonoBehaviour
 	{
+		[Serializable]
+		public struct EventGuid
+		{
+			public int Data1, Data2, Data3, Data4;
+		}
+
+		[Serializable]
+		public struct LegacyEventReference
+		{
+			public EventGuid Guid;
+		}
+
+		[Serializable]
+		public struct LegacyParameter
+		{
+			public string Name;
+			public float Value;
+		}
+
 		public BaseSoundSFX EventReferenceConfig;
-
 		[FormerlySerializedAs("m_eventReference")]
-		public EventReference EventReference;
-
+		public LegacyEventReference EventReference;
 		public EmitterGameEvent PlayEvent;
-
 		public EmitterGameEvent StopEvent;
-
-		[Range(0f, 1f)]
-		public float m_volume;
-
+		[Range(0f, 1f)] public float m_volume = 1f;
 		public bool AllowFadeout;
-
 		public bool TriggerOnce;
-
 		public bool Preload;
-
 		public bool NonRigidbodyVelocity;
-
-		public ParamRef[] Params;
-
+		public LegacyParameter[] Params;
 		public bool OverrideAttenuation;
+		public float OverrideMinDistance = 1f;
+		public float OverrideMaxDistance = 20f;
 
-		public float OverrideMinDistance;
+		// Event IDs stay serialized for migration. Playback uses an assigned native source and clip.
+		[SerializeField] private AudioSource _nativeSource;
+		[SerializeField, Min(0f)] private float _fadeSeconds = 0.15f;
+		private bool _hasTriggered;
+		private bool _fading;
+		private float _fadeRemaining;
 
-		public float OverrideMaxDistance;
+		public bool IsActive => IsPlaying();
 
-		public readonly Message<FMODAudioSource> m_onPlayInstance;
-
-		public readonly Message<FMODAudioSource> m_onStopInstance;
-
-		protected EventDescription eventDescription;
-
-		protected EventInstance instance;
-
-		private bool hasTriggered;
-
-		private bool isQuitting;
-
-		private bool isOneshot;
-
-		private readonly List<ParamRef> cachedParams;
-
-		private float _prevVolume;
-
-		private Transform _transform;
-
-		private static readonly List<FMODAudioSource> activeEmitters;
-
-		public EventDescription EventDescription => default;
-
-		public EventInstance EventInstance => default;
-
-		public bool IsActive { get; private set; }
-
-		private float MaxDistance => 0f;
-
-		public static void UpdateActiveEmitters()
+		private void Awake()
 		{
+			if (!_nativeSource) _nativeSource = GetComponent<AudioSource>();
+			ApplySettings();
 		}
 
-		private static void RegisterActiveEmitter(FMODAudioSource emitter)
-		{
-		}
-
-		private static void DeregisterActiveEmitter(FMODAudioSource emitter)
-		{
-		}
-
-		protected void Start()
-		{
-		}
-
-		private void OnApplicationQuit()
-		{
-		}
-
-		private void OnEnable()
-		{
-		}
+		private void Start() => HandleGameEvent(EmitterGameEvent.ObjectStart);
+		private void OnEnable() => HandleGameEvent(EmitterGameEvent.ObjectEnable);
+		private void OnDestroy() => HandleGameEvent(EmitterGameEvent.ObjectDestroy);
 
 		private void OnDisable()
 		{
+			HandleGameEvent(EmitterGameEvent.ObjectDisable);
+			// A disabled emitter cannot tick its fade.
+			if (_fading) StopImmediately();
 		}
 
-		protected void OnDestroy()
+		private void HandleGameEvent(EmitterGameEvent gameEvent)
 		{
-		}
-
-		protected void HandleGameEvent(EmitterGameEvent gameEvent)
-		{
-		}
-
-		private void Lookup()
-		{
-		}
-
-		private void UpdatePlayingStatus(bool force = false)
-		{
+			if (PlayEvent == gameEvent) Play();
+			if (StopEvent == gameEvent) Stop();
 		}
 
 		public void Play()
 		{
-		}
-
-		private void PlayInstance()
-		{
+			if (!_nativeSource || !_nativeSource.clip || !_nativeSource.isActiveAndEnabled || (TriggerOnce && _hasTriggered)) return;
+			_fading = false;
+			ApplySettings();
+			_nativeSource.Play();
+			_hasTriggered = true;
 		}
 
 		public void Stop()
 		{
+			if (!IsPlaying()) return;
+			if (AllowFadeout && _fadeSeconds > 0f && isActiveAndEnabled)
+			{
+				if (!_fading) _fadeRemaining = _fadeSeconds;
+				_fading = true;
+			}
+			else StopImmediately();
 		}
 
-		private void StopInstance()
-		{
-		}
-
-		public void SetParameter(string paramName, float value, bool ignoreseekspeed = false)
-		{
-		}
-
-		public void SetParameter(PARAMETER_ID id, float value, bool ignoreseekspeed = false)
-		{
-		}
-
-		public bool IsPlaying()
-		{
-			return false;
-		}
-
-		private void Update()
-		{
-		}
+		public bool IsPlaying() => _nativeSource && _nativeSource.isPlaying;
 
 		public void SetVolume(float value)
 		{
+			m_volume = Mathf.Clamp01(value);
+			ApplySettings();
 		}
 
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		private void UpdateVolume()
+		public LegacyEventReference GetEventReference() => EventReference;
+
+		private void Update()
 		{
+			if (!_nativeSource) return;
+			if (_fading)
+			{
+				_fadeRemaining -= Time.unscaledDeltaTime;
+				if (_fadeRemaining <= 0f || !_nativeSource.isPlaying) StopImmediately();
+			}
+			ApplySettings();
 		}
 
-		public EventReference GetEventReference()
+		private void ApplySettings()
 		{
-			return default;
+			if (!_nativeSource) return;
+			_nativeSource.volume = Mathf.Clamp01(m_volume) * (_fading ? Mathf.Clamp01(_fadeRemaining / _fadeSeconds) : 1f);
+			if (!OverrideAttenuation) return;
+			_nativeSource.spatialBlend = 1f;
+			_nativeSource.minDistance = Mathf.Max(0f, OverrideMinDistance);
+			_nativeSource.maxDistance = Mathf.Max(_nativeSource.minDistance, OverrideMaxDistance);
+		}
+
+		private void StopImmediately()
+		{
+			_fading = false;
+			if (_nativeSource) _nativeSource.Stop();
 		}
 	}
 }
-#endif
