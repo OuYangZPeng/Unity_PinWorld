@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using Gameplay.Scenes;
-using UI.Map;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -37,6 +36,7 @@ public sealed class PinWorldMapFlow : MonoBehaviour
     private Color cardColor;
     private string cardLabel, cardSubtitle;
     private float cardAlpha, cardBgAlpha, stageStart, selectedAt;
+    private double cardUntil;
 
     public static void PreloadMap() { PinWorldEntryFlow.Preload(PinWorldEntryFlow.MapPath()); }
     public static void Begin() { PinWorldEntryFlow.ReturnToMap(); }
@@ -77,13 +77,6 @@ public sealed class PinWorldMapFlow : MonoBehaviour
         return null;
     }
 
-    private static Sprite SpriteOf(Transform parent, string path)
-    {
-        var node = parent != null ? parent.Find(path) : null;
-        var image = node != null ? node.GetComponent<Image>() : null;
-        return image != null ? image.sprite : null;
-    }
-
     private static Sprite SceneSprite(GameObject[] roots, string path)
     {
         var node = Find(roots, path);
@@ -108,15 +101,9 @@ public sealed class PinWorldMapFlow : MonoBehaviour
     private void SetupMap(Scene scene)
     {
         Hide();
-        var roots = scene.GetRootGameObjects();
-        var buttons = Find(roots, "MainCamera/CanvasRoot/CanvasUI3d_MapView/LevelButtons");
-        var views = new Dictionary<GameLevelInfo, MapButtonView>();
-        if (buttons != null)
-            foreach (var view in buttons.GetComponentsInChildren<MapButtonView>(true))
-                if (view.m_gameLevelInfo != null && !views.ContainsKey(view.m_gameLevelInfo)) views.Add(view.m_gameLevelInfo, view);
-
-        mapSprite = SceneSprite(roots, "MainCamera/CanvasRoot/Mask/ColoredMap");
-        cloudSprite = SceneSprite(roots, "CloudsUI/CloudsParent/Clouds");
+        var layout = scene.GetRootGameObjects()[0].GetComponent<PinWorldMapLayout>();
+        mapSprite = layout.map;
+        cloudSprite = layout.clouds;
         lakeNight = null;
         var lakeDay = PinWorldEntryFlow.LakeDay;
         int index = 0;
@@ -127,9 +114,8 @@ public sealed class PinWorldMapFlow : MonoBehaviour
                 lakeNight = level;
                 continue;
             }
-            views.TryGetValue(level, out var view);
-            var rect = view != null ? view.transform as RectTransform : null;
-            var anchor = rect != null ? (rect.anchorMin + rect.anchorMax) * 0.5f : new Vector2(0.14f + 0.18f * (index % 5), 0.24f - 0.075f * (index / 5));
+            var marker = System.Array.Find(layout.markers, m => m.level == level);
+            var anchor = marker?.anchor ?? new Vector2(0.14f + 0.18f * (index % 5), 0.24f - 0.075f * (index / 5));
             bool room = PinWorldEntryFlow.IsRoom(level);
             pins.Add(new Pin
             {
@@ -138,21 +124,19 @@ public sealed class PinWorldMapFlow : MonoBehaviour
                 unlocked = PinWorldEntryFlow.IsLevelUnlocked(level),
                 position = room ? HousePin : new Vector2(anchor.x, 1f - anchor.y),
                 label = LevelLabel(level),
-                back = SpriteOf(rect, "Content/ToPlayBack"),
-                hover = SpriteOf(rect, "Content/ToPlayUp"),
-                glow = SpriteOf(rect, "Content/Hover/Graphic"),
-                icon = SpriteOf(rect, "Content/Icon"),
+                back = marker?.back,
+                hover = marker?.hover,
+                glow = marker?.glow,
+                icon = marker?.icon,
             });
             index++;
         }
         starsUnlocked = PinWorldEntryFlow.EndingStarsUnlocked;
         SilenceScene(scene, Cream);
-        var reveal = Resources.Load<Texture2D>("PinWorldMapRevealLevel1");
-        var shader = Shader.Find("PinWorld/MapView");
-        if (shader != null && mapSprite != null && reveal != null && !PinWorldEntryFlow.IsLevelCompleted("Level1_Room"))
+        if (!PinWorldEntryFlow.IsLevelCompleted("Level1_Room") && layout.revealShader != null && layout.reveal != null)
         {
-            mapMat = new Material(shader) { mainTexture = mapSprite.texture };
-            mapMat.SetTexture("_RevealTex", reveal);
+            mapMat = new Material(layout.revealShader) { mainTexture = mapSprite.texture };
+            mapMat.SetTexture("_RevealTex", layout.reveal);
         }
         stage = Stage.Map;
         stageStart = Time.unscaledTime;
@@ -303,11 +287,17 @@ public sealed class PinWorldMapFlow : MonoBehaviour
         PinWorldEntryFlow.Preload(levelPath);
         for (float t = 0; t < 1f; t += PinWorldFader.Step(0.9f)) { cardAlpha = Mathf.SmoothStep(0f, 1f, t); yield return null; }
         cardAlpha = 1f;
-        yield return new WaitForSecondsRealtime(1.6f);
+        cardUntil = Time.realtimeSinceStartupAsDouble + (cardSubtitle == null ? 0.55 : 1.6);
     }
 
-    internal IEnumerator DissolveCard(float seconds)
+    internal IEnumerator DissolveCard(float seconds, bool playIntro)
     {
+        while (Time.realtimeSinceStartupAsDouble < cardUntil) yield return null;
+        if (playIntro)
+        {
+            PinWorldLevelPlayable.PrimeIntro();
+            PinWorldLevelPlayable.PlayIntro(3f);
+        }
         if (blankCam != null) blankCam.gameObject.SetActive(false);
         for (float t = 0; t < 1f; t += PinWorldFader.Step(seconds)) { cardAlpha = cardBgAlpha = 1f - Mathf.SmoothStep(0f, 1f, t); yield return null; }
         cardAlpha = cardBgAlpha = 0f;

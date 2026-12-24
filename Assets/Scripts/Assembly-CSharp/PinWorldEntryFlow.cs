@@ -19,7 +19,7 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
     private const string FallbackLevel = "Assets/scenes/Levels/Level1_Room.unity";
     private const string FallbackHud = "Assets/scenes/HUD.unity";
     private const string FallbackMenu = "Assets/scenes/Chest.unity";
-    private const string FallbackMap = "Assets/scenes/Map.unity";
+    private const string FallbackMap = PinWorldMapLayout.ScenePath;
     private const string DefaultTransition = "Assets/scenes/TransitionDefault.unity";
     private static readonly Color MapCover = new Color32(251, 235, 193, 255);
     private static readonly FieldInfo ScenePathField = typeof(SceneField).GetField("_scenePath", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
@@ -81,7 +81,13 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
     }
 
     private void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
-    private void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+#if UNITY_EDITOR
+        if (instance == this) PinWorldSceneReadAhead.Stop();
+#endif
+    }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode) { EnsureInput(); }
 
     private void EnsureInput()
@@ -131,7 +137,7 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
         return !string.IsNullOrEmpty(path) && Application.CanStreamedLevelBeLoaded(path);
     }
 
-    public static void Load(SceneField scene) { SceneManager.LoadScene(ScenePath(scene)); }
+    public static void Load(SceneField scene) { SceneManager.LoadSceneAsync(ScenePath(scene)); }
 
     // Starts loading a Single scene in the background while a transition animation still covers the screen.
     // Only one held-back activation may exist: Unity queues every later async load behind it.
@@ -142,6 +148,9 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
             if (pendingPath != path) Debug.LogWarning("[PinWorld Timing] Preload skipped: " + path + "; slot held by " + pendingPath);
             return;
         }
+#if UNITY_EDITOR
+        PinWorldSceneReadAhead.Stop();
+#endif
         pendingStarted = Time.realtimeSinceStartupAsDouble;
         pending = SceneManager.LoadSceneAsync(path, LoadSceneMode.Single);
         if (pending == null) throw new InvalidOperationException("LoadSceneAsync returned null for " + path);
@@ -358,11 +367,14 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
     {
         string path = MapPath();
         Preload(path);
-        if (PinWorldFader.Alpha < 0.99f) yield return PinWorldFader.To(MapCover, 1f, 0.7f);
+        if (PinWorldFader.Alpha < 0.99f) yield return PinWorldFader.To(MapCover, 1f, 0.35f);
         yield return LoadSingle(path);
         PinWorldMapFlow.Show(SceneManager.GetSceneByPath(path));
         yield return null;
-        yield return PinWorldFader.FadeOut(0.9f);
+        yield return PinWorldFader.FadeOut(0.4f);
+#if UNITY_EDITOR
+        PinWorldSceneReadAhead.StartNext();
+#endif
     }
 
     public static void NewGame()
@@ -437,24 +449,27 @@ public sealed class PinWorldEntryFlow : MonoBehaviour
         var scene = SceneManager.GetSceneByPath(path);
         var hud = HudPath();
         if (!SceneManager.GetSceneByPath(hud).isLoaded)
-            yield return SceneManager.LoadSceneAsync(hud, LoadSceneMode.Additive);
+        {
+            var loadHud = SceneManager.LoadSceneAsync(hud, LoadSceneMode.Additive);
+            while (!loadHud.isDone)
+            {
+                PinWorldFader.Loading(true, loadHud.progress / 0.9f);
+                yield return null;
+            }
+            PinWorldFader.Loading(false);
+        }
         SceneManager.SetActiveScene(scene);
         PinWorldLevelPlayable.Attach(scene);
-        if (chapter)
+        if (PinWorldLevelPlayable.Instance != null)
         {
-            if (IsRoom(level))
-            {
-                float deadline = Time.realtimeSinceStartup + 10f;
-                while (!PinWorldLevelPlayable.IsReady && Time.realtimeSinceStartup < deadline) yield return null;
-                if (PinWorldLevelPlayable.IsReady)
-                {
-                    PinWorldLevelPlayable.PrimeIntro();
-                    PinWorldLevelPlayable.PlayIntro(3f);
-                }
-            }
-            yield return map.DissolveCard(1.2f);
+            double deadline = Time.realtimeSinceStartupAsDouble + 10.0;
+            while (!PinWorldLevelPlayable.IsReady && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
         }
-        else yield return PinWorldFader.FadeOut(0.8f);
+        if (chapter) yield return map.DissolveCard(0.65f, IsRoom(level) && PinWorldLevelPlayable.IsReady);
+        else yield return PinWorldFader.FadeOut(0.5f);
+#if UNITY_EDITOR
+        PinWorldSceneReadAhead.StartNext(path);
+#endif
     }
 
     private static PinWorldEntryFlow EnsureCoordinator()

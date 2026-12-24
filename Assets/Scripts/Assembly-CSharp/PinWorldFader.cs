@@ -29,7 +29,10 @@ public sealed class PinWorldFader : MonoBehaviour
     public static float Alpha { get { return instance == null ? 0f : instance.alpha; } }
 
     private bool loading;
-    private float loadingProgress;
+    private double loadingStarted;
+    private int loadingPercent = -1;
+    private string loadingLabel;
+    private GUIStyle loadingStyle;
 
     // Low FPS must not turn a short transition into a minute-long animation.
     public static float Step(float seconds) { return Time.unscaledDeltaTime / Mathf.Max(0.01f, seconds); }
@@ -37,8 +40,12 @@ public sealed class PinWorldFader : MonoBehaviour
     public static void Loading(bool visible, float progress = 0f)
     {
         var f = Instance;
+        if (visible && !f.loading) f.loadingStarted = Time.realtimeSinceStartupAsDouble;
         f.loading = visible;
-        f.loadingProgress = Mathf.Clamp01(progress);
+        int percent = Mathf.RoundToInt(Mathf.Clamp01(progress) * 100f);
+        if (!visible || percent == f.loadingPercent) return;
+        f.loadingPercent = percent;
+        f.loadingLabel = percent < 100 ? "Loading... " + percent + "%" : "Loading...";
     }
 
     public static void Set(Color c, float a) { var f = Instance; f.color = c; f.alpha = a; }
@@ -115,16 +122,19 @@ public sealed class PinWorldFader : MonoBehaviour
             GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
         }
         GUI.color = Color.white;
-        if (loading && alpha > 0.95f)
+        if (loading && Time.realtimeSinceStartupAsDouble - loadingStarted > 0.35)
         {
-            // Contrast on both the black entry cover and the cream map cover; no extra assets.
             GUI.color = new Color(0f, 0f, 0f, 0.65f);
-            var r = new Rect(W * 0.40f, H * 0.86f, W * 0.20f, H * 0.065f);
+            var r = new Rect(W * 0.40f, H * 0.82f, W * 0.20f, H * 0.065f);
             GUI.DrawTexture(r, Texture2D.whiteTexture);
             GUI.color = Color.white;
-            var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.022f) };
-            style.normal.textColor = Color.white;
-            GUI.Label(r, "Loading... " + Mathf.RoundToInt(loadingProgress * 100f) + "%", style);
+            if (loadingStyle == null)
+            {
+                loadingStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+                loadingStyle.normal.textColor = Color.white;
+            }
+            loadingStyle.fontSize = Mathf.RoundToInt(H * 0.022f);
+            GUI.Label(r, loadingLabel, loadingStyle);
         }
         GUI.color = Color.white;
     }

@@ -27,6 +27,8 @@ public static class MigrationSmokeTest
     private static Stage stage;
     private static int levelIndex;
     private static double started;
+    private static double previousFrame, longestFrame, readyWaitStarted;
+    private static int sampledFrame;
     private static bool progressIsolated;
     private static readonly string[] Levels = { "Level1_Room", "Level2_Foxy", "Level3_Village" };
 
@@ -274,6 +276,13 @@ public static class MigrationSmokeTest
                 Advance(Stage.Chest);
                 Record("PROGRESS isolated (starts empty)");
             }
+            if (sampledFrame != Time.frameCount)
+            {
+                double now = EditorApplication.timeSinceStartup;
+                longestFrame = Math.Max(longestFrame, now - previousFrame);
+                previousFrame = now;
+                sampledFrame = Time.frameCount;
+            }
             if (remainingRun) StepRemaining(); else Step();
         }
         catch (Exception ex)
@@ -392,6 +401,11 @@ public static class MigrationSmokeTest
         {
             Require(elapsed < 150, "Navigation timed out for " + target + " in " + scene);
             return;
+        }
+        if (stage == Stage.Ready)
+        {
+            if (readyWaitStarted == 0) readyWaitStarted = EditorApplication.timeSinceStartup;
+            elapsed = EditorApplication.timeSinceStartup - readyWaitStarted;
         }
         switch (stage)
         {
@@ -529,8 +543,18 @@ public static class MigrationSmokeTest
 
     private static void Advance(Stage next)
     {
+        RecordTransition();
         stage = next;
-        started = EditorApplication.timeSinceStartup;
+        readyWaitStarted = 0;
+        sampledFrame = Time.frameCount;
+        started = previousFrame = EditorApplication.timeSinceStartup;
+        longestFrame = 0;
+    }
+
+    private static void RecordTransition()
+    {
+        if (stage != Stage.Map && stage != Stage.Ready && stage != Stage.Returned && stage != Stage.ProbeMap) return;
+        Record($"TRANSITION {stage} {SceneManager.GetActiveScene().name} elapsed={EditorApplication.timeSinceStartup - started:F3}s maxFrame={longestFrame * 1000:F1}ms");
     }
 
     private static void Require(bool condition, string message)
@@ -569,6 +593,7 @@ public static class MigrationSmokeTest
 
     private static void Finish(int code)
     {
+        RecordTransition();
         SessionState.SetBool("PinWorldSmoke", false);
         File.AppendAllText(Output, "EXIT " + code + "\n");
         if (remainingRun)

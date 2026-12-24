@@ -9,16 +9,16 @@ namespace PinWorld.Demo
         static PinWorldDemoFlow _inst;
 
         float _alpha;
-        bool _fadingOut;
-        string _next;
+        AsyncOperation _pending;
         Texture2D _black;
 
         public static void Load(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return;
             var inst = Ensure();
-            inst._next = sceneName;
-            inst._fadingOut = true;
+            if (inst._pending != null) return;
+            inst._pending = SceneManager.LoadSceneAsync(sceneName);
+            if (inst._pending != null) inst._pending.allowSceneActivation = false;
         }
 
         public static PinWorldDemoFlow Ensure()
@@ -49,28 +49,23 @@ namespace PinWorld.Demo
                 SceneManager.sceneLoaded -= OnSceneLoaded;
                 _inst = null;
             }
+            if (_pending != null) _pending.allowSceneActivation = true;
             if (_black != null) Destroy(_black);
         }
 
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            _fadingOut = false;
+            if (mode != LoadSceneMode.Single) return;
+            _pending = null;
             _alpha = 1f;
         }
 
         void Update()
         {
-            if (_fadingOut)
+            if (_pending != null)
             {
                 _alpha = Mathf.MoveTowards(_alpha, 1f, Time.unscaledDeltaTime * 2.4f);
-                if (_alpha >= 0.999f)
-                {
-                    string next = _next;
-                    _next = null;
-                    _fadingOut = false;
-                    if (!string.IsNullOrEmpty(next)) SceneManager.LoadScene(next);
-                    else _alpha = 0f;
-                }
+                if (_alpha >= 0.999f && !_pending.allowSceneActivation) _pending.allowSceneActivation = true;
             }
             else if (_alpha > 0f)
             {

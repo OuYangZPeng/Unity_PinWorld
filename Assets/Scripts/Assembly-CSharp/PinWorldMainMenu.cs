@@ -212,6 +212,7 @@ public sealed class PinWorldMainMenu : MonoBehaviour
     {
         double started = Time.realtimeSinceStartupAsDouble;
         Debug.Log("[PinWorld Menu] Continue: opening chest.");
+        PinWorldMapFlow.PreloadMap();
         yield return null;
         var p0 = cam.transform.position;
         var look0 = MenuLook;
@@ -279,10 +280,7 @@ public sealed class PinWorldMainMenu : MonoBehaviour
         PinWorldEntryFlow.LogElapsed("Chest animation complete", animationStarted);
         PinWorldFader.Glow(Vector2.zero, 0f, 0f, gold);
         PinWorldFader.Set(yellow, 1f);
-        yield return null;
-        PinWorldMapFlow.PreloadMap();
-        PinWorldEntryFlow.LogElapsed("Chest animation cover -> Map preload", started);
-        yield return PinWorldFader.To(cream, 1f, 1.0f);
+        yield return PinWorldFader.To(cream, 1f, 0.35f);
         PinWorldEntryFlow.LogElapsed("Chest Continue -> Map cover complete", started);
         PinWorldEntryFlow.ContinueFromMenu();
     }

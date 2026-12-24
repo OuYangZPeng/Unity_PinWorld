@@ -18,7 +18,6 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         public Vector3 center;
         public float size;
         public readonly List<KeyValuePair<Renderer, Material[]>> renderers = new List<KeyValuePair<Renderer, Material[]>>();
-        public readonly List<KeyValuePair<Mesh, Matrix4x4>> meshes = new List<KeyValuePair<Mesh, Matrix4x4>>();
     }
 
     private sealed class Entry
@@ -71,6 +70,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private readonly List<CompoundObjectsEventsHandler> blendUnlockHandlers = new List<CompoundObjectsEventsHandler>();
     private Camera cam;
     private Camera panelCam;
+    private Quaternion panelOrientation;
+    private readonly List<Vector3> previewVertices = new List<Vector3>();
     private RectTransform panelRect;
     private Image progressFill;
     private Material ghostMaterial;
@@ -97,11 +98,11 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private Vector2 orbitPress;
     private Vector2 lastMouse;
     private Vector3? completedCameraPos;
-    private bool IsRoom { get { return gameObject.scene.name == "Level1_Room"; } }
-    private bool IsFoxy { get { return gameObject.scene.name == "Level2_Foxy"; } }
-    private bool IsVillage { get { return gameObject.scene.name == "Level3_Village"; } }
+    private bool IsRoom { get; set; }
+    private bool IsFoxy { get; set; }
+    private bool IsVillage { get; set; }
     private bool IsLegacyPuzzle { get { return IsRoom || IsFoxy; } }
-    private bool IsStars { get { return gameObject.scene.name == "Level13_LastScene_Stars"; } }
+    private bool IsStars { get; set; }
     private bool noPuzzle;
     private Gameplay.Scenes.Chest.LakeStarsSceneController starsFinale;
 #if UNITY_EDITOR
@@ -214,6 +215,11 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        string sceneName = gameObject.scene.name;
+        IsRoom = sceneName == "Level1_Room";
+        IsFoxy = sceneName == "Level2_Foxy";
+        IsVillage = sceneName == "Level3_Village";
+        IsStars = sceneName == "Level13_LastScene_Stars";
         PrepareFoxySkins(); // reconstruct bind pose; scene transforms may already have been evaluated
     }
 
@@ -239,12 +245,13 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     {
         yield return null; // let scene Awake/Start (stubs + FadeLevelEnter) run first
         PrepareView();
-        FixIncompatibleShaders();
+        var renderers = FindObjectsOfType<Renderer>(true);
+        FixIncompatibleShaders(renderers);
         if (cam != null && !IsStars)
         {
             if (IsLegacyPuzzle) SetupPanel();
             LateUpdate(); // restore converted Foxy bones before measuring and baking panel pieces
-            CollectParts();
+            CollectParts(renderers);
             noPuzzle = entries.Count == 0;
             if (!noPuzzle)
             {
@@ -252,6 +259,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
                 SetupFoxyAnimations();
                 RepairFoxyNotebookRendering();
                 SetupDoors();
+                LayoutPanel();
                 UpdateProgress();
             }
         }
@@ -323,7 +331,8 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         levelViewOffset = baseOffset;
         baseRight = cam.transform.right;
 
-        var controller = FindObjectsOfType<MonoBehaviour>(true).FirstOrDefault(m => m != null && m.gameObject.scene == gameObject.scene && m.GetType().Name == "Level1SceneController");
+        var controller = FindObjectsOfType<Gameplay.Scenes.Chest.Level1SceneController>(true)
+            .FirstOrDefault(m => m.gameObject.scene == gameObject.scene);
         if (controller != null)
         {
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
@@ -821,10 +830,10 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     // their real pattern instead of a blank/magenta slot.
     private readonly Dictionary<Material, Material> builtinMaterials = new Dictionary<Material, Material>();
 
-    private void FixIncompatibleShaders()
+    private void FixIncompatibleShaders(Renderer[] renderers)
     {
         int converted = 0;
-        foreach (var r in FindObjectsOfType<Renderer>(true))
+        foreach (var r in renderers)
         {
             if (r == null || r.gameObject.scene != gameObject.scene) continue;
             if (r is ParticleSystemRenderer || r is SpriteRenderer) continue;
@@ -943,8 +952,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private static readonly System.Reflection.FieldInfo AutoplaceClonesField = typeof(ObjectPart).GetField(
         "_autoplaceClones", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
-    private void CollectParts()
+    private void CollectParts(Renderer[] renderers)
     {
+        panelOrientation = cam.transform.rotation;
         var placement = FindLevelTransform("PlacementController");
         var root = IsFoxy ? placement?.Find("Objects") : placement?.Find("ObjectsRoot") ?? placement?.Find("Objects");
         var things = IsFoxy && root != null ? root.Find("Things") : null;
@@ -988,9 +998,6 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
                 var blend = r.GetComponent<BlendToWhiteTexture>();
                 m.renderers.Add(new KeyValuePair<Renderer, Material[]>(r,
                     blend != null ? blend.GetColoredMaterials() : r.sharedMaterials));
-                var mf = r.GetComponent<MeshFilter>();
-                if (r is MeshRenderer && mf != null && mf.sharedMesh != null)
-                    m.meshes.Add(new KeyValuePair<Mesh, Matrix4x4>(mf.sharedMesh, r.transform.localToWorldMatrix));
             }
             members[p] = m;
         }
@@ -1004,7 +1011,6 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             foreach (var p in foxMembers.Skip(1))
             {
                 lead.renderers.AddRange(members[p].renderers);
-                lead.meshes.AddRange(members[p].meshes);
                 members.Remove(p);
             }
             var bounds = lead.renderers[0].Key.bounds;
@@ -1044,7 +1050,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         {
             Entry pick = null;
             foreach (var e in pending)
-                if (deps[e].All(done.Contains) && (pick == null || e.size > pick.size)) pick = e;
+                if ((pick == null || e.size > pick.size) && deps[e].IsSubsetOf(done)) pick = e;
             if (pick == null) pick = pending[0];
             pending.Remove(pick);
             done.Add(pick);
@@ -1067,16 +1073,17 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         foreach (var sceneRoot in gameObject.scene.GetRootGameObjects())
             foreach (var handler in sceneRoot.GetComponentsInChildren<CompoundObjectsEventsHandler>())
                 if (handler.InitializeBlendUnlock()) blendUnlockHandlers.Add(handler);
-        collectSnapshot.Clear();
-        foreach (var r in FindObjectsOfType<Renderer>(true).Where(x => x.gameObject.scene == gameObject.scene))
-            collectSnapshot[r] = "enabled=" + r.enabled + " active=" + r.gameObject.activeInHierarchy;
+        foreach (var r in renderers)
+            if (r != null && r.gameObject.scene == gameObject.scene)
+                collectSnapshot[r] = (r.enabled, r.gameObject.activeInHierarchy);
         if (IsFoxy)
         {
             foxEntry = entries.Single(e => e.lead.part.transform.IsChildOf(foxRoot));
             queue.Remove(foxEntry);
             queue.Insert(0, foxEntry);
+            // Foxy needs the original bind pose before its source hierarchy is hidden.
+            foreach (var e in entries) BuildPanelClone(e);
         }
-        foreach (var e in entries) BuildPanelClone(e);
         // Collect and measure before hiding: inactive renderers must not lose their bounds/ownership.
         if (foxThings != null)
         {
@@ -1142,7 +1149,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         var lead = e.lead;
         var h = new GameObject("PinWorld Panel Item " + e.name).transform;
         SceneManager.MoveGameObjectToScene(h.gameObject, gameObject.scene);
-        h.SetPositionAndRotation(lead.center, cam.transform.rotation);
+        h.SetPositionAndRotation(lead.center, panelOrientation);
         var pts = new List<Vector3>();
         foreach (var kv in lead.renderers)
         {
@@ -1189,18 +1196,19 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             if (IsFoxy)
                 foxDragPoses.Add(new FoxDragPose { source = r.transform, copy = g.transform,
                     panelFromWorld = Matrix4x4.TRS(g.transform.localPosition, g.transform.localRotation, g.transform.localScale) * r.transform.worldToLocalMatrix });
+            var toPanel = h.worldToLocalMatrix * g.transform.localToWorldMatrix;
             if (mesh.isReadable)
             {
-                var verts = mesh.vertices;
-                int step = Mathf.Max(1, verts.Length / 600);
-                for (int i = 0; i < verts.Length; i += step) pts.Add(h.InverseTransformPoint(g.transform.TransformPoint(verts[i])));
+                mesh.GetVertices(previewVertices);
+                int step = Mathf.Max(1, previewVertices.Count / 600);
+                for (int i = 0; i < previewVertices.Count; i += step) pts.Add(toPanel.MultiplyPoint3x4(previewVertices[i]));
             }
             else
             {
                 var bb = mesh.bounds;
                 for (int i = 0; i < 8; i++)
-                    pts.Add(h.InverseTransformPoint(g.transform.TransformPoint(bb.center + Vector3.Scale(bb.extents,
-                        new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)))));
+                    pts.Add(toPanel.MultiplyPoint3x4(bb.center + Vector3.Scale(bb.extents,
+                        new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1))));
             }
         }
         h.gameObject.SetActive(false);
@@ -1211,7 +1219,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private static Vector3 Div(Vector3 a, Vector3 b) { return new Vector3(a.x / b.x, a.y / b.y, a.z / b.z); }
 
     private int scaleFixes;
-    private readonly Dictionary<Renderer, string> collectSnapshot = new Dictionary<Renderer, string>();
+    private readonly Dictionary<Renderer, (bool enabled, bool active)> collectSnapshot = new Dictionary<Renderer, (bool, bool)>();
 
     private static Bounds WorldBox(Transform t, Bounds local)
     {
@@ -1230,7 +1238,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
         float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
         foreach (var p in localPts)
         {
-            var v = Quaternion.Inverse(view) * p;
+            var v = PanelTilt * p;
             minX = Mathf.Min(minX, v.x); maxX = Mathf.Max(maxX, v.x);
             minY = Mathf.Min(minY, v.y); maxY = Mathf.Max(maxY, v.y);
             minZ = Mathf.Min(minZ, v.z); maxZ = Mathf.Max(maxZ, v.z);
@@ -1270,9 +1278,9 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
     private void SetupDoors()
     {
         const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-        foreach (var mb in FindObjectsOfType<MonoBehaviour>(true))
+        foreach (var mb in FindObjectsOfType<DoorObjectAnimator>(true))
         {
-            if (mb == null || mb.gameObject.scene != gameObject.scene || mb.GetType().Name != "DoorObjectAnimator") continue;
+            if (mb.gameObject.scene != gameObject.scene) continue;
             var t = mb.GetType();
             var door = new Door
             {
@@ -1479,12 +1487,16 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private void LayoutPanel()
     {
-        foreach (var e in queue)
+        bool revealed = FoxRevealed;
+        for (int i = 0; i < queue.Count; i++)
         {
-            int slot = !FoxRevealed && e != foxEntry ? -1 : SlotOf(e);
-            bool show = slot >= 0 || e == dragging || e.returning;
+            var e = queue[i];
+            int slot = i - scroll;
+            bool visible = slot >= 0 && slot < SlotCount && (revealed || e == foxEntry);
+            bool show = visible || e == dragging || e.returning;
+            if (show && e.holder == null) BuildPanelClone(e);
             if (e.holder != null && e.holder.gameObject.activeSelf != show) e.holder.gameObject.SetActive(show);
-            if (slot < 0 || e == dragging || e.returning) continue;
+            if (!visible || e == dragging || e.returning) continue;
             float slotPx;
             var sp = SlotScreenCenter(slot, out slotPx);
             e.panelScale = slotPx * SlotFill * WorldPerPixel(PanelDepth) / e.fitSize;
@@ -1565,6 +1577,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private Vector2 HolderScreen(Entry e)
     {
+        if (e.holder == null) LayoutPanel();
         var h = e.holder;
         return panelCam.WorldToScreenPoint(h.position + h.rotation * (e.fitCenter * h.localScale.x));
     }
@@ -1915,7 +1928,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
 
     private void Update()
     {
-        if (!ready || leaving) return;
+        if (!ready || leaving || PinWorldEntryFlow.IsLoading) return;
         if (noPuzzle)
         {
             if (Input.GetKeyDown(KeyCode.Escape)) ReturnToMap();
@@ -2592,8 +2605,7 @@ public sealed class PinWorldLevelPlayable : MonoBehaviour
             ObjectPart owner = null;
             for (var t = r.transform; t != null && owner == null; t = t.parent) owner = t.GetComponent<ObjectPart>();
             var entry = owner == null ? null : i.entries.FirstOrDefault(e => e.members.Any(m => m.part == owner));
-            string snap;
-            i.collectSnapshot.TryGetValue(r, out snap);
+            var snap = i.collectSnapshot.TryGetValue(r, out var state) ? $"enabled={state.enabled} active={state.active}" : null;
             sb.AppendLine((white ? "WHITE " : "COLOR ") + Path(r.transform) + " vp=" + ((Vector2)vp).ToString("F2") + " size=" + r.bounds.size.magnitude.ToString("F2")
                           + " underRoot=" + (root != null && r.transform.IsChildOf(root))
                           + " owner=" + (owner == null ? "none" : owner.name + " dontAuto=" + owner.m_dontAutoAddToPanel + " entry=" + (entry == null ? "none" : entry.name + " placed=" + entry.placed))
